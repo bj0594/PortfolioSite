@@ -1,20 +1,23 @@
 flowchart TD
-    start([Employer opens the site]) --> load[Site reads projects.json]
-    load --> ok{Could the file be read?}
-    ok -- no --> error[/Shows: Could not load projects/]
-    ok -- yes --> any{Are there any projects?}
+    start([Employer opens the site]) --> profile{Could profile.json be read?}
+    profile -- yes --> intro[/Shows the intro: name, role, intro text, photo when there is one/]
+    profile -- no --> nointro[/Leaves out the intro and the contact section/]
+    intro --> load{Could projects.json be read?}
+    nointro --> load
+    load -- no --> error[/Shows: Could not load projects/]
+    load -- yes --> any{Are there any projects?}
     any -- no --> none[/Shows: No projects yet/]
-    any -- yes --> list[/Shows one card per project, in the order of the file: title, short description, tech/]
-    list --> image{Does the project have an image?}
-    image -- yes --> picture[/The card shows the image/]
-    image -- no --> placeholder[/The card shows a placeholder/]
-    picture --> pick[/Employer clicks a project/]
-    placeholder --> pick
-    pick --> found{Does the project address exist?}
+    any -- yes --> first[/The first project is selected. The others are small and grey/]
+    first --> wide{Wide screen, and the project has a demo?}
+    wide -- yes --> live[/The selected project shows its demo live/]
+    wide -- no --> image[/The selected project shows its image or the placeholder, and a Live demo button on a phone when it has a demo/]
+    live --> choose{What does the employer do?}
+    image --> choose
+    choose -- clicks another card --> select[/That project is selected/]
+    select --> wide
+    choose -- Open --> found{Does the project address exist?}
     found -- no --> notfound[/Shows: Project not found/]
     found -- yes --> page[/Project page: full description, what I learned, tech, link to the repo/]
-    page --> demo{Does the project have a demo address?}
-    demo -- yes --> button[/Shows a Live demo button/]
-    demo -- no --> nobutton[/No demo button/]
-    button --> leave([Employer opens the demo or the repo on GitHub])
-    nobutton --> leave
+    page --> leave([Opens the demo or the repo on GitHub])
+    choose -- Resume --> cv([Reads my CV])
+    choose -- Contact --> contact([Sends me an email, or finds me on LinkedIn or GitHub])
