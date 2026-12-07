@@ -32,4 +32,14 @@ public class ProjectClientTests
         // Act and Assert (the stub answers 404 for a path it has no file for)
         await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProjectsAsync());
     }
+
+    [Fact]
+    public async Task GetProjectsAsync_FileIsBroken_ThrowsHttpRequestException()
+    {
+        // Arrange: a comma too many, as when a project is added by hand
+        _handler.Respond("/data/projects.json", """[{ "slug": "first" },]""");
+
+        // Act and Assert
+        await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProjectsAsync());
+    }
 }
