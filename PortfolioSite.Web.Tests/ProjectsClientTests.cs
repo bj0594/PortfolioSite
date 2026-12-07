@@ -6,23 +6,23 @@ namespace PortfolioSite.Web.Tests;
 public class ProjectClientTests
 {
     private readonly StubHttpMessageHandler _handler = new();
-private readonly ProjectsClient _client;
+    private readonly ProjectsClient _client;
 
-public ProjectClientTests()
-{
-    _client = new ProjectsClient(new HttpClient(_handler) { BaseAddress = new Uri("http://site.test/") });
-}
-
-[Fact]
-public async Task GetProjectsAsync_FileHasTwo_ReturnsBothInOrder()
+    public ProjectClientTests()
     {
-    // Arrange
-    _handler.Respond("/data/projects.json", """[{ "slug": "first" }, { "slug": "second" }]""");
+        _client = new ProjectsClient(new HttpClient(_handler) { BaseAddress = new Uri("http://site.test/") });
+    }
 
-    // Act
-    var result = await _client.GetProjectsAsync();
+    [Fact]
+    public async Task GetProjectsAsync_FileHasTwo_ReturnsBothInOrder()
+    {
+        // Arrange
+        _handler.Respond("/data/projects.json", """[{ "slug": "first" }, { "slug": "second" }]""");
 
-    // Assert
-    Assert.Equal(new[] { "first", "second" }, result.Select(p => p.Slug));
-}
+        // Act
+        var result = await _client.GetProjectsAsync();
+
+        // Assert
+        Assert.Equal(new[] { "first", "second" }, result.Select(p => p.Slug));
+    }
 }
