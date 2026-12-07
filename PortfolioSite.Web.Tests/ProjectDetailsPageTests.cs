@@ -31,6 +31,20 @@ public class ProjectDetailsPageTests : BunitContext
     }
 
     [Fact]
+    public void ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", Tech = ["C#", "Blazor"] });
+
+        // Act
+        var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "first"));
+
+        // Assert
+        Assert.Equal("First", page.Find("h1").TextContent);
+        Assert.Contains("C#, Blazor", page.Markup);
+    }
+
+    [Fact]
     public void ProjectDetailsPage_UnknownKey_ShowsNotFound()
     {
         // Arrange
