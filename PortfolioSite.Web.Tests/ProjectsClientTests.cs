@@ -25,4 +25,11 @@ public class ProjectClientTests
         // Assert
         Assert.Equal(new[] { "first", "second" }, result.Select(p => p.Slug));
     }
+
+    [Fact]
+    public async Task GetProjectsAsync_FileIsMissing_ThrowsHttpRequestException()
+    {
+        // Act and Assert (the stub answers 404 for a path it has no file for)
+        await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProjectsAsync());
+    }
 }
