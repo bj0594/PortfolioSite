@@ -31,6 +31,22 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
+    public void ProjectsPage_OneInTheFile_CardShowsTitleSummaryAndTech()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "A library API with loans", Tech = ["C#", "ASP.NET Core"] });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        var card = page.Find(".project-card");
+        Assert.Equal("First", card.QuerySelector("h2")!.TextContent);
+        Assert.Contains("A library API with loans", card.TextContent);
+        Assert.Contains("C#, ASP.NET Core", card.TextContent);
+    }
+
+    [Fact]
     public void ProjectsPage_TwoInTheFile_EachCardLinksToItsPage()
     {
         // Arrange
