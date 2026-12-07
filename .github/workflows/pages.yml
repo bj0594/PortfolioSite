@@ -50,3 +50,9 @@ jobs:
         run: |
           curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors -o index.html https://bj0594.github.io/PortfolioSite/
           grep -q '<base href="/PortfolioSite/" />' index.html
+      - name: A page address opens the site too (404.html)
+        run: |
+          # GitHub Pages answers 404 here, but sends 404.html, which is a copy of index.html.
+          # So no --fail: the test is that the answer is the site, with the right base href.
+          curl --silent --show-error --retry 5 --retry-delay 10 -o page.html https://bj0594.github.io/PortfolioSite/projects/portfolio-site
+          grep -q '<base href="/PortfolioSite/" />' page.html
