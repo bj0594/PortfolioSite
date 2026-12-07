@@ -1,0 +1,9 @@
+flowchart LR
+    menu{{Menu: Projects}} --> projects["ProjectsPage /"]
+    projects -- "click a card" --> details["ProjectDetailsPage /projects/{slug}"]
+    projects -. "empty file" .-> none[/"No projects yet"/]
+    projects -. "file missing or broken" .-> error[/"Could not load projects"/]
+    details -. "unknown slug" .-> notfound[/"Project not found"/]
+    details -. "file missing or broken" .-> error
+    details -- "Repo on GitHub" --> repo([The repo on GitHub])
+    details -- "Live demo, when HasDemo" --> demo([The live demo])
