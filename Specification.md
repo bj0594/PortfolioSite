@@ -12,6 +12,8 @@ Parts: Core, Web, Workflows, Docs, Mermaid
 
 Main flow: an employer opens the site, sees the projects I have chosen, opens one, and goes on to its live demo or its repo on GitHub.
 
+Frontend: the main flow can be done in the browser (Projects, Project page)  ✔ ProjectsPage_TwoInTheFile_ShowsOneCardEach, ProjectsPage_OneInTheFile_CardShowsTitleSummaryAndTech, ProjectsPage_TwoInTheFile_EachCardLinksToItsPage, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks, MainLayout_Always_LinksTheFrontPage
+
 Core (MUST):
 
 - List the projects from projects.json in the order of the file (with title, short description, tech and image)
@@ -22,7 +24,7 @@ Core (MUST):
 Rules:
 
 - A project without an image shows a placeholder
-- When projects.json cannot be read, the page shows "Could not load projects"
+- When projects.json cannot be read (missing or broken), the page shows "Could not load projects"
 - When the list is empty, the page shows "No projects yet"
 - When a project address does not exist, the page shows "Project not found"
 
@@ -38,8 +40,14 @@ Later / bonus (NOT NOW):
 
 ![Main flow](diagrams/main-flow.svg)
 
-An employer opens the site, sees the projects from projects.json, opens one, and goes on to the live demo or the repo. 
+An employer opens the site, sees the projects from projects.json, opens one, and goes on to the live demo or the repo.
 Each diamond is a rule from §2. ([Mermaid source](diagrams/main-flow.mmd))
+
+### Pages and navigation
+
+![Site map](diagrams/site-map.svg)
+
+One box per page, and one arrow per link or button. Dotted arrows are the empty and error states. ([Mermaid source](diagrams/site-map.mmd))
 
 ## 4 Interface
 
@@ -93,6 +101,7 @@ New project: add an object to the file, commit and push
 - [x] Core: all projects are listed in the order of the file
 - [x] Web: the page shows one card per project
 - [x] Web client: GetProjectsAsync calls GET data/projects.json and reads the list
+- [x] Web: the menu links the projects page
 
 ### Show a placeholder when a project has no image
 - [x] Core: ImageOrPlaceholder gives the placeholder when Image is missing or blank
@@ -117,12 +126,22 @@ New project: add an object to the file, commit and push
 - [x] Web: the page shows "No projects yet" when the list is empty
 - [x] Web: the project page shows "Could not load projects" when the file cannot be read
 
+### Show the title, summary and tech
+- [x] Web: each card shows the title, the summary and the tech
+- [x] Web: the project page shows the title and the tech
+
+### A missing or broken data file
+- [x] Web client: GetProjectsAsync fails with HttpRequestException when the file is missing
+- [x] Web client: GetProjectsAsync fails with HttpRequestException when the file is broken (the pages then show "Could not load projects")
+
 ### Infrastructure
 - [x] Workflows: build and test run on every push and pull request
 - [x] Pages: the published page answers 200 with the right base href
+- [x] Pages: a page address opens the site too (404.html)
 
 Manual checks:
 - [x] The workflow is green in Actions
+- [x] Frontend: the main flow works in the browser
 - [ ] The site opens on GitHub Pages, also on a page address
 - [ ] The site is readable on a phone
 
@@ -137,5 +156,7 @@ Later questions:
 - Decision: a project page has a readable address, /projects/{slug}, instead of an id
 - Decision: the projects are shown in the order of the file (featured first and sorting by date are in Later)
 - Decision: a 404.html redirect on GitHub Pages, so /projects/{slug} also works when opened directly
+- Decision: a missing or broken projects.json gives the same message, "Could not load projects": the client turns a broken file into HttpRequestException, so the pages only catch one kind of error
+- Decision: no test for the loading state ("Loading…"): it only shows for a moment, and it is not a rule in §2
 - Decision: diagrams are Mermaid files in diagrams/, saved as SVG and shown as images
 - Assumption: every project in the file has a public repo on GitHub
