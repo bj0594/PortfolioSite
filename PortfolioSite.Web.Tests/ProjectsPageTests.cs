@@ -205,4 +205,14 @@ public class ProjectsPageTests : BunitContext
         Assert.Empty(page.FindAll("iframe"));
         Assert.Equal("https://me.github.io/first/", page.Find("a.live-demo-link").GetAttribute("href"));
     }
+
+    [Fact]
+    public void ProjectsPage_Always_ShowsTheContactSection()
+    {
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Single(page.FindAll("#contact"));
+    }
 }
