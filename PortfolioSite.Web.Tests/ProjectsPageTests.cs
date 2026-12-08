@@ -215,4 +215,20 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Single(page.FindAll("#contact"));
     }
+
+    [Fact]
+    public void ProjectsPage_ProfileCannotBeRead_LeavesOutIntroAndContactAndShowsTheProjects()
+    {
+        // Arrange
+        _profiles.Fail = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Empty(page.FindAll(".intro"));
+        Assert.Empty(page.FindAll("#contact"));
+        Assert.Single(page.FindAll(".project-card"));
+    }
 }
