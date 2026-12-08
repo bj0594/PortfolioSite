@@ -43,4 +43,17 @@ public class IntroSectionTests : BunitContext
         // Assert
         Assert.Equal("images/me.jpg", intro.Find("img").GetAttribute("src"));
     }
+
+    [Fact]
+    public void IntroSection_WithoutPhoto_ShowsNoImage()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace" };
+
+        // Act
+        var intro = Render<IntroSection>();
+
+        // Assert
+        Assert.Empty(intro.FindAll("img"));
+    }
 }
