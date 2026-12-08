@@ -2,6 +2,7 @@
 @using PortfolioSite.Core
 @using PortfolioSite.Web.Data
 @inject IProjectsClient Client
+@inject IScreen ScreenSize
 
 @if (_failed)
 {
@@ -19,7 +20,14 @@ else
 {
     <PageTitle>@_project.Title</PageTitle>
     <h1>@_project.Title</h1>
-    <img src="@_project.ImageOrPlaceholder" alt="@_project.Title" />
+    @if (_wide && _project.HasDemo)
+    {
+        <iframe class="live-preview" src="@_project.DemoUrl" title="@_project.Title"></iframe>
+    }
+    else
+    {
+        <img src="@_project.ImageOrPlaceholder" alt="@_project.Title" />
+    }
     <p>@_project.Description</p>
     <h2>What I learned</h2>
     <p>@_project.Learned</p>
@@ -37,6 +45,12 @@ else
     private Project? _project;
     private bool _notFound;
     private bool _failed;
+    private bool _wide;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _wide = await ScreenSize.IsWideAsync();
+    }
 
     protected override async Task OnParametersSetAsync()
     {
