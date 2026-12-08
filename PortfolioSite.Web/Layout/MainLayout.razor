@@ -24,6 +24,13 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _profile = await Profiles.GetProfileAsync();
+        try
+        {
+            _profile = await Profiles.GetProfileAsync();
+        }
+        catch (HttpRequestException)
+        {
+            // No profile: the menu still has the links, without the name and the resume.
+        }
     }
 }
