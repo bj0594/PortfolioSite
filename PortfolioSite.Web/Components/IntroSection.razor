@@ -10,7 +10,10 @@
             <p class="intro-role">@_profile.Role</p>
             <p>@_profile.Intro</p>
         </div>
-        <img class="intro-photo" src="@_profile.Photo" alt="@_profile.Name" />
+        @if (_profile.HasPhoto)
+        {
+            <img class="intro-photo" src="@_profile.Photo" alt="@_profile.Name" />
+        }
     </section>
 }
 
