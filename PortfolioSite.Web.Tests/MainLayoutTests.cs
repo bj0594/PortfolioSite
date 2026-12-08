@@ -57,4 +57,17 @@ public class MainLayoutTests : BunitContext
         Assert.Equal("files/resume.pdf", resume.GetAttribute("href"));
         Assert.Equal("_blank", resume.GetAttribute("target"));
     }
+
+    [Fact]
+    public void MainLayout_ClickMenuButton_ShowsAndHidesTheLinks()
+    {
+        // Arrange
+        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
+
+        // Act and Assert: the first click opens, the second closes
+        layout.Find("button.menu-toggle").Click();
+        Assert.Contains("open", layout.Find("nav").ClassList);
+        layout.Find("button.menu-toggle").Click();
+        Assert.DoesNotContain("open", layout.Find("nav").ClassList);
+    }
 }
