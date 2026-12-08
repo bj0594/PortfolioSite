@@ -123,4 +123,20 @@ public class ProjectsPageTests : BunitContext
         Assert.Contains("selected", cards[0].ClassList);
         Assert.DoesNotContain("selected", cards[1].ClassList);
     }
+
+    [Fact]
+    public void ProjectsPage_TwoInTheFile_OnlyTheSelectedShowsAboutAndButtons()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", RepoUrl = "https://github.com/me/first" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second", RepoUrl = "https://github.com/me/second" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Single(page.FindAll(".project-about"));
+        Assert.Equal("https://github.com/me/first", Assert.Single(page.FindAll("a.github-link")).GetAttribute("href"));
+        Assert.Equal("projects/first", Assert.Single(page.FindAll("a.open-link")).GetAttribute("href"));
+    }
 }
