@@ -4,5 +4,5 @@ namespace PortfolioSite.Core;
 public class Profile
 {
     public string? Photo { get; set; }
-    public bool HasPhoto => throw new NotImplementedException();
+    public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
 }
