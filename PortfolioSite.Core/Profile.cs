@@ -3,6 +3,8 @@ namespace PortfolioSite.Core;
 // Who I am: the intro, the menu and the contact section read it from data/profile.json.
 public class Profile
 {
+    public string Name { get; set; } = "";
     public string? Photo { get; set; }
+    public string ResumeUrl { get; set; } = "";
     public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
 }
