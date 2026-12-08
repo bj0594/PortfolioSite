@@ -42,4 +42,19 @@ public class MainLayoutTests : BunitContext
         Assert.Contains("#projects", links);
         Assert.Contains("#contact", links);
     }
+
+    [Fact]
+    public void MainLayout_WithProfile_ResumeOpensInANewTab()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace", ResumeUrl = "files/resume.pdf" };
+
+        // Act
+        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
+
+        // Assert
+        var resume = layout.Find("a.resume-button");
+        Assert.Equal("files/resume.pdf", resume.GetAttribute("href"));
+        Assert.Equal("_blank", resume.GetAttribute("target"));
+    }
 }
