@@ -10,10 +10,12 @@ namespace PortfolioSite.Web.Tests;
 public class ProjectsPageTests : BunitContext
 {
     private readonly FakeProjectsClient _client = new ();
+    private readonly FakeProfileClient _profiles = new();
 
     public ProjectsPageTests()
     {
         Services.AddSingleton<IProjectsClient>(_client);
+        Services.AddSingleton<IProfileClient>(_profiles);
     }
 
     [Fact]
@@ -94,5 +96,15 @@ public class ProjectsPageTests : BunitContext
 
         // Assert
         Assert.Equal("images/placeholder.png", page.Find(".project-card img").GetAttribute("src"));
+    }
+
+    [Fact]
+    public void ProjectsPage_Always_ShowsTheIntro()
+    {
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Single(page.FindAll(".intro"));
     }
 }
