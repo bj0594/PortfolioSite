@@ -10,10 +10,12 @@ namespace PortfolioSite.Web.Tests;
 public class ProjectDetailsPageTests : BunitContext
 {
     private readonly FakeProjectsClient _client = new();
+    private readonly FakeScreen _screen = new();
 
     public ProjectDetailsPageTests()
     {
         Services.AddSingleton<IProjectsClient>(_client);
+        Services.AddSingleton<IScreen>(_screen);
     }
 
     [Fact]
@@ -122,5 +124,19 @@ public class ProjectDetailsPageTests : BunitContext
         // Assert
         Assert.Equal("Repo on GitHub", page.Find("a.main-link").TextContent);
         Assert.Equal("Live demo", page.Find("a.optional-link").TextContent);
+    }
+
+    [Fact]
+    public void ProjectDetailsPage_WideScreenAndDemo_ShowsTheLivePreview()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
+
+        // Act
+        var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "first"));
+
+        // Assert
+        Assert.Equal("https://me.github.io/first/", page.Find("iframe.live-preview").GetAttribute("src"));
     }
 }
