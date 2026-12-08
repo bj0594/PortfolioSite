@@ -160,4 +160,19 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Equal("https://me.github.io/first/", page.Find(".project-card iframe.live-preview").GetAttribute("src"));
     }
+
+    [Fact]
+    public void ProjectsPage_WideScreenWithoutDemo_ShowsTheImage()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Empty(page.FindAll("iframe"));
+        Assert.Equal("images/placeholder.png", page.Find(".project-card img").GetAttribute("src"));
+    }
 }
