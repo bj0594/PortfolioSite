@@ -30,4 +30,17 @@ public class IntroSectionTests : BunitContext
         Assert.Contains("Backend developer", intro.Markup);
         Assert.Contains("I like tests.", intro.Markup);
     }
+
+    [Fact]
+    public void IntroSection_WithPhoto_ShowsIt()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace", Photo = "images/me.jpg" };
+
+        // Act
+        var intro = Render<IntroSection>();
+
+        // Assert
+        Assert.Equal("images/me.jpg", intro.Find("img").GetAttribute("src"));
+    }
 }
