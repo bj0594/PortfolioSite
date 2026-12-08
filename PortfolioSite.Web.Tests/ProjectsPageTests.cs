@@ -175,4 +175,20 @@ public class ProjectsPageTests : BunitContext
         Assert.Empty(page.FindAll("iframe"));
         Assert.Equal("images/placeholder.png", page.Find(".project-card img").GetAttribute("src"));
     }
+
+    [Fact]
+    public void ProjectsPage_WideScreen_OnlyTheSelectedShowsTheLivePreview()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second", DemoUrl = "https://me.github.io/second/" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Single(page.FindAll("iframe"));
+        Assert.NotNull(page.FindAll(".project-card")[1].QuerySelector("img"));
+    }
 }
