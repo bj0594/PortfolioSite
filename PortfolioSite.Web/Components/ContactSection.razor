@@ -1,1 +1,23 @@
-@* The contact section at the bottom of the front page: email, LinkedIn and GitHub *@
+@using PortfolioSite.Core
+@using PortfolioSite.Web.Data
+@inject IProfileClient Profiles
+
+@if (_profile is not null)
+{
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <p>Want to talk? Send me an email, or find me here:</p>
+        <a class="email-link button" href="@($"mailto:{_profile.Email}")">Email</a>
+        <a class="linkedin-link button" href="@_profile.LinkedInUrl" target="_blank">LinkedIn</a>
+        <a class="github-profile-link button" href="@_profile.GitHubUrl" target="_blank">GitHub</a>
+    </section>
+}
+
+@code {
+    private Profile? _profile;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _profile = await Profiles.GetProfileAsync();
+    }
+}
