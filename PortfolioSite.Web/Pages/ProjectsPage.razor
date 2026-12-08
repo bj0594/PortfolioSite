@@ -39,7 +39,7 @@
                         </div>
                     }
                     <article class="project-card @(selected ? "selected" : "")" @onclick="() => _selected = project">
-                        @if (_wide && project.HasDemo)
+                        @if (selected && _wide && project.HasDemo)
                         {
                             <iframe class="live-preview" src="@project.DemoUrl" title="@project.Title"></iframe>
                         }
