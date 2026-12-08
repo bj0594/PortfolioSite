@@ -33,7 +33,7 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectsPage_OneInTheFile_CardShowsTitleSummaryAndTech()
+    public void ProjectsPage_OneInTheFile_CardShowsTitleAndSummaryAndAboutShowsTech()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "A library API with loans", Tech = ["C#", "ASP.NET Core"] });
@@ -43,9 +43,10 @@ public class ProjectsPageTests : BunitContext
 
         // Assert
         var card = page.Find(".project-card");
-        Assert.Equal("First", card.QuerySelector("h2")!.TextContent);
+        Assert.DoesNotContain("C#, ASP.NET Core", card.TextContent);
+        Assert.Equal("First", card.QuerySelector("h3")!.TextContent);
         Assert.Contains("A library API with loans", card.TextContent);
-        Assert.Contains("C#, ASP.NET Core", card.TextContent);
+        Assert.Contains("C#, ASP.NET Core", page.Find(".project-about").TextContent);
     }
 
     [Fact]
