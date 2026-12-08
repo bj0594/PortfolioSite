@@ -26,7 +26,8 @@ else
     <div class="projects-grid">
         @foreach (var project in _projects)
         {
-            <article class="project-card">
+            var selected = project == _selected;
+            <article class="project-card @(selected ? "selected" : "")">
                 <a href="projects/@project.Slug">
                     <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
                     <h2>@project.Title</h2>
@@ -40,6 +41,7 @@ else
 
 @code {
     private IReadOnlyList<Project>? _projects;
+    private Project? _selected;
     private bool _failed;
 
     protected override async Task OnInitializedAsync()
@@ -48,6 +50,7 @@ else
         {
             var all = await Client.GetProjectsAsync();
             _projects = new ProjectService(all).GetProjects();
+            _selected = _projects.FirstOrDefault();
         }
         catch (HttpRequestException)
         {
