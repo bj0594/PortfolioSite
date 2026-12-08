@@ -4,6 +4,8 @@ namespace PortfolioSite.Core;
 public class Profile
 {
     public string Name { get; set; } = "";
+    public string Role { get; set; } = "";
+    public string Intro { get; set; } = "";
     public string? Photo { get; set; }
     public string ResumeUrl { get; set; } = "";
     public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
