@@ -107,4 +107,20 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Single(page.FindAll(".intro"));
     }
+
+    [Fact]
+    public void ProjectsPage_TwoInTheFile_FirstIsSelected()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        var cards = page.FindAll(".project-card");
+        Assert.Contains("selected", cards[0].ClassList);
+        Assert.DoesNotContain("selected", cards[1].ClassList);
+    }
 }
