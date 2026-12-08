@@ -23,18 +23,35 @@ else if (_projects.Count == 0)
 }
 else
 {
-    <div class="projects-grid">
+    <div class="projects-list">
         @foreach (var project in _projects)
         {
             var selected = project == _selected;
-            <article class="project-card @(selected ? "selected" : "")">
-                <a href="projects/@project.Slug">
-                    <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
-                    <h2>@project.Title</h2>
-                </a>
-                <p>@project.Summary</p>
-                <p>@string.Join(", ", project.Tech)</p>
-            </article>
+            <div class="project-row @(selected ? "selected" : "")">
+                @if (selected)
+                {
+                    <div class="project-about">
+                        <h3>@project.Title</h3>
+                        <p>@project.Summary</p>
+                        <p class="project-tech">@string.Join(", ", project.Tech)</p>
+                    </div>
+                }
+                <article class="project-card @(selected ? "selected" : "")">
+                    <a href="projects/@project.Slug">
+                        <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
+                        <h2>@project.Title</h2>
+                    </a>
+                    <p>@project.Summary</p>
+                    <p>@string.Join(", ", project.Tech)</p>
+                    @if (selected)
+                    {
+                        <div class="project-buttons">
+                            <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
+                            <a class="open-link button" href="projects/@project.Slug">Open</a>
+                        </div>
+                    }
+                </article>
+            </div>
         }
     </div>
 }

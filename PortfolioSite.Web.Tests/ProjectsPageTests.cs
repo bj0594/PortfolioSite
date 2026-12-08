@@ -59,7 +59,7 @@ public class ProjectsPageTests : BunitContext
         var page = Render< ProjectsPage>();
 
         // Assert
-        Assert.Equal("projects/second", page.FindAll(".project-card a")[1].GetAttribute("href"));
+        Assert.Equal("projects/second", page.FindAll(".project-card > a")[1].GetAttribute("href"));
     }
 
     [Fact]
