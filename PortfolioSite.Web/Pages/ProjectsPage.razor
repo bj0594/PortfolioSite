@@ -5,13 +5,14 @@
 
 <PageTitle>Projects</PageTitle>
 
-<h1>Projects</h1>
+<IntroSection />
+
+<h2>Projects</h2>
 
 @if (_failed)
 {
     <p>Could not load projects</p>
 }
-
 else if (_projects is null)
 {
     <p>Loading…</p>

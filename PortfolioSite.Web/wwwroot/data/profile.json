@@ -1,0 +1,10 @@
+{
+  "name": "Your name",
+  "role": "Backend developer, C# / .NET",
+  "intro": "Two or three sentences about who you are and what you are looking for.",
+  "photo": null,
+  "email": "you@example.com",
+  "linkedInUrl": "https://www.linkedin.com/in/your-name",
+  "gitHubUrl": "https://github.com/bj0594",
+  "resumeUrl": "files/resume.pdf"
+}

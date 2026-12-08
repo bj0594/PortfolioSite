@@ -10,5 +10,6 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
 
 builder.Services.AddScoped<IProjectsClient, ProjectsClient>();
+builder.Services.AddScoped<IProfileClient, ProfileClient>();
 
 await builder.Build().RunAsync();
