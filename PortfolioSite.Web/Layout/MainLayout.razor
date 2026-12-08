@@ -5,7 +5,8 @@
 
 <header class="site-header">
     <a class="menu-name" href="">@_profile?.Name</a>
-    <nav>
+    <button class="menu-toggle" type="button" aria-label="Menu" @onclick="() => _open = !_open">≡</button>
+    <nav class="@(_open ? "open" : "")">
         <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
         @if (_profile is not null)
@@ -19,6 +20,7 @@
 
 @code {
     private Profile? _profile;
+    private bool _open;
 
     protected override async Task OnInitializedAsync()
     {
