@@ -191,4 +191,18 @@ public class ProjectsPageTests : BunitContext
         Assert.Single(page.FindAll("iframe"));
         Assert.NotNull(page.FindAll(".project-card")[1].QuerySelector("img"));
     }
+
+    [Fact]
+    public void ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheImageAndALiveDemoButton()
+    {
+        // Arrange (FakeScreen is narrow unless a test says otherwise)
+        _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Empty(page.FindAll("iframe"));
+        Assert.Equal("https://me.github.io/first/", page.Find("a.live-demo-link").GetAttribute("href"));
+    }
 }
