@@ -1,1 +1,23 @@
-@* The intro at the top of the front page: name, role, intro text and photo *@
+@using PortfolioSite.Core
+@using PortfolioSite.Web.Data
+@inject IProfileClient Profiles
+
+@if (_profile is not null)
+{
+    <section id="about" class="intro">
+        <div class="intro-text">
+            <h1>@_profile.Name</h1>
+            <p class="intro-role">@_profile.Role</p>
+            <p>@_profile.Intro</p>
+        </div>
+    </section>
+}
+
+@code {
+    private Profile? _profile;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _profile = await Profiles.GetProfileAsync();
+    }
+}
