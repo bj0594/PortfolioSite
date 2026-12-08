@@ -7,51 +7,53 @@
 
 <IntroSection />
 
-<h2>Projects</h2>
+<section id="projects" class="projects">
+    <h2>Projects</h2>
 
-@if (_failed)
-{
-    <p>Could not load projects</p>
-}
-else if (_projects is null)
-{
-    <p>Loading…</p>
-}
-else if (_projects.Count == 0)
-{
-    <p>No projects yet</p>
-}
-else
-{
-    <div class="projects-list">
-        @foreach (var project in _projects)
-        {
-            var selected = project == _selected;
-            <div class="project-row @(selected ? "selected" : "")">
-                @if (selected)
-                {
-                    <div class="project-about">
-                        <h3>@project.Title</h3>
-                        <p>@project.Summary</p>
-                        <p class="project-tech">@string.Join(", ", project.Tech)</p>
-                    </div>
-                }
-                <article class="project-card @(selected ? "selected" : "")" @onclick="() => _selected = project">
-                    <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
-                    <h3>@project.Title</h3>
-                    <p>@project.Summary</p>
+    @if (_failed)
+    {
+        <p>Could not load projects</p>
+    }
+    else if (_projects is null)
+    {
+        <p>Loading…</p>
+    }
+    else if (_projects.Count == 0)
+    {
+        <p>No projects yet</p>
+    }
+    else
+    {
+        <div class="projects-list">
+            @foreach (var project in _projects)
+            {
+                var selected = project == _selected;
+                <div class="project-row @(selected ? "selected" : "")">
                     @if (selected)
                     {
-                        <div class="project-buttons">
-                            <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
-                            <a class="open-link button" href="projects/@project.Slug">Open</a>
+                        <div class="project-about">
+                            <h3>@project.Title</h3>
+                            <p>@project.Summary</p>
+                            <p class="project-tech">@string.Join(", ", project.Tech)</p>
                         </div>
                     }
-                </article>
-            </div>
-        }
-    </div>
-}
+                    <article class="project-card @(selected ? "selected" : "")" @onclick="() => _selected = project">
+                        <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
+                        <h3>@project.Title</h3>
+                        <p>@project.Summary</p>
+                        @if (selected)
+                        {
+                            <div class="project-buttons">
+                                <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
+                                <a class="open-link button" href="projects/@project.Slug">Open</a>
+                            </div>
+                        }
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>
 
 @code {
     private IReadOnlyList<Project>? _projects;
