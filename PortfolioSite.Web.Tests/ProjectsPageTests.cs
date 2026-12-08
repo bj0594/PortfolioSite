@@ -11,11 +11,13 @@ public class ProjectsPageTests : BunitContext
 {
     private readonly FakeProjectsClient _client = new ();
     private readonly FakeProfileClient _profiles = new();
+    private readonly FakeScreen _screen = new();
 
     public ProjectsPageTests()
     {
         Services.AddSingleton<IProjectsClient>(_client);
         Services.AddSingleton<IProfileClient>(_profiles);
+        Services.AddSingleton<IScreen>(_screen);
     }
 
     [Fact]
@@ -143,5 +145,19 @@ public class ProjectsPageTests : BunitContext
         Assert.DoesNotContain("selected", cards[0].ClassList);
         Assert.Contains("selected", cards[1].ClassList);
         Assert.Equal("projects/second", Assert.Single(page.FindAll("a.open-link")).GetAttribute("href"));
+    }
+
+    [Fact]
+    public void ProjectsPage_WideScreenAndDemo_SelectedShowsTheLivePreview()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Equal("https://me.github.io/first/", page.Find(".project-card iframe.live-preview").GetAttribute("src"));
     }
 }
