@@ -1,5 +1,22 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
+@using PortfolioSite.Core
+@using PortfolioSite.Web.Data
+@inject IProfileClient Profiles
 
-<nav><a href="">Projects</a></nav>
+<header class="site-header">
+    <a class="menu-name" href="">@_profile?.Name</a>
+    <nav>
+        <a href="">Projects</a>
+    </nav>
+</header>
 
 <main>@Body</main>
+
+@code {
+    private Profile? _profile;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _profile = await Profiles.GetProfileAsync();
+    }
+}
