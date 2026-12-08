@@ -26,4 +26,11 @@ public class ProfileClientTests
         Assert.Equal("Ada Lovelace", profile.Name);
         Assert.Equal("files/resume.pdf", profile.ResumeUrl);
     }
+
+    [Fact]
+    public async Task GetProfileAsync_FileIsMissing_ThrowsHttpRequestException()
+    {
+        // Act and Assert (the stub answers 404 for a path it has no file for)
+        await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProfileAsync());
+    }
 }
