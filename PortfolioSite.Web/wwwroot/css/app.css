@@ -97,15 +97,44 @@ body {
     background: #f6f8fa;
 }
 
-nav {
+/* The menu: my name on the left, the links and the resume on the right */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
     padding: 0.75rem 1.5rem;
     background: #1f2328;
+}
+
+.menu-name {
+    margin-right: auto;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
 }
 
 nav a {
     color: #ffffff;
     font-weight: 600;
     text-decoration: none;
+}
+
+.menu-toggle {
+    display: none;
+    padding: 0.25rem 0.75rem;
+    font-size: 1.5rem;
+    color: #ffffff;
+    background: none;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 main {
@@ -118,11 +147,71 @@ img {
     max-width: 100%;
 }
 
-/* The front page: as many cards per row as there is room for */
-.projects-grid {
+/* The intro: the text on the left, the round photo on the right */
+.intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.5rem 0 2rem;
+    border-bottom: 1px solid #d0d7de;
+}
+
+.intro-role {
+    font-weight: 600;
+}
+
+.intro-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* The projects: the selected one is big, with its about on the left. The others are small and grey */
+.project-row {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: 1fr 2fr;
     gap: 1.5rem;
+    align-items: center;
+    margin: 1.5rem 0;
+}
+
+.project-row:not(.selected) .project-card {
+    grid-column: 2;
+    width: 70%;
+    justify-self: center;
+    opacity: 0.6;
+    filter: grayscale(1);
+    cursor: pointer;
+}
+
+.project-row:not(.selected) .project-card:hover {
+    opacity: 0.9;
+}
+
+.live-preview {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 1rem 1rem;
+}
+
+/* The contact section at the bottom */
+.contact {
+    padding: 2rem 0;
+    border-top: 1px solid #d0d7de;
+}
+
+.contact a {
+    margin: 0 0.5rem 0.5rem 0;
 }
 
 .project-card {
@@ -136,12 +225,6 @@ img {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.project-card a {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-}
-
 .project-card img {
     display: block;
     width: 100%;
@@ -149,7 +232,7 @@ img {
     object-fit: cover;
 }
 
-.project-card h2,
+.project-card h3,
 .project-card p {
     margin: 0.75rem 1rem;
 }
@@ -176,5 +259,41 @@ img {
 @media (max-width: 600px) {
     main {
         padding: 1rem;
+    }
+}
+
+/* Narrow screens (the same 768 px as isWideScreen in index.html): the menu behind the button, and one column */
+@media (max-width: 767px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .intro {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .project-row {
+        grid-template-columns: 1fr;
+    }
+
+    .project-row .project-about {
+        order: 2;
+    }
+
+    .project-row:not(.selected) .project-card {
+        grid-column: auto;
+        width: 85%;
     }
 }
