@@ -1,19 +1,33 @@
 using Bunit;
+using Microsoft.Extensions.DependencyInjection;
+using PortfolioSite.Core;
+using PortfolioSite.Web.Data;
 using PortfolioSite.Web.Layout;
 
 namespace PortfolioSite.Web.Tests;
 
-// The menu links the front page.
+// The menu: my name, the links to the sections, and the resume.
 public class MainLayoutTests : BunitContext
 {
-    [Fact]
-    public void MainLayout_Always_LinksTheFrontPage()
+    private readonly FakeProfileClient _profiles = new();
+
+    public MainLayoutTests()
     {
+        Services.AddSingleton<IProfileClient>(_profiles);
+    }
+
+    [Fact]
+    public void MainLayout_WithProfile_NameLinksToTheTop()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace" };
+
         // Act
         var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
 
         // Assert
-        var links = layout.FindAll("nav a").Select(a => a.GetAttribute("href")).ToList();
-        Assert.Contains("", links);
+        var name = layout.Find("a.menu-name");
+        Assert.Equal("Ada Lovelace", name.TextContent);
+        Assert.Equal("", name.GetAttribute("href"));
     }
 }
