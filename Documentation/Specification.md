@@ -12,7 +12,7 @@ Parts: Core, Web, Workflows, Docs, Mermaid
 
 Main flow: an employer opens the site, reads who I am, clicks through my projects, opens one, and goes on to its live demo or its repo on GitHub. From any page they can open my CV or find out how to contact me.
 
-Frontend: the main flow can be done in the browser (front page with intro, projects and contact; project page)  ✔ (first version) ProjectsPage_TwoInTheFile_ShowsOneCardEach, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks. The new design adds its test names here when its cycles are done.
+Frontend: the main flow can be done in the browser (front page with intro, projects and contact; project page)  ✔ (first version) ProjectsPage_TwoInTheFile_ShowsOneCardEach, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks. ✔ (new design) IntroSection_WithProfile_ShowsNameRoleAndIntro, ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage, ProjectsPage_WideScreenAndDemo_SelectedShowsTheLivePreview, MainLayout_WithProfile_ResumeOpensInANewTab, ContactSection_WithProfile_LinksEmailLinkedInAndGitHub
 
 Core (MUST):
 
@@ -21,7 +21,7 @@ Core (MUST):
 - Link each project to its repo on GitHub
 - Show a "Live demo" button when the project has a demo address
 
-New design (MUST, from the mockups in design/):
+New design (MUST, from the mockups in Mockups/):
 
 - Show an intro at the top: my name, my role, a few sentences and a photo (from profile.json)
 - A menu on every page: my name on the left (to the top of the front page), "Projects" and "Contact" as links, and "Resume" as the only button
@@ -70,9 +70,9 @@ One box per page, and one arrow per link or button. Dotted arrows are the empty 
 
 ### Design
 
-![Mockups](design/mockups.png)
+![Mockups](Mockups/mockups.png)
 
-The mockups for the front page (desktop and phone) and the project page. The red notes explain the choices. ([Excalidraw file](design/mockups.excalidraw), [first sketch](design/first-sketch.excalidraw.png))
+The mockups for the front page (desktop and phone) and the project page. The red notes explain the choices. ([Excalidraw file](Mockups/mockups.excalidraw), [first sketch](Mockups/first-sketch.excalidraw.png))
 
 ## 4 Interface
 
@@ -134,7 +134,8 @@ ProjectDetailsPage  /projects/{slug}  shows:  title, description, what I learned
 
 IScreen
 - Task<bool> IsWideAsync()   → true when the window is at least 768 px wide (JavaScript: matchMedia),
-                               asked once when a page opens. The tests use FakeScreen.
+                               asked once when a page opens. PortfolioSite.Web/Data/IScreen.cs, with BrowserScreen
+                               (the real one) next to it. The tests use FakeScreen.
 IProfileClient
 - Task<Profile> GetProfileAsync()   → GET data/profile.json; HttpRequestException when missing or broken
 ```
@@ -185,7 +186,7 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Web: the project page shows "Could not load projects" when the file cannot be read
 
 ### Show the title, summary and tech
-- [ ] Web: each card shows the title and the summary, and the selected project shows its tech in the about beside it
+- [x] Web: each card shows the title and the summary, and the selected project shows its tech in the about beside it
 - [x] Web: the project page shows the title and the tech
 
 ### A missing or broken data file
@@ -193,34 +194,37 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Web client: GetProjectsAsync fails with HttpRequestException when the file is broken (the pages then show "Could not load projects")
 
 ### Show who I am
-- [ ] Core: HasPhoto is true when Photo is set, and false when it is missing or blank
-- [ ] Web client: GetProfileAsync calls GET data/profile.json and reads the profile
-- [ ] Web client: GetProfileAsync fails with HttpRequestException when the file is missing or broken
-- [ ] Web: the intro shows the name, the role and the intro text
-- [ ] Web: the intro shows the photo only when HasPhoto
+- [x] Core: HasPhoto is true when Photo is set, and false when it is missing or blank
+- [x] Web client: GetProfileAsync calls GET data/profile.json and reads the profile
+- [x] Web client: GetProfileAsync fails with HttpRequestException when the file is missing or broken
+- [x] Web: the intro shows the name, the role and the intro text
+- [x] Web: the intro shows the photo only when HasPhoto
+- [x] Web: the front page shows the intro above the projects
 
 ### The menu
-- [ ] Web: the menu shows my name, linking to the top of the front page
-- [ ] Web: "Projects" and "Contact" link to their sections on the front page, also from the project page
-- [ ] Web: "Resume" is a button that opens ResumeUrl in a new tab
-- [ ] Web: the ≡ button shows and hides the links
+- [x] Web: the menu shows my name, linking to the top of the front page
+- [x] Web: "Projects" and "Contact" link to their sections on the front page, also from the project page
+- [x] Web: "Resume" is a button that opens ResumeUrl in a new tab
+- [x] Web: the ≡ button shows and hides the links
 
 ### Select a project
-- [ ] Web: the first project is selected when the page opens
-- [ ] Web: clicking a card selects it, and only one project is selected at a time
-- [ ] Web: only the selected project shows the about beside it, and the "GitHub" and "Open" buttons
-- [ ] Web: "Open" goes to the project page
+- [x] Web: the first project is selected when the page opens
+- [x] Web: clicking a card selects it, and only one project is selected at a time
+- [x] Web: only the selected project shows the about beside it, and the "GitHub" and "Open" buttons
+- [x] Web: "Open" goes to the project page
 
 ### Live preview
-- [ ] Web: on a wide screen, the selected project with a demo shows its demo in a live preview
-- [ ] Web: a project without a demo shows its image, also on a wide screen
-- [ ] Web: projects that are not selected show their image, not a live preview
-- [ ] Web: on a narrow screen, the selected project shows its image and a "Live demo" button when it has a demo
-- [ ] Web: the project page shows the live preview on a wide screen, and the image on a narrow screen
+- [x] Web: on a wide screen, the selected project with a demo shows its demo in a live preview
+- [x] Web: a project without a demo shows its image, also on a wide screen
+- [x] Web: projects that are not selected show their image, not a live preview
+- [x] Web: on a narrow screen, the selected project shows its image and a "Live demo" button when it has a demo
+- [x] Web: the project page shows the live preview on a wide screen, and the image on a narrow screen
 
 ### Contact
-- [ ] Web: the contact section has "Email" (mailto), "LinkedIn" and "GitHub" from the profile
-- [ ] Web: the intro and the contact section are left out when profile.json cannot be read, and the projects are still shown
+- [x] Web: the contact section has "Email" (mailto), "LinkedIn" and "GitHub" from the profile
+- [x] Web: the intro and the contact section are left out when profile.json cannot be read, and the projects are still shown
+- [x] Web: the front page shows the contact section at the bottom
+- [x] Web: the menu still shows "Projects" and "Contact" when profile.json cannot be read
 
 ### Infrastructure
 - [x] Workflows: build and test run on every push and pull request
@@ -250,16 +254,16 @@ Later questions:
 - Decision: a 404.html redirect on GitHub Pages, so /projects/{slug} also works when opened directly
 - Decision: a missing or broken projects.json gives the same message, "Could not load projects": the client turns a broken file into HttpRequestException, so the pages only catch one kind of error
 - Decision: no test for the loading state ("Loading…"): it only shows for a moment, and it is not a rule in §2
-- Decision: diagrams are Mermaid files in diagrams/, saved as SVG and shown as images
-- Decision: the mockups are Excalidraw files in design/, with a PNG next to them, so they show on GitHub
-- Decision (new design): the front page has an intro, the projects with one selected at a time, and a contact section, from the mockups in design/
+- Decision: the documentation is in Documentation/: this file, the diagrams (Mermaid files in diagrams/, saved as SVG and shown as images) and the mockups
+- Decision: the mockups are Excalidraw files in Mockups/, with a PNG next to them, so they show on GitHub
+- Decision (new design): the front page has an intro, the projects with one selected at a time, and a contact section, from the mockups in Mockups/
 - Decision: a project is selected by clicking, and the first is selected when the page opens (selecting by scrolling is in Later)
 - Decision: the live preview (an iframe with DemoUrl) is only for the selected project, and only on a wide screen (at least 768 px). On a phone it shows the image and a "Live demo" button: an iframe on a phone catches the scrolling, is too small to use, and loads a whole app over mobile data
 - Decision: IScreen (IsWideAsync, with JavaScript matchMedia) decides wide or narrow once when a page opens, so the pages can be tested with FakeScreen
 - Decision: the menu has my name on the left, "Projects" and "Contact" as links, and "Resume" as the only button (the most important action for a recruiter)
 - Decision: no Experience section (the CV covers it), and no contact form (it needs a server or an outside service, and gets spam). Email, LinkedIn and GitHub instead
 - Decision: the profile (name, role, intro, photo, links, CV) is in data/profile.json, like the projects, so I change my text without changing code. The CV is a PDF in wwwroot/files/
-- Decision: ProjectsPage stays the page at /, with IntroSection and ContactSection as components on it
+- Decision: ProjectsPage stays the page at /, with IntroSection and ContactSection (in Components/) as components on it. They and the menu each read profile.json themselves, so each can be left out on its own
 - Decision: tests from the first version that change with the new design: ProjectsPage_TwoInTheFile_EachCardLinksToItsPage (now "Open" on the selected project), ProjectsPage_OneInTheFile_CardShowsTitleSummaryAndTech (the tech moves to the about beside the selected card) and MainLayout_Always_LinksTheFrontPage (the new menu). They are changed in the cycles for Select a project, Show the title, summary and tech, and The menu
 - Assumption: every project in the file has a public repo on GitHub
 - Assumption: the demos can be shown in an iframe (GitHub Pages allows it). A demo that refuses shows an empty frame: then I leave the live preview out for it (checked by hand)
