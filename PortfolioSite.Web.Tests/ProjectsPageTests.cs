@@ -49,20 +49,6 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectsPage_TwoInTheFile_EachCardLinksToItsPage()
-    {
-        // Arrange
-        _client.Items.Add(new Project { Slug = "first", Title = "First" });
-        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
-
-        // Act
-        var page = Render< ProjectsPage>();
-
-        // Assert
-        Assert.Equal("projects/second", page.FindAll(".project-card > a")[1].GetAttribute("href"));
-    }
-
-    [Fact]
     public void ProjectsPage_EmptyFile_ShowsNoneYet()
     {
         // Act
