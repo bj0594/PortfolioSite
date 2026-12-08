@@ -139,4 +139,22 @@ public class ProjectsPageTests : BunitContext
         Assert.Equal("https://github.com/me/first", Assert.Single(page.FindAll("a.github-link")).GetAttribute("href"));
         Assert.Equal("projects/first", Assert.Single(page.FindAll("a.open-link")).GetAttribute("href"));
     }
+
+    [Fact]
+    public void ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+
+        // Act
+        page.FindAll(".project-card")[1].Click();
+
+        // Assert
+        var cards = page.FindAll(".project-card");
+        Assert.DoesNotContain("selected", cards[0].ClassList);
+        Assert.Contains("selected", cards[1].ClassList);
+        Assert.Equal("projects/second", Assert.Single(page.FindAll("a.open-link")).GetAttribute("href"));
+    }
 }
