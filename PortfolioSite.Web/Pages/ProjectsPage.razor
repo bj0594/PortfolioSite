@@ -53,6 +53,10 @@
                         {
                             <div class="project-buttons">
                                 <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
+                                @if (!_wide && project.HasDemo)
+                                {
+                                    <a class="live-demo-link button" href="@project.DemoUrl" target="_blank">Live demo</a>
+                                }
                                 <a class="open-link button" href="projects/@project.Slug">Open</a>
                             </div>
                         }
