@@ -18,6 +18,13 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _profile = await Profiles.GetProfileAsync();
+        try
+        {
+            _profile = await Profiles.GetProfileAsync();
+        }
+        catch (HttpRequestException)
+        {
+            // No profile: the contact section is left out, and the projects are still shown.
+        }
     }
 }
