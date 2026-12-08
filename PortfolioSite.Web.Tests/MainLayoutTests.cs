@@ -70,4 +70,20 @@ public class MainLayoutTests : BunitContext
         layout.Find("button.menu-toggle").Click();
         Assert.DoesNotContain("open", layout.Find("nav").ClassList);
     }
+
+    [Fact]
+    public void MainLayout_ProfileCannotBeRead_StillShowsTheLinks()
+    {
+        // Arrange
+        _profiles.Fail = true;
+
+        // Act
+        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
+
+        // Assert
+        var links = layout.FindAll("nav a").Select(a => a.GetAttribute("href")).ToList();
+        Assert.Contains("#projects", links);
+        Assert.Contains("#contact", links);
+        Assert.Empty(layout.FindAll("a.resume-button"));
+    }
 }
