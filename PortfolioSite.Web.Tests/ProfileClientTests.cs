@@ -33,4 +33,14 @@ public class ProfileClientTests
         // Act and Assert (the stub answers 404 for a path it has no file for)
         await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProfileAsync());
     }
+
+    [Fact]
+    public async Task GetProfileAsync_FileIsBroken_ThrowsHttpRequestException()
+    {
+        // Arrange: a comma too many, as when the profile is changed by hand
+        _handler.Respond("/data/profile.json", """{ "name": "Ada Lovelace", }""");
+
+        // Act and Assert
+        await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProfileAsync());
+    }
 }
