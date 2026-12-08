@@ -7,6 +7,9 @@ public class Profile
     public string Role { get; set; } = "";
     public string Intro { get; set; } = "";
     public string? Photo { get; set; }
+    public string Email { get; set; } = "";
+    public string LinkedInUrl { get; set; } = "";
+    public string GitHubUrl { get; set; } = "";
     public string ResumeUrl { get; set; } = "";
     public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
 }
