@@ -41,28 +41,31 @@
                     <article class="project-card @(selected ? "selected" : "")" @onclick="() => _selected = project">
                         @if (selected && _wide && project.HasDemo)
                         {
+                            <div class="window-bar"><span></span><span></span><span></span></div>
                             <iframe class="live-preview" src="@project.DemoUrl" title="@project.Title"></iframe>
                         }
                         else
                         {
                             <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
                         }
-                        <h3>@project.Title</h3>
-                        @if (!selected)
-                        {
-                            <p>@project.Summary</p>
-                        }
-                        @if (selected)
-                        {
-                            <div class="project-buttons">
-                                <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
-                                @if (!_wide && project.HasDemo)
-                                {
-                                    <a class="live-demo-link button" href="@project.DemoUrl" target="_blank">Live demo</a>
-                                }
-                                <a class="open-link button" href="projects/@project.Slug">Open</a>
-                            </div>
-                        }
+                        <div class="card-footer">
+                            <h3>@project.Title</h3>
+                            @if (!selected)
+                            {
+                                <p>@project.Summary</p>
+                            }
+                            @if (selected)
+                            {
+                                <div class="project-buttons">
+                                    <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
+                                    @if (!_wide && project.HasDemo)
+                                    {
+                                        <a class="live-demo-link button" href="@project.DemoUrl" target="_blank">Live demo</a>
+                                    }
+                                    <a class="open-link button" href="projects/@project.Slug">Open</a>
+                                </div>
+                            }
+                        </div>
                     </article>
                 </div>
             }

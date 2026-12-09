@@ -22,14 +22,24 @@ else
 {
     <PageTitle>@_project.Title</PageTitle>
     <h1>@_project.Title</h1>
-    @if (_wide && _project.HasDemo)
-    {
-        <iframe class="live-preview" src="@_project.DemoUrl" title="@_project.Title"></iframe>
-    }
-    else
-    {
-        <img src="@_project.ImageOrPlaceholder" alt="@_project.Title" />
-    }
+    <div class="details-preview">
+        @if (_wide && _project.HasDemo)
+        {
+            <div class="window-bar"><span></span><span></span><span></span></div>
+            <iframe class="live-preview" src="@_project.DemoUrl" title="@_project.Title"></iframe>
+        }
+        else
+        {
+            <img src="@_project.ImageOrPlaceholder" alt="@_project.Title" />
+        }
+    </div>
+    <div class="project-links">
+        <a class="main-link button" href="@_project.RepoUrl" target="_blank">Repo on GitHub</a>
+        @if (_project.HasDemo)
+        {
+            <a class="optional-link button" href="@_project.DemoUrl" target="_blank">Live demo</a>
+        }
+    </div>
     <div class="project-details">
         <section class="details-about">
             <h2>About</h2>
@@ -49,11 +59,6 @@ else
         <h2>What I learned</h2>
         <p>@_project.Learned</p>
     </section>
-    <a class="main-link" href="@_project.RepoUrl" target="_blank">Repo on GitHub</a>
-    @if (_project.HasDemo)
-    {
-        <a class="optional-link button" href="@_project.DemoUrl" target="_blank">Live demo</a>
-    }
 }
 
 @code {
