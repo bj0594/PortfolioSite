@@ -231,4 +231,21 @@ public class ProjectsPageTests : BunitContext
         Assert.Empty(page.FindAll("#contact"));
         Assert.Single(page.FindAll(".project-card"));
     }
+
+    [Fact]
+    public void ProjectsPage_TwoInTheFile_SummaryIsInTheAboutOfTheSelectedAndInTheCardOfTheOther()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "The first summary" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second", Summary = "The second summary" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        var cards = page.FindAll(".project-card");
+        Assert.DoesNotContain("The first summary", cards[0].TextContent);
+        Assert.Contains("The first summary", page.Find(".project-about").TextContent);
+        Assert.Contains("The second summary", cards[1].TextContent);
+    }
 }
