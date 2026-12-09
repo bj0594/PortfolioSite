@@ -88,22 +88,58 @@ code {
     text-align: start;
 }
 
-/* The page: the menu on top, and the content in a readable column */
+/* The look: dark like an editor, with monospace for the details a developer reads */
+:root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #3fb950;
+    --blue: #58a6ff;
+    --purple: #d2a8ff;
+    --orange: #ffa657;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    line-height: 1.5;
-    color: #1f2328;
-    background: #f6f8fa;
+    font-family: var(--sans);
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
 }
 
 h1,
 h2,
 h3 {
     line-height: 1.25;
+    color: var(--text);
 }
 
-/* The menu: my name on the left, the links and the resume on the right */
+a {
+    color: var(--blue);
+}
+
+::selection {
+    background: rgba(63, 185, 80, 0.35);
+}
+
+/* The section titles look like comments in code: // Projects */
+main h2 {
+    font-family: var(--mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+main h2::before {
+    content: "// ";
+    color: var(--muted);
+}
+
+/* The menu: ~/name on the left, the links and the resume on the right */
 .site-header {
     position: sticky;
     top: 0;
@@ -113,15 +149,22 @@ h3 {
     align-items: center;
     gap: 1rem;
     padding: 0.75rem 1.5rem;
-    background: #1f2328;
+    background: rgba(1, 4, 9, 0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
 }
 
 .menu-name {
     margin-right: auto;
-    color: #ffffff;
-    font-size: 1.1rem;
+    color: var(--text);
+    font-family: var(--mono);
     font-weight: 700;
     text-decoration: none;
+}
+
+.menu-name::before {
+    content: "~/";
+    color: var(--green);
 }
 
 nav {
@@ -131,23 +174,24 @@ nav {
 }
 
 nav a {
-    color: #ffffff;
-    font-weight: 600;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.95rem;
     text-decoration: none;
 }
 
 nav a:not(.button):hover {
-    text-decoration: underline;
+    color: var(--text);
 }
 
 .menu-toggle {
     display: none;
-    padding: 0.25rem 0.75rem;
-    font-size: 1.5rem;
+    padding: 0.2rem 0.7rem;
+    font-size: 1.4rem;
     line-height: 1;
-    color: #ffffff;
+    color: var(--text);
     background: none;
-    border: 1px solid #ffffff;
+    border: 1px solid var(--border);
     border-radius: 6px;
     cursor: pointer;
 }
@@ -167,64 +211,96 @@ img {
     max-width: 100%;
 }
 
-/* The buttons: blue, and the same everywhere */
+/* The placeholder is a light image: turned dark, so it fits the page */
+img[src$="placeholder.png"] {
+    filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* The buttons: dark with a border, and green for the main action */
 .button {
     display: inline-block;
-    padding: 0.5rem 1rem;
-    color: #ffffff;
-    background: #0969da;
+    padding: 0.45rem 1rem;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 0.9rem;
     text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
 }
 
 .button:hover {
-    background: #0550ae;
+    border-color: var(--muted);
+    background: #262c36;
+}
+
+.resume-button,
+.open-link,
+.main-link {
+    color: #ffffff;
+    background: #238636;
+    border-color: rgba(240, 246, 252, 0.1);
+}
+
+.resume-button:hover,
+.open-link:hover,
+.main-link:hover {
+    background: #2ea043;
+    border-color: rgba(240, 246, 252, 0.1);
 }
 
 /* The intro: an about box with the text, and the round photo beside it */
 .intro {
     display: flex;
     align-items: center;
-    gap: 2rem;
-    padding: 1rem 0 2rem;
-    border-bottom: 1px solid #d0d7de;
+    gap: 2.5rem;
+    padding: 2rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .intro-text {
     flex: 1;
-    padding: 1.5rem 1.75rem;
-    background: #ffffff;
-    border: 1px solid #d0d7de;
+    padding: 1.75rem 2rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 .intro-text h1 {
     margin: 0;
-    font-size: 2rem;
+    font-size: 2.25rem;
+    letter-spacing: -0.02em;
 }
 
 .intro-role {
-    margin: 0.25rem 0 1rem;
-    color: #0969da;
-    font-weight: 600;
+    margin: 0.35rem 0 1.1rem;
+    color: var(--green);
+    font-family: var(--mono);
+    font-size: 0.95rem;
+}
+
+.intro-role::before {
+    content: "> ";
+    color: var(--muted);
 }
 
 .intro-text p:last-child {
     margin-bottom: 0;
+    color: #c9d1d9;
 }
 
 .intro-photo {
     flex-shrink: 0;
     width: 220px;
     height: 220px;
-    border: 4px solid #ffffff;
+    border: 3px solid var(--green);
     border-radius: 50%;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0 0 6px rgba(63, 185, 80, 0.15);
     object-fit: cover;
 }
 
-/* The projects: the selected one is big, with its about on the left. The others are small and grey */
+/* The projects: the selected one is big, with its about on the left. The others are small and dim */
 .project-row {
     display: grid;
     grid-template-columns: 1fr 2fr;
@@ -234,46 +310,54 @@ img {
 }
 
 .project-about {
-    padding: 1rem 1.25rem;
-    background: #ffffff;
-    border: 2px dashed #8c959f;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
+    border: 1px dashed var(--border);
     border-radius: 12px;
 }
 
 .project-about h3 {
     margin-top: 0;
+    font-family: var(--mono);
+    color: var(--blue);
+}
+
+.project-about p {
+    color: #c9d1d9;
 }
 
 .project-tech {
-    color: #57606a;
-    font-size: 0.95rem;
+    margin-bottom: 0;
+    color: var(--purple) !important;
+    font-family: var(--mono);
+    font-size: 0.85rem;
 }
 
 .project-card {
     overflow: hidden;
-    background: #ffffff;
-    border: 1px solid #d0d7de;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 .project-card.selected {
-    border: 3px solid #1f2328;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 0 1px var(--green), 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .project-row:not(.selected) .project-card {
     grid-column: 2;
     width: 70%;
     justify-self: center;
-    opacity: 0.6;
-    filter: grayscale(1);
+    opacity: 0.5;
+    filter: grayscale(0.8);
     cursor: pointer;
-    transition: opacity 0.15s;
+    transition: opacity 0.15s, filter 0.15s;
 }
 
 .project-row:not(.selected) .project-card:hover {
-    opacity: 0.9;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    opacity: 0.85;
+    filter: none;
 }
 
 .project-card img {
@@ -289,7 +373,8 @@ img {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
+    border-top: 1px solid var(--border);
 }
 
 .card-footer h3,
@@ -297,8 +382,14 @@ img {
     margin: 0;
 }
 
+.card-footer h3 {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+}
+
 .card-footer p {
-    color: #57606a;
+    color: var(--muted);
+    font-size: 0.95rem;
 }
 
 .project-buttons {
@@ -308,20 +399,28 @@ img {
     margin-left: auto;
 }
 
-/* The live preview: a window with three dots on top, like a browser */
+/* The live preview: a window with three dots on top, like an editor */
 .window-bar {
     display: flex;
-    gap: 6px;
-    padding: 8px 12px;
-    background: #eaeef2;
-    border-bottom: 1px solid #d0d7de;
+    gap: 7px;
+    padding: 9px 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
 }
 
 .window-bar span {
-    width: 10px;
-    height: 10px;
-    border: 1.5px solid #57606a;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
+    background: #ff5f56;
+}
+
+.window-bar span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.window-bar span:nth-child(3) {
+    background: #27c93f;
 }
 
 .live-preview {
@@ -334,12 +433,16 @@ img {
 
 /* The contact section at the bottom */
 .contact {
-    padding: 2rem 0;
-    border-top: 1px solid #d0d7de;
+    padding: 2rem 0 3rem;
+    border-top: 1px solid var(--border);
 }
 
 .contact h2 {
     margin-top: 0;
+}
+
+.contact p {
+    color: #c9d1d9;
 }
 
 .contact a {
@@ -349,24 +452,27 @@ img {
 /* The project page: back link, title, preview, buttons, and the boxes under them */
 .back-link {
     display: inline-block;
-    margin-bottom: 0.5rem;
-    color: #0969da;
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.9rem;
     text-decoration: none;
 }
 
 .back-link:hover {
-    text-decoration: underline;
+    color: var(--blue);
 }
 
 main > h1 {
     margin: 0 0 1rem;
+    font-family: var(--mono);
     font-size: 2rem;
 }
 
 .details-preview {
     overflow: hidden;
-    background: #ffffff;
-    border: 1px solid #d0d7de;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
@@ -393,27 +499,43 @@ main > h1 {
 .details-about,
 .details-tech,
 .details-learned {
-    padding: 1rem 1.25rem;
-    background: #ffffff;
-    border: 1px solid #d0d7de;
+    padding: 1.1rem 1.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
+}
+
+.details-about p,
+.details-learned p {
+    margin-bottom: 0;
+    color: #c9d1d9;
 }
 
 .details-about h2,
 .details-tech h2,
 .details-learned h2 {
     margin-top: 0;
-    font-size: 1.25rem;
+    font-size: 1.05rem;
 }
 
+/* Tech: one tag per technology */
 .details-tech ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
 .details-tech li {
-    padding: 0.15rem 0;
+    padding: 0.15rem 0.6rem;
+    color: var(--purple);
+    background: rgba(210, 168, 255, 0.08);
+    border: 1px solid rgba(210, 168, 255, 0.3);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.85rem;
 }
 
 .details-learned {
@@ -455,7 +577,7 @@ main > h1 {
 
     .intro {
         flex-direction: column-reverse;
-        gap: 1.25rem;
+        gap: 1.5rem;
     }
 
     .intro-photo {
