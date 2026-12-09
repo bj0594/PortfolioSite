@@ -181,4 +181,18 @@ public class ProjectDetailsPageTests : BunitContext
         Assert.Equal(new[] { "About", "Tech", "What I learned" }, page.FindAll("h2").Select(h => h.TextContent));
         Assert.Equal(new[] { "C#", "Blazor" }, page.FindAll(".details-tech li").Select(li => li.TextContent));
     }
+
+    [Fact]
+    public void ProjectDetailsPage_WithOptionalUrl_LinksOpenInANewTab()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", RepoUrl = "https://github.com/me/first", DemoUrl = "https://me.github.io/first/" });
+
+        // Act
+        var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "first"));
+
+        // Assert
+        Assert.Equal("_blank", page.Find("a.main-link").GetAttribute("target"));
+        Assert.Equal("_blank", page.Find("a.optional-link").GetAttribute("target"));
+    }
 }
