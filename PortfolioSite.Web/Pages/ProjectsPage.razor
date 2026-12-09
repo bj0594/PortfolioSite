@@ -48,7 +48,10 @@
                             <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
                         }
                         <h3>@project.Title</h3>
-                        <p>@project.Summary</p>
+                        @if (!selected)
+                        {
+                            <p>@project.Summary</p>
+                        }
                         @if (selected)
                         {
                             <div class="project-buttons">

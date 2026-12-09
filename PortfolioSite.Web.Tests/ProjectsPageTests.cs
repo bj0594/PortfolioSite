@@ -35,7 +35,7 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectsPage_OneInTheFile_CardShowsTitleAndSummaryAndAboutShowsTech()
+    public void ProjectsPage_OneInTheFile_CardShowsTitleAndAboutShowsSummaryAndTech()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "A library API with loans", Tech = ["C#", "ASP.NET Core"] });
@@ -47,7 +47,7 @@ public class ProjectsPageTests : BunitContext
         var card = page.Find(".project-card");
         Assert.DoesNotContain("C#, ASP.NET Core", card.TextContent);
         Assert.Equal("First", card.QuerySelector("h3")!.TextContent);
-        Assert.Contains("A library API with loans", card.TextContent);
+        Assert.Contains("A library API with loans", page.Find(".project-about").TextContent);
         Assert.Contains("C#, ASP.NET Core", page.Find(".project-about").TextContent);
     }
 
