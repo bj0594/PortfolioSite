@@ -168,4 +168,18 @@ public class ProjectDetailsPageTests : BunitContext
         Assert.Equal("", back.GetAttribute("href"));
         Assert.Equal("← All projects", back.TextContent);
     }
+
+    [Fact]
+    public void ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", Description = "A library API", Learned = "TDD with xUnit", Tech = ["C#", "Blazor"] });
+
+        // Act
+        var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "first"));
+
+        // Assert
+        Assert.Equal(new[] { "About", "Tech", "What I learned" }, page.FindAll("h2").Select(h => h.TextContent));
+        Assert.Equal(new[] { "C#", "Blazor" }, page.FindAll(".details-tech li").Select(li => li.TextContent));
+    }
 }
