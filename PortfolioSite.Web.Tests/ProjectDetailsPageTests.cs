@@ -153,4 +153,19 @@ public class ProjectDetailsPageTests : BunitContext
         Assert.Empty(page.FindAll("iframe"));
         Assert.Equal("images/placeholder.png", page.Find("img").GetAttribute("src"));
     }
+
+    [Fact]
+    public void ProjectDetailsPage_UnknownKey_StillLinksBackToAllProjects()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+
+        // Act
+        var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "missing"));
+
+        // Assert
+        var back = page.Find("a.back-link");
+        Assert.Equal("", back.GetAttribute("href"));
+        Assert.Equal("← All projects", back.TextContent);
+    }
 }
