@@ -49,10 +49,10 @@ else
         <h2>What I learned</h2>
         <p>@_project.Learned</p>
     </section>
-    <a class="main-link" href="@_project.RepoUrl">Repo on GitHub</a>
+    <a class="main-link" href="@_project.RepoUrl" target="_blank">Repo on GitHub</a>
     @if (_project.HasDemo)
     {
-        <a class="optional-link button" href="@_project.DemoUrl">Live demo</a>
+        <a class="optional-link button" href="@_project.DemoUrl" target="_blank">Live demo</a>
     }
 }
 
