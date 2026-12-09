@@ -30,4 +30,19 @@ public class ContactSectionTests : BunitContext
         Assert.Equal("https://www.linkedin.com/in/ada", contact.Find("a.linkedin-link").GetAttribute("href"));
         Assert.Equal("https://github.com/ada", contact.Find("a.github-profile-link").GetAttribute("href"));
     }
+
+    [Fact]
+    public void ContactSection_WithoutLinkedIn_LeavesOutLinkedIn()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Email = "ada@example.com", LinkedInUrl = null, GitHubUrl = "https://github.com/ada" };
+
+        // Act
+        var contact = Render<ContactSection>();
+
+        // Assert
+        Assert.Empty(contact.FindAll("a.linkedin-link"));
+        Assert.Single(contact.FindAll("a.email-link"));
+        Assert.Single(contact.FindAll("a.github-profile-link"));
+    }
 }
