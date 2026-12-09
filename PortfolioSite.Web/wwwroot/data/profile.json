@@ -4,7 +4,7 @@
   "intro": "I'm training as a backend developer at Kodehode in Bergen, after almost six years at Eplehuset as a salesperson, service technician and assistant store manager. I write the tests before the code, and build the whole solution, from C# and ASP.NET Core to PostgreSQL and Docker. I'm looking for an internship where I can learn from experienced developers and contribute careful, tested code.",
   "photo": "images/photo.jpg",
   "email": "joakim.blytt@hotmail.com",
-  "linkedInUrl": "https://www.linkedin.com/in/your-name",
+  "linkedInUrl": null,
   "gitHubUrl": "https://github.com/bj0594",
   "resumeUrl": "files/resume.pdf"
 }
