@@ -17,4 +17,18 @@ public class ProfileTests
         // Act and Assert
         Assert.Equal(expected, profile.HasPhoto);
     }
+
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData("", false)]
+    [InlineData("   ", false)]
+    [InlineData("https://www.linkedin.com/in/me", true)]
+    public void HasLinkedIn_DependsOnLinkedInUrl(string? linkedInUrl, bool expected)
+    {
+        // Arrange
+        var profile = new Profile { LinkedInUrl = linkedInUrl };
+
+        // Act and Assert
+        Assert.Equal(expected, profile.HasLinkedIn);
+    }
 }
