@@ -12,5 +12,5 @@ public class Profile
     public string GitHubUrl { get; set; } = "";
     public string ResumeUrl { get; set; } = "";
     public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
-    public bool HasLinkedIn => throw new NotImplementedException();
+    public bool HasLinkedIn => !string.IsNullOrWhiteSpace(LinkedInUrl);
 }
