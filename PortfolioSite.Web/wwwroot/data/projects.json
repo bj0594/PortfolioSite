@@ -1,13 +1,35 @@
 [
   {
+    "slug": "tailor-manager",
+    "title": "TailorManager",
+    "summary": "An order system for a tailor's workshop: customers, orders, fittings and payment",
+    "description": "The front desk and the workshop of a tailor's shop work in one system. The front desk registers customers and orders, books fittings, takes measurements, gets the customer's signature and sends the invoice, and the workshop moves each order through its steps. The customer gets an SMS or an email when something happens, and the replies come back to the order. Each part of the shop sees the pages it needs, and the customer's personal data is handled with GDPR in mind. An ASP.NET Core API with PostgreSQL in Docker, and a Blazor website.",
+    "learned": "Building a larger system test first, with over 550 tests: a status flow with a rule for each step, roles and login with JWT, calling outside services (Twilio and Mailgun) and receiving their webhooks, EF Core with migrations, and contract tests against a real PostgreSQL with Testcontainers.",
+    "tech": ["C#", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "Docker", "xUnit", "bUnit", "Testcontainers"],
+    "image": null,
+    "repoUrl": "https://github.com/bj0594/TailorManager",
+    "demoUrl": null
+  },
+  {
+    "slug": "book-keeper",
+    "title": "BookKeeper",
+    "summary": "A library system with roles, loans and a Blazor frontend",
+    "description": "The librarian adds and deletes books, and the library users loan and return them. Each loan belongs to the user who made it, so a user only sees and returns their own loans. An ASP.NET Core API with login and roles (JWT), the books in PostgreSQL through EF Core, a Blazor frontend for the whole flow, and everything running with Docker Compose behind Traefik.",
+    "learned": "Test-driven development from the domain to the API contract: 62 tests, with one API test for each line in the API contract. Login with JWT and roles, data that belongs to a user, EF Core migrations, and Docker Compose with health checks.",
+    "tech": ["C#", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "Docker", "xUnit", "bUnit"],
+    "image": null,
+    "repoUrl": "https://github.com/bj0594/BookKeeper",
+    "demoUrl": null
+  },
+  {
     "slug": "portfolio-site",
     "title": "PortfolioSite",
-    "summary": "This site",
-    "description": "A Blazor WebAssembly site that shows the projects I have chosen.",
-    "learned": "Blazor WebAssembly, bUnit and GitHub Pages",
-    "tech": ["C#", "Blazor"],
+    "summary": "This site: my projects, who I am and how to reach me",
+    "description": "A Blazor WebAssembly site without a server: it reads the projects and the profile from JSON files, and a workflow publishes it on GitHub Pages after the tests have passed. The selected project shows its live demo on a wide screen, and its image and a button on a phone.",
+    "learned": "Blazor WebAssembly and bUnit, testing a page that depends on the screen width (behind an interface, so the tests can fake it), and publishing with GitHub Actions and a smoke test against the published site.",
+    "tech": ["C#", "Blazor WebAssembly", "xUnit", "bUnit", "GitHub Actions", "GitHub Pages"],
     "image": null,
     "repoUrl": "https://github.com/bj0594/PortfolioSite",
-    "demoUrl": "https://bj0594.github.io/PortfolioSite/"
+    "demoUrl": null
   }
 ]
