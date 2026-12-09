@@ -12,7 +12,7 @@ Parts: Core, Web, Workflows, Docs, Mermaid
 
 Main flow: an employer opens the site, reads who I am, clicks through my projects, opens one, and goes on to its live demo or its repo on GitHub. From any page they can open my CV or find out how to contact me.
 
-Frontend: the main flow can be done in the browser (front page with intro, projects and contact; project page)  ✔ (first version) ProjectsPage_TwoInTheFile_ShowsOneCardEach, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks. ✔ (new design) IntroSection_WithProfile_ShowsNameRoleAndIntro, ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage, ProjectsPage_WideScreenAndDemo_SelectedShowsTheLivePreview, MainLayout_WithProfile_ResumeOpensInANewTab, ContactSection_WithProfile_LinksEmailLinkedInAndGitHub
+Frontend: the main flow can be done in the browser (front page with intro, projects and contact; project page)  ✔ (first version) ProjectsPage_TwoInTheFile_ShowsOneCardEach, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitle, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks. ✔ (new design) IntroSection_WithProfile_ShowsNameRoleAndIntro, ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage, ProjectsPage_WideScreenAndDemo_SelectedShowsTheLivePreview, MainLayout_WithProfile_ResumeOpensInANewTab, ContactSection_WithProfile_LinksEmailLinkedInAndGitHub. ✔ (design finished) ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections, ProjectDetailsPage_UnknownKey_StillLinksBackToAllProjects
 
 Core (MUST):
 
@@ -31,6 +31,13 @@ New design (MUST, from the mockups in Mockups/):
 - "Open" goes to the project page
 - "Resume" opens my CV (a PDF) in a new tab
 - A contact section at the bottom, with "Email" (a mail link), "LinkedIn" and "GitHub"
+
+Finishing the design (MUST, from the mockups in Mockups/):
+
+- The selected card shows only its title and the buttons: the summary is in the about beside it
+- The project page has "← All projects" at the top, the preview with "Repo on GitHub" and "Live demo" under it, and "About", "Tech" and "What I learned" as boxes
+- "Repo on GitHub" and "Live demo" open in a new tab, like the buttons on the front page
+- LinkedIn is optional: without it, the contact section shows "Email" and "GitHub"
 
 Rules:
 
@@ -92,12 +99,13 @@ ProjectService(List<Project> projects)
                                       unknown slug: KeyNotFoundException
 
 Profile: Name (string), Role (string), Intro (string), Photo (string?), Email (string),
-         LinkedInUrl (string), GitHubUrl (string), ResumeUrl (string)
+         LinkedInUrl (string?), GitHubUrl (string), ResumeUrl (string)
 Example: "<my name>", "Backend developer, C# / .NET", "...", "images/me.jpg", "<my email>",
          "https://www.linkedin.com/in/<me>", "https://github.com/bj0594", "files/resume.pdf"
 
 Profile
 - bool HasPhoto               → true when Photo is set and not blank
+- bool HasLinkedIn            → true when LinkedInUrl is set and not blank
 ```
 
 Dependencies: none in Core. The Web project reads the projects and the profile from the data files, and asks IScreen whether the screen is wide.
@@ -116,19 +124,20 @@ ProjectsPage        /                 sections: IntroSection (#about), the proje
   the projects                        shows:  one card per project. The selected one is big, the others small and grey
                                       selected: about beside the card (title, summary, tech; under the card on a narrow screen),
                                                 live preview of DemoUrl (iframe) on a wide screen when HasDemo,
-                                                otherwise image or placeholder, "GitHub" and "Open" buttons,
+                                                otherwise image or placeholder, the title, "GitHub" and "Open" buttons,
                                                 "Live demo" button on a narrow screen when HasDemo
                                       not selected: image or placeholder, title, summary
                                       does:   the first project is selected at start, clicking a card selects it,
                                               "Open" opens the project page
                                       calls:  GET data/projects.json
                                       states: loading, empty ("No projects yet"), error ("Could not load projects")
-  ContactSection                      shows:  "Email" (mailto:<Email>), "LinkedIn", "GitHub"
+  ContactSection                      shows:  "Email" (mailto:<Email>), "LinkedIn" when HasLinkedIn, "GitHub"
   IntroSection and ContactSection     calls:  GET data/profile.json
                                       states: profile cannot be read → both are left out
-ProjectDetailsPage  /projects/{slug}  shows:  title, description, what I learned, tech,
-                                              live preview on a wide screen when HasDemo, otherwise image or placeholder
-                                      does:   "Repo on GitHub" link, "Live demo" button when HasDemo
+ProjectDetailsPage  /projects/{slug}  shows:  "← All projects" (also when not found), title,
+                                              live preview on a wide screen when HasDemo, otherwise image or placeholder,
+                                              then the boxes "About" (description), "Tech" (one per line) and "What I learned"
+                                      does:   "Repo on GitHub" and "Live demo" (when HasDemo) under the preview, in a new tab
                                       calls:  GET data/projects.json
                                       states: loading, not found ("Project not found"), error ("Could not load projects")
 
@@ -149,7 +158,7 @@ Fields: slug (string), title (string), summary (string), description (string), l
 New project: add an object to the file, commit and push
 
 File:   PortfolioSite.Web/wwwroot/data/profile.json    (GET data/profile.json)
-Fields: name, role, intro, photo (optional), email, linkedInUrl, gitHubUrl, resumeUrl (all strings)
+Fields: name, role, intro, photo (optional), email, linkedInUrl (optional), gitHubUrl, resumeUrl (all strings)
 
 CV:     PortfolioSite.Web/wwwroot/files/resume.pdf
 Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
@@ -226,6 +235,18 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Web: the front page shows the contact section at the bottom
 - [x] Web: the menu still shows "Projects" and "Contact" when profile.json cannot be read
 
+### LinkedIn is optional
+- [x] Core: HasLinkedIn is true when LinkedInUrl is set, and false when it is missing or blank [computed field]
+- [x] Web: the contact section leaves out "LinkedIn" when the profile has none
+
+### The selected card shows only its title and buttons
+- [x] Web: the selected card shows the title and the buttons, its summary is in the about beside it, and the other cards show their summary [client data]
+
+### The project page like the mockup
+- [x] Web: the project page links back to all projects, also when the project is not found [client data] [link]
+- [x] Web: the project page shows "About", "Tech" (one per line) and "What I learned" [client data]
+- [x] Web: "Repo on GitHub" and "Live demo" open in a new tab [client data] [link]
+
 ### Infrastructure
 - [x] Workflows: build and test run on every push and pull request
 - [x] Pages: the published page answers 200 with the right base href
@@ -240,6 +261,8 @@ Manual checks:
 - [ ] Each demo with a DemoUrl can be shown in the live preview (some sites refuse to be shown inside another page)
 - [ ] The menu links scroll to the sections, also from the project page
 - [ ] "Resume" opens the CV, and "Email" opens the mail program
+- [ ] Each project has a screenshot in images/, so the published site shows no placeholder
+- [ ] The project page looks like the mockup, on a wide screen and on a phone
 
 Later questions:
 - [ ] Should two projects be allowed to have the same slug?
@@ -265,5 +288,11 @@ Later questions:
 - Decision: the profile (name, role, intro, photo, links, CV) is in data/profile.json, like the projects, so I change my text without changing code. The CV is a PDF in wwwroot/files/
 - Decision: ProjectsPage stays the page at /, with IntroSection and ContactSection (in Components/) as components on it. They and the menu each read profile.json themselves, so each can be left out on its own
 - Decision: tests from the first version that change with the new design: ProjectsPage_TwoInTheFile_EachCardLinksToItsPage (now "Open" on the selected project), ProjectsPage_OneInTheFile_CardShowsTitleSummaryAndTech (the tech moves to the about beside the selected card) and MainLayout_Always_LinksTheFrontPage (the new menu). They are changed in the cycles for Select a project, Show the title, summary and tech, and The menu
-- Assumption: every project in the file has a public repo on GitHub
+- Decision: tests that changed when the design was finished: ProjectsPage_OneInTheFile_CardShowsTitleAndSummaryAndAboutShowsTech (now ...CardShowsTitleAndAboutShowsSummaryAndTech: the selected card no longer repeats the summary), and ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech (now ...ShowsTheTitle: the tech is a list, checked by ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections)
+- Decision: the projects are TailorManager, BookKeeper and this site, with TailorManager first, so it is selected when the page opens
+- Decision: this site has no demoUrl in projects.json, so it is not shown inside itself. TailorManager and BookKeeper need an API and a database, so they have no demo either: their screenshot shows instead
+- Decision: LinkedIn is optional (linkedInUrl can be null), so the contact section has no link that leads nowhere
+- Decision: a dark look like a code editor, with monospace for names, labels and tech, so the site looks like it is made by a backend developer
+- Decision: the menu stays at the top when the page scrolls, and the sections stop below it (scroll-margin-top)
+- Assumption: every project in the file has a public repo on GitHub (the internal database for Stiftelsen Hulen is on the CV, but not on the site)
 - Assumption: the demos can be shown in an iframe (GitHub Pages allows it). A demo that refuses shows an empty frame: then I leave the live preview out for it (checked by hand)

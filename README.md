@@ -16,8 +16,8 @@ The site is a Blazor WebAssembly app in `PortfolioSite.Web`. It has no server: i
 
 ## Add a project
 
-1. Add an object to `PortfolioSite.Web/wwwroot/data/projects.json`, where it should stand in the list. The fields are in [Specification.md](Documentation/Specification.md#data-file).
-2. Put the image in `PortfolioSite.Web/wwwroot/images/` (optional: without an image, the site shows a placeholder).
+1. Add an object to `PortfolioSite.Web/wwwroot/data/projects.json`, where it should stand in the list. The fields are in [Specification.md](Documentation/Specification.md#data-files).
+2. Put a screenshot in `PortfolioSite.Web/wwwroot/images/` (16:9, like 1280 × 720), and its path in `image`, like `"images/tailor-manager.png"`. Without an image, the site shows a placeholder.
 3. Commit and push. The site is published again when the Pages workflow is green.
 
 ## Change the profile
@@ -27,6 +27,7 @@ The intro, the menu and the contact section read `PortfolioSite.Web/wwwroot/data
 1. Change the text in `profile.json`.
 2. Put the photo in `PortfolioSite.Web/wwwroot/images/`, and its path in `photo` (optional: without a photo, the intro has none).
 3. Put the CV in `PortfolioSite.Web/wwwroot/files/resume.pdf`.
+4. Without a LinkedIn profile, set `linkedInUrl` to `null`: the contact section then shows "Email" and "GitHub".
 
 ## Run the tests
 
@@ -36,10 +37,10 @@ From the repo root:
 dotnet test
 ```
 
-54 tests:
+63 tests:
 
-- 14 for the rules in Core (`PortfolioSite.Tests`)
-- 40 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
+- 18 for the rules in Core (`PortfolioSite.Tests`)
+- 45 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
 
 The Pages workflow also checks the published site: the front page and a page address answer with the right base href.
 
