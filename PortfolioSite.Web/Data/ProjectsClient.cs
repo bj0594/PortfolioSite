@@ -20,5 +20,7 @@ public class ProjectsClient(HttpClient http) : IProjectsClient
         }
     }
 
-    public Task<List<TerminalLine>> GetTerminalAsync(string path) => throw new NotImplementedException();
+    // A missing file gives HttpRequestException, and the picture of the project is shown instead.
+    public async Task<List<TerminalLine>> GetTerminalAsync(string path) =>
+        TerminalLine.Parse(await http.GetStringAsync(path));
 }
