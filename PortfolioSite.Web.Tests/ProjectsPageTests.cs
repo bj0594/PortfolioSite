@@ -280,4 +280,21 @@ public class ProjectsPageTests : BunitContext
         Assert.Contains("selected", page.FindAll(".project-item")[1].ClassList);
         Assert.Equal("Second", page.Find(".project-preview h3").TextContent);
     }
+
+    [Fact]
+    public void ProjectsPage_FocusSecondItem_SelectsIt()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+
+        // Act
+        page.FindAll(".project-item")[1].Focus();
+
+        // Assert
+        var items = page.FindAll(".project-item");
+        Assert.Equal("0", items[1].GetAttribute("tabindex"));
+        Assert.Contains("selected", items[1].ClassList);
+    }
 }
