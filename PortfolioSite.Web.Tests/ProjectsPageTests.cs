@@ -250,4 +250,17 @@ public class ProjectsPageTests : BunitContext
         Assert.Equal("First", preview.QuerySelector("h3")!.TextContent);
         Assert.Equal("projects/first", preview.QuerySelector("a.open-link")!.GetAttribute("href"));
     }
+
+    [Fact]
+    public void ProjectsPage_ProjectWithKind_ItemShowsIt()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First", Kind = "Terminal" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Equal("Terminal", page.Find(".project-item .project-kind").TextContent);
+    }
 }
