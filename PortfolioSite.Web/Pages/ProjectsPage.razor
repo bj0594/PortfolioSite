@@ -33,7 +33,9 @@
                     var number = (i + 1).ToString("00");
                     var selected = project == _selected;
                     <li class="project-item @(selected ? "selected" : "")"
+                        tabindex="0"
                         @onmouseover="() => _selected = project"
+                        @onfocus="() => _selected = project"
                         @onclick="() => _selected = project">
                         <span class="project-number">@number</span>
                         <h3>@project.Title</h3>
