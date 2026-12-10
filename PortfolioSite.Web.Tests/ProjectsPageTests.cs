@@ -1,4 +1,5 @@
 using Bunit;
+using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using PortfolioSite.Core;
 using PortfolioSite.Web.Data;
@@ -296,5 +297,21 @@ public class ProjectsPageTests : BunitContext
         var items = page.FindAll(".project-item");
         Assert.Equal("0", items[1].GetAttribute("tabindex"));
         Assert.Contains("selected", items[1].ClassList);
+    }
+
+    [Fact]
+    public void ProjectsPage_EnterOnSecondItem_OpensItsPage()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var navigation = Services.GetRequiredService<NavigationManager>();
+        var page = Render<ProjectsPage>();
+
+        // Act
+        page.FindAll(".project-item")[1].KeyDown(Key.Enter);
+
+        // Assert
+        Assert.EndsWith("/projects/second", navigation.Uri);
     }
 }
