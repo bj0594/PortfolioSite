@@ -4,7 +4,7 @@
 
 A portfolio site for employers and recruiters who want to see who I am and what kinds of projects I make.
 The front page introduces me with my skills, shows my projects as a list with the one under the mouse in a preview window (a live demo, a run in the terminal, or a screenshot), lists my experience, and ends with how to contact me. The visitor can open a project to read what I made and learned, go to its live demo or GitHub repo, or open my CV.
-Delivered as a Blazor WebAssembly site on GitHub Pages, built from a public GitHub repo.
+Delivered as a Blazor WebAssembly site on GitHub Pages, on my own domain joakimblytt.no, built from a public GitHub repo.
 
 Parts: Core, Web, Workflows, Docs, Mermaid
 
@@ -144,7 +144,7 @@ Dependencies: none in Core. The Web project reads the projects and the profile f
 ### Web pages
 
 ```text
-Hosting: Blazor WebAssembly on GitHub Pages
+Hosting: Blazor WebAssembly on GitHub Pages, on joakimblytt.no (DNS at Domeneshop)
 Client:  data files (see Data files)
 Menu:    the logo {<Initials>} <Handle> (to the top of /), Projects (/#projects), Contact (/#contact),
          Resume (the only button: ResumeUrl in a new tab). The same on every page.
@@ -326,13 +326,13 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 
 ### Infrastructure
 - [x] Workflows: build and test run on every push and pull request
-- [x] Pages: the published page answers 200 with the right base href
+- [x] Pages: the published page answers 200 on joakimblytt.no, with the base href at the root
 - [x] Pages: a page address opens the site too (404.html)
 
 Manual checks:
 - [x] The workflow is green in Actions
 - [x] Frontend: the main flow works in the browser (first version)
-- [ ] The site opens on GitHub Pages, also on a page address
+- [ ] The site opens on https://joakimblytt.no, also on a page address, and www.joakimblytt.no and bj0594.github.io/PortfolioSite go to it
 - [ ] The site is readable on a phone
 - [ ] Wide or narrow: the live preview shows on a wide screen, and the image on a phone (IsWideAsync uses JavaScript, so it has no .NET test)
 - [ ] Each demo with a DemoUrl can be shown in the live preview (some sites refuse to be shown inside another page)
@@ -354,6 +354,7 @@ Later questions:
 
 - Decision: the projects are in a JSON file in the repo, and I add them by hand (I choose what is shown, and write my own text)
 - Decision: Blazor WebAssembly on GitHub Pages (free, no server)
+- Decision: my own domain, joakimblytt.no, on GitHub Pages. Still no server: the domain points to GitHub with A, AAAA and CNAME records at Domeneshop, and is verified on my GitHub account so no one else can take it. The base href is "/", since the site is at the root of the domain
 - Decision: no API, no database, no Docker and no login (the site only reads files)
 - Decision: a project page has a readable address, /projects/{slug}, instead of an id
 - Decision: the projects are shown in the order of the file (featured first and sorting by date are in Later)

@@ -1,6 +1,6 @@
 # PortfolioSite
 
-Live: https://bj0594.github.io/PortfolioSite/
+Live: https://joakimblytt.no/
 
 A portfolio site for employers and recruiters who want to see who I am and what kinds of projects I make.
 The visitor moves the mouse over the projects to see each one in a preview window (a live demo, a run in the terminal, or a screenshot), opens a project to read what I made and learned, and goes on to its GitHub repo.
@@ -11,7 +11,7 @@ How the site works, page by page: [Specification.md](Documentation/Specification
 
 The site is a Blazor WebAssembly app in `PortfolioSite.Web`. It has no server: it reads the projects from `wwwroot/data/projects.json`, the profile from `wwwroot/data/profile.json`, and the terminal runs from `wwwroot/data/terminal/`.
 
-- Live: https://bj0594.github.io/PortfolioSite/ (published by `.github/workflows/pages.yml` on every push to main)
+- Live: https://joakimblytt.no/ (GitHub Pages with my own domain, published by `.github/workflows/pages.yml` on every push to main)
 - Locally: `dotnet run --project PortfolioSite.Web`, and open the address in the log.
 
 ## Add a project
@@ -44,7 +44,7 @@ dotnet test
 - 34 for the rules in Core (`PortfolioSite.Tests`)
 - 56 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
 
-The Pages workflow also checks the published site: the front page and a page address answer with the right base href.
+The Pages workflow also checks the published site: the front page and a page address on joakimblytt.no answer with the base href at the root.
 
 ## Project structure
 
