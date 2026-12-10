@@ -263,4 +263,21 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Equal("Terminal", page.Find(".project-item .project-kind").TextContent);
     }
+
+    [Fact]
+    public void ProjectsPage_MouseOverSecondItem_SelectsIt()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+
+        // Act
+        page.FindAll(".project-item")[1].MouseOver();
+
+        // Assert
+        Assert.Contains("selected", page.FindAll(".project-item")[1].ClassList);
+        Assert.Equal("Second", page.Find(".project-preview h3").TextContent);
+    }
 }
