@@ -1,23 +1,26 @@
 flowchart TD
     start([Employer opens the site]) --> profile{Could profile.json be read?}
-    profile -- yes --> intro[/Shows the intro: name, role, intro text, photo when there is one/]
-    profile -- no --> nointro[/Leaves out the intro and the contact section/]
+    profile -- yes --> intro[/Shows the intro: name, role, intro text, skills, photo when there is one/]
+    profile -- no --> nointro[/Leaves out the intro, the experience and the contact section/]
     intro --> load{Could projects.json be read?}
     nointro --> load
     load -- no --> error[/Shows: Could not load projects/]
     load -- yes --> any{Are there any projects?}
     any -- no --> none[/Shows: No projects yet/]
-    any -- yes --> first[/The first project is selected. The others are small and grey/]
-    first --> wide{Wide screen, and the project has a demo?}
-    wide -- yes --> live[/The selected project shows its demo live/]
-    wide -- no --> image[/The selected project shows its image or the placeholder, and a Live demo button on a phone when it has a demo/]
+    any -- yes --> first[/The projects as a list. The first is selected, and shown in the preview window/]
+    first --> media{What does the selected project have?}
+    media -- "a demo, on a wide screen" --> live[/Its demo, live/]
+    media -- "a run in the terminal (the file can be read)" --> term[/The run, line by line/]
+    media -- "neither" --> image[/Its image or the placeholder/]
     live --> choose{What does the employer do?}
+    term --> choose
     image --> choose
-    choose -- clicks another card --> select[/That project is selected/]
-    select --> wide
-    choose -- Open --> found{Does the project address exist?}
+    choose -- "moves the mouse over, tabs to or taps another project" --> select[/That project is selected/]
+    select --> media
+    choose -- "Open, or Enter on a project" --> found{Does the project address exist?}
     found -- no --> notfound[/Shows: Project not found/]
-    found -- yes --> page[/Project page: full description, what I learned, tech, link to the repo/]
+    found -- yes --> page[/Project page: the same picture, full description, what I learned, tech, link to the repo/]
     page --> leave([Opens the demo or the repo on GitHub])
+    choose -- "scrolls down" --> exp[/Experience: period, title and place, newest first/]
+    exp --> contact([Sends me an email, or finds me on LinkedIn or GitHub])
     choose -- Resume --> cv([Reads my CV])
-    choose -- Contact --> contact([Sends me an email, or finds me on LinkedIn or GitHub])

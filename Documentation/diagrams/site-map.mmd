@@ -1,8 +1,8 @@
 flowchart LR
-    menu{{"Menu: Name · Projects · Contact · Resume"}} --> home["ProjectsPage / (#about, #projects, #contact)"]
+    menu{{"Menu: logo {jb} · Projects · Contact · Resume"}} --> home["ProjectsPage / (#about, #projects, #experience, #contact)"]
     menu -- "Resume" --> cv(["CV, PDF in a new tab"])
-    home -- "Open on the selected project" --> details["ProjectDetailsPage /projects/{slug}"]
-    details -- "Projects, Contact in the menu" --> home
+    home -- "Open, or Enter on a project" --> details["ProjectDetailsPage /projects/{slug}"]
+    details -- "← All projects, the logo, Projects, Contact" --> home
     home -- "Email" --> mail(["The mail program"])
     home -- "LinkedIn, GitHub" --> profiles(["LinkedIn, GitHub"])
     home -- "Live demo, on a phone" --> demo(["The live demo"])

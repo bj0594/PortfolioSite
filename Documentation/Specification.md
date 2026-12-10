@@ -3,16 +3,16 @@
 ## 1 The project in my own words
 
 A portfolio site for employers and recruiters who want to see who I am and what kinds of projects I make.
-The front page introduces me, shows my projects with one selected at a time (live on a wide screen), and ends with how to contact me. The visitor can open a project to read what I made and learned, go to its live demo or GitHub repo, or open my CV.
+The front page introduces me with my skills, shows my projects as a list with the one under the mouse in a preview window (a live demo, a run in the terminal, or a screenshot), lists my experience, and ends with how to contact me. The visitor can open a project to read what I made and learned, go to its live demo or GitHub repo, or open my CV.
 Delivered as a Blazor WebAssembly site on GitHub Pages, built from a public GitHub repo.
 
 Parts: Core, Web, Workflows, Docs, Mermaid
 
 ## 2 Requirements
 
-Main flow: an employer opens the site, reads who I am, clicks through my projects, opens one, and goes on to its live demo or its repo on GitHub. From any page they can open my CV or find out how to contact me.
+Main flow: an employer opens the site, reads who I am, moves the mouse over my projects (or taps them on a phone), opens one, and goes on to its live demo or its repo on GitHub. From any page they can open my CV or find out how to contact me.
 
-Frontend: the main flow can be done in the browser (front page with intro, projects and contact; project page)  ✔ (first version) ProjectsPage_TwoInTheFile_ShowsOneCardEach, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitle, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks. ✔ (new design) IntroSection_WithProfile_ShowsNameRoleAndIntro, ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage, ProjectsPage_WideScreenAndDemo_SelectedShowsTheLivePreview, MainLayout_WithProfile_ResumeOpensInANewTab, ContactSection_WithProfile_LinksEmailLinkedInAndGitHub. ✔ (design finished) ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections, ProjectDetailsPage_UnknownKey_StillLinksBackToAllProjects
+Frontend: the main flow can be done in the browser (front page with intro, projects and contact; project page)  ✔ (first version) ProjectsPage_TwoInTheFile_ShowsOneItemEach, ProjectDetailsPage_KnownKey_ShowsTheDetails, ProjectDetailsPage_KnownKey_ShowsTheTitle, ProjectDetailsPage_WithOptionalUrl_ShowsBothLinks. ✔ (new design) IntroSection_WithProfile_ShowsNameRoleAndIntro, ProjectsPage_ClickSecondItem_SelectsOnlyItAndOpenGoesToItsPage, ProjectsPage_WideScreenAndDemo_SelectedShowsTheLivePreview, MainLayout_WithProfile_ResumeOpensInANewTab, ContactSection_WithProfile_LinksEmailLinkedInAndGitHub. ✔ (design finished) ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections, ProjectDetailsPage_UnknownKey_StillLinksBackToAllProjects. ✔ (list and window) ProjectsPage_WideScreen_ListShowsEachSummaryAndThePreviewWindowShowsTheSelected, ProjectsPage_MouseOverSecondItem_SelectsIt, ProjectsPage_EnterOnSecondItem_OpensItsPage, ProjectMedia_TerminalRun_ShowsEachLineWithTheCommandsMarked, MainLayout_WithProfile_LogoShowsInitialsAndHandleAndLinksToTheTop, ExperienceSection_WithTwo_ShowsPeriodTitleAndPlaceInOrder
 
 Core (MUST):
 
@@ -39,6 +39,18 @@ Finishing the design (MUST, from the mockups in Mockups/):
 - "Repo on GitHub" and "Live demo" open in a new tab, like the buttons on the front page
 - LinkedIn is optional: without it, the contact section shows "Email" and "GitHub"
 
+The list and the window (MUST, from the design in Mockups/design-2-*.png):
+
+- The projects are a list on the left (number, title, summary, tech and kind), and the selected one is in a window on the right, with its picture, title, "GitHub" and "Open" and its summary
+- The mouse over a project selects it (no click needed). Clicking or tapping selects it too (a phone has no mouse)
+- With the keyboard: Tab selects the next project, and Enter opens its page
+- Each project can show its kind ("Web app", "API" or "Terminal")
+- A terminal app shows a real run in the window, line by line, with the commands marked (it cannot run in the browser)
+- A logo at the top left instead of my name: my initials in braces, {jb}, and my name as a handle, joakim.blytt
+- My skills as tags under the intro
+- An Experience section between the projects and the contact section: period, title and place, newest first
+- The tab shows my name and role, and the site has its own icon
+
 Rules:
 
 - A project without an image shows a placeholder
@@ -49,18 +61,20 @@ Rules:
 - On a narrow screen, the selected project shows a "Live demo" button instead of the live preview, when it has a demo
 - The intro shows the photo only when the profile has one
 - When profile.json cannot be read, the intro and the contact section are left out, and the projects are still shown
+- A run in the terminal is only shown when the project has a terminal file and no live demo on the screen. When the file cannot be read, the project shows its image or the placeholder
+- A line in a terminal file is a command when it starts with "$ " (the "$ " is not shown as text). Windows line endings and a last empty line make no extra lines
+- The Experience section is left out when the profile has no experience
 
 Later / bonus (NOT NOW):
 
-- Scrolling selects the project in the middle of the screen (instead of clicking)
+- Scrolling selects the project in the middle of the screen on a phone (instead of tapping)
 - "Tap to try" on the live preview, so the mouse wheel scrolls the page and not the demo
-- An Experience section
 - A contact form
 - Featured projects first, then the rest by date
 - Hide a project without removing it from the file
 - Fetch stars and last update from the GitHub API
 - Filter by tech
-- Live terminal for console applications
+- A live terminal for console applications (a server that runs them), instead of a recorded run
 
 ## 3 Flow
 
@@ -81,31 +95,48 @@ One box per page, and one arrow per link or button. Dotted arrows are the empty 
 
 The mockups for the front page (desktop and phone) and the project page. The red notes explain the choices. ([Excalidraw file](Mockups/mockups.excalidraw), [first sketch](Mockups/first-sketch.excalidraw.png))
 
+The second design, with the projects as a list and a preview window ([desktop](Mockups/design-2-desktop.png), [phone](Mockups/design-2-phone.png), [project page](Mockups/design-2-project-page.png)):
+
+![The second design, desktop](Mockups/design-2-desktop.png)
+
 ## 4 Interface
 
 ```text
 Project: Slug (string), Title (string), Summary (string), Description (string),
-         Learned (string), Tech (List<string>), Image (string?), RepoUrl (string), DemoUrl (string?)
-Example: "book-keeper", "BookKeeper", "A library API with loans", "...", "TDD with xUnit",
-         ["C#", "ASP.NET Core"], "images/book-keeper.png", "https://github.com/bj0594/BookKeeper", null
+         Learned (string), Tech (List<string>), Kind (string), Image (string?), RepoUrl (string),
+         DemoUrl (string?), Terminal (string?)
+Example: "excel-clone", "ExcelClone", "A spreadsheet in the terminal", "...", "Generics in practice",
+         ["C#", "Generics"], "Terminal", null, "https://github.com/bj0594/Excel-Clone", null,
+         "data/terminal/excel-clone.txt"
 
 Project
 - bool HasDemo                → true when DemoUrl is set and not blank
+- bool HasTerminal            → true when Terminal is set and not blank
 - string ImageOrPlaceholder   → Image, or "images/placeholder.png" when Image is missing or blank
+
+TerminalLine(bool IsCommand, string Text)      a record: one line of a run in the terminal
+- static List<TerminalLine> Parse(string text) → one per line. "$ dotnet run" gives (true, "dotnet run"),
+                                                 any other line (false, the line as it is, spaces first included).
+                                                 "\r\n" counts as one line ending, and the last empty line is left out
 
 ProjectService(List<Project> projects)
 - List<Project> GetProjects()       → all projects, in the order of the file
 - Project GetProject(string slug)   → the project with that slug
                                       unknown slug: KeyNotFoundException
 
-Profile: Name (string), Role (string), Intro (string), Photo (string?), Email (string),
-         LinkedInUrl (string?), GitHubUrl (string), ResumeUrl (string)
-Example: "<my name>", "Backend developer, C# / .NET", "...", "images/me.jpg", "<my email>",
+Profile: Name (string), Role (string), Intro (string), Photo (string?), Skills (List<string>),
+         Experience (List<Experience>), Email (string), LinkedInUrl (string?), GitHubUrl (string), ResumeUrl (string)
+Example: "<my name>", "Backend developer, C# / .NET", "...", "images/me.jpg", ["C#", "Docker"], [...], "<my email>",
          "https://www.linkedin.com/in/<me>", "https://github.com/bj0594", "files/resume.pdf"
+
+Experience: Period (string), Title (string), Place (string)
+Example: "2026 – now", "C# and .NET developer programme", "Kodehode, Bergen"
 
 Profile
 - bool HasPhoto               → true when Photo is set and not blank
 - bool HasLinkedIn            → true when LinkedInUrl is set and not blank
+- string Initials             → the first letter of each word in Name, in lower case: "Joakim Blytt" → "jb", "" → ""
+- string Handle               → the words in Name in lower case, joined with dots: "Joakim Blytt" → "joakim.blytt"
 ```
 
 Dependencies: none in Core. The Web project reads the projects and the profile from the data files, and asks IScreen whether the screen is wide.
@@ -115,27 +146,34 @@ Dependencies: none in Core. The Web project reads the projects and the profile f
 ```text
 Hosting: Blazor WebAssembly on GitHub Pages
 Client:  data files (see Data files)
-Menu:    <Name> (to the top of /), Projects (/#projects), Contact (/#contact),
+Menu:    the logo {<Initials>} <Handle> (to the top of /), Projects (/#projects), Contact (/#contact),
          Resume (the only button: ResumeUrl in a new tab). The same on every page.
-         Narrow screen: <Name> and a ≡ button that shows and hides the links.
+         Narrow screen: {<Initials>} and a ≡ button that shows and hides the links.
+Footer:  © <year> <Name>, the test status (the badge of ci.yml) and a link to the source. The same on every page.
+Tab:     "<Name> – <Role>" on the front page, "<Title> – <Name>" on a project page, and the icon favicon.svg
 
-ProjectsPage        /                 sections: IntroSection (#about), the projects (#projects), ContactSection (#contact)
-  IntroSection                        shows:  name, role, intro, photo when HasPhoto
-  the projects                        shows:  one card per project. The selected one is big, the others small and grey
-                                      selected: about beside the card (title, summary, tech; under the card on a narrow screen),
-                                                live preview of DemoUrl (iframe) on a wide screen when HasDemo,
-                                                otherwise image or placeholder, the title, "GitHub" and "Open" buttons,
-                                                "Live demo" button on a narrow screen when HasDemo
-                                      not selected: image or placeholder, title, summary
-                                      does:   the first project is selected at start, clicking a card selects it,
-                                              "Open" opens the project page
+ProjectsPage        /                 sections: IntroSection (#about), the projects (#projects), ExperienceSection (#experience),
+                                                ContactSection (#contact)
+  IntroSection                        shows:  a terminal window with name, role, intro and the skills as tags; photo when HasPhoto
+  the projects                        shows:  a list with one item per project: number, title, summary, tech, kind
+                                      wide:   the selected project in a window beside the list: ProjectMedia,
+                                              the title, "GitHub" and "Open", and the summary
+                                      narrow: the selected item shows ProjectMedia and the buttons inside the list,
+                                              with "Live demo" when HasDemo
+                                      does:   the first project is selected at start. The mouse over, focus (Tab) or a click
+                                              selects a project. Enter or "Open" opens the project page
                                       calls:  GET data/projects.json
                                       states: loading, empty ("No projects yet"), error ("Could not load projects")
+  ExperienceSection                   shows:  one line per experience: period, title, place, in the order of the file
+                                      states: no experience → left out
   ContactSection                      shows:  "Email" (mailto:<Email>), "LinkedIn" when HasLinkedIn, "GitHub"
-  IntroSection and ContactSection     calls:  GET data/profile.json
-                                      states: profile cannot be read → both are left out
-ProjectDetailsPage  /projects/{slug}  shows:  "← All projects" (also when not found), title,
-                                              live preview on a wide screen when HasDemo, otherwise image or placeholder,
+  IntroSection, ExperienceSection     calls:  GET data/profile.json
+  and ContactSection                  states: profile cannot be read → all three are left out
+ProjectMedia        (component)       shows:  the live demo (iframe) on a wide screen when HasDemo,
+                                              otherwise the run in the terminal when HasTerminal and the file can be read,
+                                              otherwise the image or the placeholder
+                                      calls:  GET <Terminal> (a text file), once per project
+ProjectDetailsPage  /projects/{slug}  shows:  "← All projects" (also when not found), title, ProjectMedia in a window,
                                               then the boxes "About" (description), "Tech" (one per line) and "What I learned"
                                       does:   "Repo on GitHub" and "Live demo" (when HasDemo) under the preview, in a new tab
                                       calls:  GET data/projects.json
@@ -147,6 +185,9 @@ IScreen
                                (the real one) next to it. The tests use FakeScreen.
 IProfileClient
 - Task<Profile> GetProfileAsync()   → GET data/profile.json; HttpRequestException when missing or broken
+IProjectsClient
+- Task<List<Project>> GetProjectsAsync()              → GET data/projects.json; HttpRequestException when missing or broken
+- Task<List<TerminalLine>> GetTerminalAsync(string path) → GET <path>, read with TerminalLine.Parse; HttpRequestException when missing
 ```
 
 ### Data files
@@ -154,11 +195,17 @@ IProfileClient
 ```text
 File:   PortfolioSite.Web/wwwroot/data/projects.json   (GET data/projects.json)
 Fields: slug (string), title (string), summary (string), description (string), learned (string),
-        tech (string[]), image (string, optional), repoUrl (string), demoUrl (string, optional)
+        tech (string[]), kind (string: "Web app", "API" or "Terminal"), image (string, optional),
+        repoUrl (string), demoUrl (string, optional), terminal (string, optional: the path of a run)
 New project: add an object to the file, commit and push
 
+File:   PortfolioSite.Web/wwwroot/data/terminal/<slug>.txt   (GET <terminal>)
+Format: a run copied from the terminal. A line that starts with "$ " is a command I typed,
+        every other line is what the program wrote. Spaces at the start are kept
+
 File:   PortfolioSite.Web/wwwroot/data/profile.json    (GET data/profile.json)
-Fields: name, role, intro, photo (optional), email, linkedInUrl (optional), gitHubUrl, resumeUrl (all strings)
+Fields: name, role, intro, photo (optional), skills (string[]), experience (objects with period, title and place,
+        newest first), email, linkedInUrl (optional), gitHubUrl, resumeUrl (all strings unless stated)
 
 CV:     PortfolioSite.Web/wwwroot/files/resume.pdf
 Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
@@ -168,12 +215,12 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 
 ### List the projects
 - [x] Core: all projects are listed in the order of the file
-- [x] Web: the page shows one card per project
+- [x] Web: the page shows one item per project in the list
 - [x] Web client: GetProjectsAsync calls GET data/projects.json and reads the list
 
 ### Show a placeholder when a project has no image
 - [x] Core: ImageOrPlaceholder gives the placeholder when Image is missing or blank
-- [x] Web: the card shows the placeholder image
+- [x] Web: the selected project shows the placeholder image
 - [x] Web: the project page shows the placeholder image
 
 ### Open a project page
@@ -195,7 +242,7 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Web: the project page shows "Could not load projects" when the file cannot be read
 
 ### Show the title, summary and tech
-- [x] Web: each card shows the title and the summary, and the selected project shows its tech in the about beside it
+- [x] Web: each item in the list shows the title, the summary and the tech
 - [x] Web: the project page shows the title and the tech
 
 ### A missing or broken data file
@@ -211,15 +258,15 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Web: the front page shows the intro above the projects
 
 ### The menu
-- [x] Web: the menu shows my name, linking to the top of the front page
+- [x] Web: the menu shows the logo, linking to the top of the front page (see The logo)
 - [x] Web: "Projects" and "Contact" link to their sections on the front page, also from the project page
 - [x] Web: "Resume" is a button that opens ResumeUrl in a new tab
 - [x] Web: the ≡ button shows and hides the links
 
 ### Select a project
 - [x] Web: the first project is selected when the page opens
-- [x] Web: clicking a card selects it, and only one project is selected at a time
-- [x] Web: only the selected project shows the about beside it, and the "GitHub" and "Open" buttons
+- [x] Web: clicking an item selects it, and only one project is selected at a time
+- [x] Web: only the selected project shows the "GitHub" and "Open" buttons
 - [x] Web: "Open" goes to the project page
 
 ### Live preview
@@ -239,13 +286,43 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Core: HasLinkedIn is true when LinkedInUrl is set, and false when it is missing or blank [computed field]
 - [x] Web: the contact section leaves out "LinkedIn" when the profile has none
 
-### The selected card shows only its title and buttons
-- [x] Web: the selected card shows the title and the buttons, its summary is in the about beside it, and the other cards show their summary [client data]
+### The selected card shows only its title and buttons (replaced by The list and the window)
+- [x] ~~Web: the selected card shows the title and the buttons, its summary is in the about beside it, and the other cards show their summary [client data]~~
 
 ### The project page like the mockup
 - [x] Web: the project page links back to all projects, also when the project is not found [client data] [link]
 - [x] Web: the project page shows "About", "Tech" (one per line) and "What I learned" [client data]
 - [x] Web: "Repo on GitHub" and "Live demo" open in a new tab [client data] [link]
+
+### The list and the window
+- [x] Web: on a wide screen, the list shows each summary, and the window shows the selected project [client data] [link]
+- [x] Web: an item shows the kind of the project [client data]
+
+### Select a project with the mouse or the keyboard
+- [x] Web: the mouse over an item selects it [client data]
+- [x] Web: focus on an item (Tab) selects it [client data]
+- [x] Web: Enter on an item opens its page [link]
+
+### A run in the terminal as the demo
+- [x] Core: Parse makes a line a command only when it starts with "$ " [computed field]
+- [x] Core: Parse gives one line per line, also with Windows line endings and a last empty line [computed field]
+- [x] Core: HasTerminal is true when Terminal is set, and false when it is missing or blank [computed field]
+- [x] Web client: GetTerminalAsync calls GET <path> and reads the lines [client data]
+- [x] Web: ProjectMedia shows each line of the run, with the commands marked [client data]
+- [x] Web: ProjectMedia shows the image when the terminal file is missing [client data]
+
+### The logo
+- [x] Core: Initials are the first letter of each word in the name, in lower case [computed field]
+- [x] Core: Handle is the words in the name in lower case, with dots [computed field]
+- [x] Web: the logo shows the initials and the handle, and links to the top of the front page [client data] [link]
+
+### Skills
+- [x] Web: the intro shows one tag per skill [client data]
+
+### Experience
+- [x] Web: the Experience section shows period, title and place for each, in the order of the file [client data]
+- [x] Web: the Experience section is left out when the profile has none [client data]
+- [x] Web: the front page shows the Experience section [client data]
 
 ### Infrastructure
 - [x] Workflows: build and test run on every push and pull request
@@ -263,6 +340,12 @@ Manual checks:
 - [ ] "Resume" opens the CV, and "Email" opens the mail program
 - [ ] Each project has a screenshot in images/, so the published site shows no placeholder
 - [ ] The project page looks like the mockup, on a wide screen and on a phone
+- [ ] Wide screen: the mouse over a project changes the window without the page jumping, and the list does not move
+- [ ] Phone: tapping a project shows its picture and buttons inside the list
+- [ ] Keyboard: Tab goes through the projects and changes the window, Enter opens the project page
+- [ ] Each terminal app shows its run, line by line, and a project without a terminal file shows its image
+- [ ] The tab shows my name and the {jb} icon, and a shared link shows my photo and the description
+- [ ] The test badge in the footer is green
 
 Later questions:
 - [ ] Should two projects be allowed to have the same slug?
@@ -284,15 +367,25 @@ Later questions:
 - Decision: the live preview (an iframe with DemoUrl) is only for the selected project, and only on a wide screen (at least 768 px). On a phone it shows the image and a "Live demo" button: an iframe on a phone catches the scrolling, is too small to use, and loads a whole app over mobile data
 - Decision: IScreen (IsWideAsync, with JavaScript matchMedia) decides wide or narrow once when a page opens, so the pages can be tested with FakeScreen
 - Decision: the menu has my name on the left, "Projects" and "Contact" as links, and "Resume" as the only button (the most important action for a recruiter)
-- Decision: no Experience section (the CV covers it), and no contact form (it needs a server or an outside service, and gets spam). Email, LinkedIn and GitHub instead
+- ~~Decision: no Experience section (the CV covers it)~~ (replaced by the Experience section below)
+- Decision: no contact form (it needs a server or an outside service, and gets spam). Email, LinkedIn and GitHub instead
 - Decision: the profile (name, role, intro, photo, links, CV) is in data/profile.json, like the projects, so I change my text without changing code. The CV is a PDF in wwwroot/files/
 - Decision: ProjectsPage stays the page at /, with IntroSection and ContactSection (in Components/) as components on it. They and the menu each read profile.json themselves, so each can be left out on its own
 - Decision: tests from the first version that change with the new design: ProjectsPage_TwoInTheFile_EachCardLinksToItsPage (now "Open" on the selected project), ProjectsPage_OneInTheFile_CardShowsTitleSummaryAndTech (the tech moves to the about beside the selected card) and MainLayout_Always_LinksTheFrontPage (the new menu). They are changed in the cycles for Select a project, Show the title, summary and tech, and The menu
 - Decision: tests that changed when the design was finished: ProjectsPage_OneInTheFile_CardShowsTitleAndSummaryAndAboutShowsTech (now ...CardShowsTitleAndAboutShowsSummaryAndTech: the selected card no longer repeats the summary), and ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech (now ...ShowsTheTitle: the tech is a list, checked by ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections)
-- Decision: the projects are TailorManager, BookKeeper and this site, with TailorManager first, so it is selected when the page opens
-- Decision: this site has no demoUrl in projects.json, so it is not shown inside itself. TailorManager and BookKeeper need an API and a database, so they have no demo either: their screenshot shows instead
+- ~~Decision: the projects are TailorManager, BookKeeper and this site~~ (replaced: see the projects below)
+- Decision: TailorManager and BookKeeper need an API and a database, so they have no demo: their screenshot shows instead
 - Decision: LinkedIn is optional (linkedInUrl can be null), so the contact section has no link that leads nowhere
 - Decision: a dark look like a code editor, with monospace for names, labels and tech, so the site looks like it is made by a backend developer
 - Decision: the menu stays at the top when the page scrolls, and the sections stop below it (scroll-margin-top)
+- Decision (second design): the projects are a list with a preview window beside it, and the mouse over a project selects it. A list that stays still is easier to read than cards that grow and shrink under the mouse, and the window has room for the demo. Clicking still selects (a phone has no mouse)
+- Decision: with the keyboard, Tab selects (like the mouse) and Enter opens the project page. Otherwise Tab would have to go through every project to reach the buttons in the window, and the window would change on the way
+- Decision: tests that changed with the list and the window: ProjectsPage_TwoInTheFile_ShowsOneCardEach (now ...ShowsOneItemEach), ProjectsPage_OneInTheFile_CardShowsTitleAndAboutShowsSummaryAndTech (now ...ItemShowsTitleSummaryAndTech), ProjectsPage_TwoInTheFile_OnlyTheSelectedShowsAboutAndButtons (now ...OnlyTheSelectedShowsButtons), ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage (now ...ClickSecondItem...), and MainLayout_WithProfile_NameLinksToTheTop (now ...LogoShowsInitialsAndHandleAndLinksToTheTop). ProjectsPage_TwoInTheFile_SummaryIsInTheAboutOfTheSelectedAndInTheCardOfTheOther is removed: every item shows its summary now, checked by ProjectsPage_WideScreen_ListShowsEachSummaryAndThePreviewWindowShowsTheSelected
+- Decision: the projects are TailorManager, BookKeeper, BoardGameLibrary, ExcelClone and DigimonBattler. This site is not in the list, since the visitor is already on it
+- Decision: a terminal app cannot run in the browser, so it shows a real run that I copied from the terminal into data/terminal/<slug>.txt. BoardGameLibrary is an API without a frontend, so its run is a call to the API from PowerShell. A text file instead of a GIF or a video: it is sharp at any size, small, and easy to change
+- Decision: ProjectMedia (in Components/) decides the picture of a project in one place, for the list, the window and the project page
+- Decision: the logo is made from the name in profile.json (Initials and Handle in Core), so it follows the name. The braces come from CSS, so they can have their own colour
+- Decision: the skills and the experience are in profile.json, like the rest of the profile, so I change them without changing code
+- Decision: the test status in the footer is the badge from GitHub Actions, so it shows the real result of ci.yml and not a number I have to keep up to date
 - Assumption: every project in the file has a public repo on GitHub (the internal database for Stiftelsen Hulen is on the CV, but not on the site)
 - Assumption: the demos can be shown in an iframe (GitHub Pages allows it). A demo that refuses shows an empty frame: then I leave the live preview out for it (checked by hand)
