@@ -37,6 +37,7 @@
                         <h3>@project.Title</h3>
                         <p>@project.Summary</p>
                         <span class="project-tech">@string.Join(" · ", project.Tech)</span>
+                        <span class="project-kind">@project.Kind</span>
                         @if (selected && !_wide)
                         {
                             <div class="inline-preview">
