@@ -13,4 +13,5 @@ public class Profile
     public string ResumeUrl { get; set; } = "";
     public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
     public bool HasLinkedIn => !string.IsNullOrWhiteSpace(LinkedInUrl);
+    public string Initials => throw new NotImplementedException();
 }

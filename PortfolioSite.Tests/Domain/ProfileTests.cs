@@ -31,4 +31,18 @@ public class ProfileTests
         // Act and Assert
         Assert.Equal(expected, profile.HasLinkedIn);
     }
+
+    [Theory]
+    [InlineData("Joakim Blytt", "jb")]
+    [InlineData("Ada", "a")]
+    [InlineData("  Ada   Lovelace ", "al")]
+    [InlineData("", "")]
+    public void Initials_FromName_AreTheFirstLetterOfEachWordInLowerCase(string name, string expected)
+    {
+        // Arrange
+        var profile = new Profile { Name = name };
+
+        // Act and Assert
+        Assert.Equal(expected, profile.Initials);
+    }
 }
