@@ -41,7 +41,14 @@ else
         _lines = null;
         if (Project.HasTerminal && !(Wide && Project.HasDemo))
         {
-            _lines = await Client.GetTerminalAsync(Project.Terminal!);
+            try
+            {
+                _lines = await Client.GetTerminalAsync(Project.Terminal!);
+            }
+            catch (HttpRequestException)
+            {
+                // No run to show (the file is missing): the image is shown instead.
+            }
         }
     }
 }
