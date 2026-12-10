@@ -47,7 +47,7 @@
                         @if (selected && !_wide)
                         {
                             <div class="inline-preview">
-                                <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
+                                <ProjectMedia Project="project" Wide="false" />
                             </div>
                             @Buttons(project)
                         }
@@ -58,14 +58,7 @@
             {
                 <article class="project-preview window">
                     <div class="window-bar"><span></span><span></span><span></span><em>~/projects/@_selected.Slug</em></div>
-                    @if (_selected.HasDemo)
-                    {
-                        <iframe class="live-preview" src="@_selected.DemoUrl" title="@_selected.Title"></iframe>
-                    }
-                    else
-                    {
-                        <img src="@_selected.ImageOrPlaceholder" alt="@_selected.Title" />
-                    }
+                    <ProjectMedia Project="_selected" Wide="true" />
                     <div class="preview-footer">
                         <h3>@_selected.Title</h3>
                         @Buttons(_selected)

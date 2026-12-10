@@ -1,0 +1,16 @@
+@using PortfolioSite.Core
+
+@* The picture of a project: its live demo on a wide screen, otherwise its image or the placeholder. *@
+@if (Wide && Project.HasDemo)
+{
+    <iframe class="live-preview" src="@Project.DemoUrl" title="@Project.Title"></iframe>
+}
+else
+{
+    <img src="@Project.ImageOrPlaceholder" alt="@Project.Title" />
+}
+
+@code {
+    [Parameter, EditorRequired] public Project Project { get; set; } = default!;
+    [Parameter] public bool Wide { get; set; }
+}
