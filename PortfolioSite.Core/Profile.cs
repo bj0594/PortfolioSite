@@ -13,5 +13,6 @@ public class Profile
     public string ResumeUrl { get; set; } = "";
     public bool HasPhoto => !string.IsNullOrWhiteSpace(Photo);
     public bool HasLinkedIn => !string.IsNullOrWhiteSpace(LinkedInUrl);
-    public string Initials => throw new NotImplementedException();
+    public string Initials =>
+        string.Concat(Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(word => char.ToLowerInvariant(word[0])));
 }
