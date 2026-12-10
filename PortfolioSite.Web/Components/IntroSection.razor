@@ -9,6 +9,12 @@
             <h1>@_profile.Name</h1>
             <p class="intro-role">@_profile.Role</p>
             <p>@_profile.Intro</p>
+            <ul class="skills">
+                @foreach (var skill in _profile.Skills)
+                {
+                    <li>@skill</li>
+                }
+            </ul>
         </div>
         @if (_profile.HasPhoto)
         {
