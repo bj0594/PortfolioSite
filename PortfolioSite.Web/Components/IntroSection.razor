@@ -12,7 +12,10 @@
                 <p class="prompt" aria-hidden="true"><b>$</b> whoami</p>
                 <h1>@_profile.Name</h1>
                 <p class="intro-role">@_profile.Role</p>
-                <p class="headline">@_profile.Headline</p>
+                @if (!string.IsNullOrWhiteSpace(_profile.Headline))
+                {
+                    <p class="headline">@_profile.Headline</p>
+                }
                 <p class="intro-summary">@_profile.Intro</p>
                 <ul class="skills">
                     @foreach (var skill in _profile.Skills)
