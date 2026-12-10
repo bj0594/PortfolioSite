@@ -12,6 +12,8 @@ public class Project
     public string RepoUrl { get; set; } = "";
     public string? DemoUrl { get; set; }
     public string Kind { get; set; } = "";
+    public string? Terminal { get; set; }
+    public bool HasTerminal => throw new NotImplementedException();
     public bool HasDemo => !string.IsNullOrWhiteSpace(DemoUrl);
     public string ImageOrPlaceholder => string.IsNullOrWhiteSpace(Image) ? "images/placeholder.png" : Image!;
 }
