@@ -86,4 +86,20 @@ public class MainLayoutTests : BunitContext
         Assert.Contains("#contact", links);
         Assert.Empty(layout.FindAll("a.resume-button"));
     }
+
+    [Fact]
+    public void MainLayout_WithProfile_LogoShowsInitialsAndHandleAndLinksToTheTop()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace" };
+
+        // Act
+        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
+
+        // Assert
+        var logo = layout.Find("a.logo");
+        Assert.Equal("", logo.GetAttribute("href"));
+        Assert.Equal("al", logo.QuerySelector(".logo-mark")!.TextContent);
+        Assert.Equal("ada.lovelace", logo.QuerySelector(".logo-handle")!.TextContent);
+    }
 }
