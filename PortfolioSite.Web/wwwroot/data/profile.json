@@ -3,6 +3,34 @@
   "role": "Backend developer in training, C# / .NET",
   "intro": "I'm training as a backend developer at Kodehode in Bergen, after almost six years at Eplehuset as a salesperson, service technician and assistant store manager. I write the tests before the code, and build the whole solution, from C# and ASP.NET Core to PostgreSQL and Docker. I'm looking for an internship where I can learn from experienced developers and contribute careful, tested code.",
   "photo": "images/photo.jpg",
+  "skills": ["C#", ".NET", "ASP.NET Core", "Blazor", "EF Core", "SQL", "PostgreSQL", "Docker", "xUnit", "bUnit", "Testcontainers", "GitHub Actions", "JWT", "Git"],
+  "experience": [
+    {
+      "period": "2026 – now",
+      "title": "C# and .NET developer programme",
+      "place": "Kodehode, Bergen"
+    },
+    {
+      "period": "2024 – 2025",
+      "title": "Sales and customer service agent",
+      "place": "Pergolux"
+    },
+    {
+      "period": "2022 – 2024",
+      "title": "Assistant store manager and service technician",
+      "place": "Eplehuset"
+    },
+    {
+      "period": "2021 – 2022",
+      "title": "Store manager",
+      "place": "Domino's"
+    },
+    {
+      "period": "2018 – 2021",
+      "title": "Salesperson, later service technician",
+      "place": "Eplehuset"
+    }
+  ],
   "email": "joakim.blytt@hotmail.com",
   "linkedInUrl": null,
   "gitHubUrl": "https://github.com/bj0594",

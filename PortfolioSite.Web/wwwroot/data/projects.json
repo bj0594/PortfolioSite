@@ -6,9 +6,11 @@
     "description": "The front desk and the workshop of a tailor's shop work in one system. The front desk registers customers and orders, books fittings, takes measurements, gets the customer's signature and sends the invoice, and the workshop moves each order through its steps. The customer gets an SMS or an email when something happens, and the replies come back to the order. Each part of the shop sees the pages it needs, and the customer's personal data is handled with GDPR in mind. An ASP.NET Core API with PostgreSQL in Docker, and a Blazor website.",
     "learned": "Building a larger system test first, with over 550 tests: a status flow with a rule for each step, roles and login with JWT, calling outside services (Twilio and Mailgun) and receiving their webhooks, EF Core with migrations, and contract tests against a real PostgreSQL with Testcontainers.",
     "tech": ["C#", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "Docker", "xUnit", "bUnit", "Testcontainers"],
+    "kind": "Web app",
     "image": null,
     "repoUrl": "https://github.com/bj0594/TailorManager",
-    "demoUrl": null
+    "demoUrl": null,
+    "terminal": null
   },
   {
     "slug": "book-keeper",
@@ -17,19 +19,49 @@
     "description": "The librarian adds and deletes books, and the library users loan and return them. Each loan belongs to the user who made it, so a user only sees and returns their own loans. An ASP.NET Core API with login and roles (JWT), the books in PostgreSQL through EF Core, a Blazor frontend for the whole flow, and everything running with Docker Compose behind Traefik.",
     "learned": "Test-driven development from the domain to the API contract: 62 tests, with one API test for each line in the API contract. Login with JWT and roles, data that belongs to a user, EF Core migrations, and Docker Compose with health checks.",
     "tech": ["C#", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "Docker", "xUnit", "bUnit"],
+    "kind": "Web app",
     "image": null,
     "repoUrl": "https://github.com/bj0594/BookKeeper",
-    "demoUrl": null
+    "demoUrl": null,
+    "terminal": null
   },
   {
-    "slug": "portfolio-site",
-    "title": "PortfolioSite",
-    "summary": "This site: my projects, who I am and how to reach me",
-    "description": "A Blazor WebAssembly site without a server: it reads the projects and the profile from JSON files, and a workflow publishes it on GitHub Pages after the tests have passed. The selected project shows its live demo on a wide screen, and its image and a button on a phone.",
-    "learned": "Blazor WebAssembly and bUnit, testing a page that depends on the screen width (behind an interface, so the tests can fake it), and publishing with GitHub Actions and a smoke test against the published site.",
-    "tech": ["C#", "Blazor WebAssembly", "xUnit", "bUnit", "GitHub Actions", "GitHub Pages"],
+    "slug": "board-game-library",
+    "title": "BoardGameLibrary",
+    "summary": "A REST API that finds the best board game for the players and the time you have",
+    "description": "A personal board game library with one question at its core: which game fits the people and the time we have tonight? The API filters the games by player count and play time, and sorts them by the rating for that player count, since a game can be great with four and dull with two. An ASP.NET Core API with controllers and validation, EF Core with SQLite, and a demo library that is seeded when the database is empty.",
+    "learned": "Designing a small, focused API instead of a large CRUD surface, validation that gives clear errors, async database calls with EF Core, migrations with SQLite, and integration tests that call the API the way a client does.",
+    "tech": ["C#", "ASP.NET Core", "EF Core", "SQLite", "xUnit"],
+    "kind": "API",
     "image": null,
-    "repoUrl": "https://github.com/bj0594/PortfolioSite",
-    "demoUrl": null
+    "repoUrl": "https://github.com/bj0594/BoardGameLibrary",
+    "demoUrl": null,
+    "terminal": "data/terminal/board-game-library.txt"
+  },
+  {
+    "slug": "excel-clone",
+    "title": "ExcelClone",
+    "summary": "A spreadsheet in the terminal, with typed cells, sorting and sums",
+    "description": "A table in the terminal that you move around in with the arrow keys and edit cell by cell. Each cell finds its own type (text, whole number, decimal, true or false, or a date), each column gets the type most of its cells have, and the operations follow the type: sort whole rows by a column, or sum a column of numbers. Empty cells stay at the bottom when the rows are sorted.",
+    "learned": "Generic classes and interfaces in practice (Cell<T> behind ICell, and Container<T> with its own tests), detecting types from text, and splitting a program into input, data, operations and rendering, so each part has one job.",
+    "tech": ["C#", "Generics", "Interfaces", "xUnit"],
+    "kind": "Terminal",
+    "image": null,
+    "repoUrl": "https://github.com/bj0594/Excel-Clone",
+    "demoUrl": null,
+    "terminal": "data/terminal/excel-clone.txt"
+  },
+  {
+    "slug": "digimon-battler",
+    "title": "DigimonBattler",
+    "summary": "A battle game in the terminal, built on CSV data and LINQ",
+    "description": "A Digimon battle game played in the terminal. The Digimon and their moves come from two CSV files from the DigiDB dataset. You choose an attribute, a Digimon and an opponent, and fight with the moves your Digimon can use, with HP and SP counted for both sides. Physical moves use Attack and magic moves use Intelligence, and a move needs enough SP.",
+    "learned": "Reading CSV files into C# objects, and using LINQ (Where, Select, Distinct, OrderBy, Any) to answer the questions the game asks, like which opponents are valid and which moves a Digimon can use.",
+    "tech": ["C#", "LINQ", "CSV"],
+    "kind": "Terminal",
+    "image": null,
+    "repoUrl": "https://github.com/bj0594/Digimon-Battler",
+    "demoUrl": null,
+    "terminal": "data/terminal/digimon-battler.txt"
   }
 ]
