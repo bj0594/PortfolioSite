@@ -82,4 +82,17 @@ public class IntroSectionTests : BunitContext
         // Assert
         Assert.Equal("I write the tests first.", intro.Find(".headline").TextContent);
     }
+
+    [Fact]
+    public void IntroSection_NoHeadline_LeavesItOut()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace" };
+
+        // Act
+        var intro = Render<IntroSection>();
+
+        // Assert
+        Assert.Empty(intro.FindAll(".headline"));
+    }
 }
