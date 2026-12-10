@@ -24,7 +24,7 @@ The site is a Blazor WebAssembly app in `PortfolioSite.Web`. It has no server: i
 
 ## Change the profile
 
-The intro, the logo, the experience and the contact section read `PortfolioSite.Web/wwwroot/data/profile.json`: name, role, intro text, photo, skills, experience, email, LinkedIn, GitHub and the CV.
+The intro, the logo, the experience and the contact section read `PortfolioSite.Web/wwwroot/data/profile.json`: name, role, headline, intro text, photo, skills, experience, email, LinkedIn, GitHub and the CV.
 
 1. Change the text in `profile.json`.
 2. Put the photo in `PortfolioSite.Web/wwwroot/images/`, and its path in `photo` (optional: without a photo, the intro has none).
@@ -39,10 +39,10 @@ From the repo root:
 dotnet test
 ```
 
-90 tests:
+88 tests:
 
-- 34 for the rules in Core (`PortfolioSite.Tests`)
-- 56 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
+- 30 for the rules in Core (`PortfolioSite.Tests`)
+- 58 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
 
 The Pages workflow also checks the published site: the front page and a page address on joakimblytt.no answer with the base href at the root.
 

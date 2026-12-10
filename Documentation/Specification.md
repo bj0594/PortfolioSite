@@ -39,15 +39,16 @@ Finishing the design (MUST, from the mockups in Mockups/):
 - "Repo on GitHub" and "Live demo" open in a new tab, like the buttons on the front page
 - LinkedIn is optional: without it, the contact section shows "Email" and "GitHub"
 
-The list and the window (MUST, from the design in Mockups/design-2-*.png):
+The list and the window (MUST, from the design in Mockups/design-3-*.png):
 
 - The projects are a list on the left (number, title, summary, tech and kind), and the selected one is in a window on the right, with its picture, title, "GitHub" and "Open" and its summary
 - The mouse over a project selects it (no click needed). Clicking or tapping selects it too (a phone has no mouse)
 - With the keyboard: Tab selects the next project, and Enter opens its page
 - Each project can show its kind ("Web app", "API" or "Terminal")
 - A terminal app shows a real run in the window, line by line, with the commands marked (it cannot run in the browser)
-- A logo at the top left instead of my name: my initials in braces, {jb}, and my name as a handle, joakim.blytt
-- My skills as tags under the intro
+- A logo at the top left instead of my name: my initials as a monogram, JB
+- A short headline in large text at the top of the intro, before the intro text
+- My skills as plain text under the intro
 - An Experience section between the projects and the contact section: period, title and place, newest first
 - The tab shows my name and role, and the site has its own icon
 
@@ -95,9 +96,9 @@ One box per page, and one arrow per link or button. Dotted arrows are the empty 
 
 The mockups for the front page (desktop and phone) and the project page. The red notes explain the choices. ([Excalidraw file](Mockups/mockups.excalidraw), [first sketch](Mockups/first-sketch.excalidraw.png))
 
-The second design, with the projects as a list and a preview window ([desktop](Mockups/design-2-desktop.png), [phone](Mockups/design-2-phone.png), [project page](Mockups/design-2-project-page.png)):
+The current design: calm and dark with one yellow accent, the projects as a list with the selected one beside it ([desktop](Mockups/design-3-desktop.png), [phone](Mockups/design-3-phone.png), [project page](Mockups/design-3-project-page.png)). The second design, with editor windows, is in Mockups/design-2-*.png.
 
-![The second design, desktop](Mockups/design-2-desktop.png)
+![The current design, desktop](Mockups/design-3-desktop.png)
 
 ## 4 Interface
 
@@ -124,9 +125,9 @@ ProjectService(List<Project> projects)
 - Project GetProject(string slug)   → the project with that slug
                                       unknown slug: KeyNotFoundException
 
-Profile: Name (string), Role (string), Intro (string), Photo (string?), Skills (List<string>),
+Profile: Name (string), Role (string), Headline (string), Intro (string), Photo (string?), Skills (List<string>),
          Experience (List<Experience>), Email (string), LinkedInUrl (string?), GitHubUrl (string), ResumeUrl (string)
-Example: "<my name>", "Backend developer, C# / .NET", "...", "images/me.jpg", ["C#", "Docker"], [...], "<my email>",
+Example: "<my name>", "Backend developer, C# / .NET", "I build backend systems ...", "...", "images/me.jpg", ["C#", "Docker"], [...], "<my email>",
          "https://www.linkedin.com/in/<me>", "https://github.com/bj0594", "files/resume.pdf"
 
 Experience: Period (string), Title (string), Place (string)
@@ -136,7 +137,6 @@ Profile
 - bool HasPhoto               → true when Photo is set and not blank
 - bool HasLinkedIn            → true when LinkedInUrl is set and not blank
 - string Initials             → the first letter of each word in Name, in lower case: "Joakim Blytt" → "jb", "" → ""
-- string Handle               → the words in Name in lower case, joined with dots: "Joakim Blytt" → "joakim.blytt"
 ```
 
 Dependencies: none in Core. The Web project reads the projects and the profile from the data files, and asks IScreen whether the screen is wide.
@@ -146,15 +146,15 @@ Dependencies: none in Core. The Web project reads the projects and the profile f
 ```text
 Hosting: Blazor WebAssembly on GitHub Pages, on joakimblytt.no (DNS at Domeneshop)
 Client:  data files (see Data files)
-Menu:    the logo {<Initials>} <Handle> (to the top of /), Projects (/#projects), Contact (/#contact),
+Menu:    the logo, a monogram of <Initials> (to the top of /), Projects (/#projects), Contact (/#contact),
          Resume (the only button: ResumeUrl in a new tab). The same on every page.
-         Narrow screen: {<Initials>} and a ≡ button that shows and hides the links.
+         Narrow screen: the monogram and a ≡ button that shows and hides the links.
 Footer:  © <year> <Name>, the test status (the badge of ci.yml) and a link to the source. The same on every page.
 Tab:     "<Name> – <Role>" on the front page, "<Title> – <Name>" on a project page, and the icon favicon.svg
 
 ProjectsPage        /                 sections: IntroSection (#about), the projects (#projects), ExperienceSection (#experience),
                                                 ContactSection (#contact)
-  IntroSection                        shows:  a terminal window with name, role, intro and the skills as tags; photo when HasPhoto
+  IntroSection                        shows:  photo when HasPhoto, name, role, the headline when it is set, intro, and the skills as text
   the projects                        shows:  a list with one item per project: number, title, summary, tech, kind
                                       wide:   the selected project in a window beside the list: ProjectMedia,
                                               the title, "GitHub" and "Open", and the summary
@@ -313,11 +313,15 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 
 ### The logo
 - [x] Core: Initials are the first letter of each word in the name, in lower case [computed field]
-- [x] Core: Handle is the words in the name in lower case, with dots [computed field]
-- [x] Web: the logo shows the initials and the handle, and links to the top of the front page [client data] [link]
+- [x] ~~Core: Handle is the words in the name in lower case, with dots [computed field]~~ (removed with the third design)
+- [x] Web: the logo shows only the initials, and links to the top of the front page [client data] [link]
+
+### The headline
+- [x] Web: the intro shows the headline [client data]
+- [x] Web: the intro leaves the headline out when the profile has none [client data]
 
 ### Skills
-- [x] Web: the intro shows one tag per skill [client data]
+- [x] Web: the intro shows each skill [client data]
 
 ### Experience
 - [x] Web: the Experience section shows period, title and place for each, in the order of the file [client data]
@@ -377,7 +381,7 @@ Later questions:
 - ~~Decision: the projects are TailorManager, BookKeeper and this site~~ (replaced: see the projects below)
 - Decision: TailorManager and BookKeeper need an API and a database, so they have no demo: their screenshot shows instead
 - Decision: LinkedIn is optional (linkedInUrl can be null), so the contact section has no link that leads nowhere
-- Decision: a dark look like a code editor, with monospace for names, labels and tech, so the site looks like it is made by a backend developer
+- ~~Decision: a dark look like a code editor, with monospace for names, labels and tech~~ (replaced by the third design)
 - Decision: the menu stays at the top when the page scrolls, and the sections stop below it (scroll-margin-top)
 - Decision (second design): the projects are a list with a preview window beside it, and the mouse over a project selects it. A list that stays still is easier to read than cards that grow and shrink under the mouse, and the window has room for the demo. Clicking still selects (a phone has no mouse)
 - Decision: with the keyboard, Tab selects (like the mouse) and Enter opens the project page. Otherwise Tab would have to go through every project to reach the buttons in the window, and the window would change on the way
@@ -385,7 +389,11 @@ Later questions:
 - Decision: the projects are TailorManager, BookKeeper, BoardGameLibrary, ExcelClone and DigimonBattler. This site is not in the list, since the visitor is already on it
 - Decision: a terminal app cannot run in the browser, so it shows a real run that I copied from the terminal into data/terminal/<slug>.txt. BoardGameLibrary is an API without a frontend, so its run is a call to the API from PowerShell. A text file instead of a GIF or a video: it is sharp at any size, small, and easy to change
 - Decision: ProjectMedia (in Components/) decides the picture of a project in one place, for the list, the window and the project page
-- Decision: the logo is made from the name in profile.json (Initials and Handle in Core), so it follows the name. The braces come from CSS, so they can have their own colour
+- Decision: the logo is made from the name in profile.json (Initials in Core), so it follows the name
+- Decision (third design): no editor windows, terminal prompts, comment headings, gradients, dot grids or glows. Together they made the site look like many AI-generated portfolios. Instead: a calm dark look with one yellow accent, so the projects are what stands out
+- Decision: the intro opens with a short headline from profile.json, and the experience is short and beside the contact section, so the page reads as a portfolio and not as a CV
+- Decision: one font, Fira Sans, served from the site itself (wwwroot/fonts, SIL Open Font License). It looks the same on every machine, and no request goes to Google Fonts
+- Decision: tests that changed with the third design: MainLayout_WithProfile_LogoShowsInitialsAndHandleAndLinksToTheTop (now ...LogoShowsOnlyTheInitialsAndLinksToTheTop), and Handle_FromName_IsTheWordsInLowerCaseWithDots is removed with Handle
 - Decision: the skills and the experience are in profile.json, like the rest of the profile, so I change them without changing code
 - Decision: the test status in the footer is the badge from GitHub Actions, so it shows the real result of ci.yml and not a number I have to keep up to date
 - Assumption: every project in the file has a public repo on GitHub (the internal database for Stiftelsen Hulen is on the CV, but not on the site)
