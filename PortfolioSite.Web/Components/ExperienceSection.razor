@@ -2,7 +2,7 @@
 @using PortfolioSite.Web.Data
 @inject IProfileClient Profiles
 
-@if (_profile is not null)
+@if (_profile is not null && _profile.Experience.Count > 0)
 {
     <section id="experience" class="experience">
         <h2>Experience</h2>
