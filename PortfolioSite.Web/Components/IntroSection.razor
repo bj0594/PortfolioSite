@@ -6,31 +6,25 @@
 {
     <PageTitle>@_profile.Name – @_profile.Role</PageTitle>
     <section id="about" class="intro">
-        <div class="intro-text window">
-            <div class="window-bar"><span></span><span></span><span></span><em>~/about — bash</em></div>
-            <div class="intro-body">
-                <p class="prompt" aria-hidden="true"><b>$</b> whoami</p>
-                <h1>@_profile.Name</h1>
-                <p class="intro-role">@_profile.Role</p>
-                @if (!string.IsNullOrWhiteSpace(_profile.Headline))
-                {
-                    <p class="headline">@_profile.Headline</p>
-                }
-                <p class="intro-summary">@_profile.Intro</p>
-                <ul class="skills">
-                    @foreach (var skill in _profile.Skills)
-                    {
-                        <li>@skill</li>
-                    }
-                </ul>
-            </div>
-        </div>
         @if (_profile.HasPhoto)
         {
-            <div class="intro-photo-wrap">
-                <img class="intro-photo" src="@_profile.Photo" alt="@_profile.Name" />
-            </div>
+            <img class="intro-photo" src="@_profile.Photo" alt="@_profile.Name" />
         }
+        <div class="intro-text">
+            <h1>@_profile.Name</h1>
+            <p class="intro-role">@_profile.Role</p>
+            @if (!string.IsNullOrWhiteSpace(_profile.Headline))
+            {
+                <p class="headline">@_profile.Headline</p>
+            }
+            <p class="intro-summary">@_profile.Intro</p>
+            <ul class="skills">
+                @foreach (var skill in _profile.Skills)
+                {
+                    <li>@skill</li>
+                }
+            </ul>
+        </div>
     </section>
 }
 

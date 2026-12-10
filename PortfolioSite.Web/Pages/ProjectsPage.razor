@@ -54,8 +54,7 @@
             </ol>
             @if (_wide && _selected is not null)
             {
-                <article class="project-preview window">
-                    <div class="window-bar"><span></span><span></span><span></span><em>~/projects/@_selected.Slug</em></div>
+                <article class="project-preview">
                     <ProjectMedia Project="_selected" Wide="true" />
                     <div class="preview-footer">
                         <h3>@_selected.Title</h3>
@@ -68,9 +67,10 @@
     }
 </section>
 
-<ExperienceSection />
-
-<ContactSection />
+<div class="closing">
+    <ExperienceSection />
+    <ContactSection />
+</div>
 
 @code {
     private IReadOnlyList<Project>? _projects;
