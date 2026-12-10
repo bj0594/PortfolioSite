@@ -52,14 +52,14 @@
 
     .loading-progress circle {
         fill: none;
-        stroke: #e0e0e0;
+        stroke: #262e38;
         stroke-width: 0.6rem;
         transform-origin: 50% 50%;
         transform: rotate(-90deg);
     }
 
         .loading-progress circle:last-child {
-            stroke: #1b6ec2;
+            stroke: #3fb950;
             stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
             transition: stroke-dasharray 0.05s ease-in-out;
         }
@@ -68,6 +68,8 @@
     position: absolute;
     text-align: center;
     font-weight: bold;
+    color: #7d8794;
+    font-family: ui-monospace, Consolas, monospace;
     inset: calc(20vh + 3.25rem) 0 auto 0.2rem;
 }
 
@@ -76,7 +78,7 @@
     }
 
 code {
-    color: #c02d76;
+    color: #ffa657;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
@@ -88,20 +90,30 @@ code {
     text-align: start;
 }
 
-/* The look: dark like an editor, with monospace for the details a developer reads */
+/* The look: dark like an editor, with depth (a dot grid, soft glows and windows) and monospace for what a developer reads */
 :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1c2128;
-    --border: #30363d;
+    --bg: #0b0f14;
+    --surface: #11161d;
+    --surface-2: #161c24;
+    --surface-3: #1c2430;
+    --border: #262e38;
+    --border-2: #333d4a;
     --text: #e6edf3;
-    --muted: #8b949e;
+    --soft: #c3ccd6;
+    --muted: #7d8794;
+    --dim: #4b5563;
     --green: #3fb950;
+    --green-2: #56d364;
     --blue: #58a6ff;
     --purple: #d2a8ff;
     --orange: #ffa657;
     --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
@@ -109,13 +121,18 @@ body {
     font-family: var(--sans);
     line-height: 1.6;
     color: var(--text);
-    background: var(--bg);
+    background:
+        radial-gradient(1200px 500px at 15% -10%, rgba(63, 185, 80, 0.12), transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, rgba(88, 166, 255, 0.10), transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 22px 22px,
+        var(--bg);
+    background-attachment: fixed;
 }
 
 h1,
 h2,
 h3 {
-    line-height: 1.25;
+    line-height: 1.2;
     color: var(--text);
 }
 
@@ -127,19 +144,38 @@ a {
     background: rgba(63, 185, 80, 0.35);
 }
 
-/* The section titles look like comments in code: // Projects */
-main h2 {
+:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+
+/* The section titles look like comments in code, with a line out to the right: // Projects ———— */
+.projects > h2,
+.experience > h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
     font-family: var(--mono);
-    font-size: 1.35rem;
+    font-size: 1.15rem;
     font-weight: 600;
 }
 
-main h2::before {
-    content: "// ";
-    color: var(--muted);
+.projects > h2::before,
+.experience > h2::before {
+    content: "//";
+    color: var(--green);
 }
 
-/* The menu: ~/name on the left, the links and the resume on the right */
+.projects > h2::after,
+.experience > h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-2), transparent);
+}
+
+/* The menu: the logo on the left, the links and the resume on the right */
 .site-header {
     position: sticky;
     top: 0;
@@ -148,36 +184,92 @@ main h2::before {
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
-    padding: 0.75rem 1.5rem;
-    background: rgba(1, 4, 9, 0.92);
+    padding: 0.7rem 1.5rem;
+    background: rgba(11, 15, 20, 0.75);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(10px);
 }
 
-.menu-name {
+/* The logo: the initials in braces, {jb}, and the name as a handle with a blinking cursor */
+.logo {
     margin-right: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
     color: var(--text);
     font-family: var(--mono);
     font-weight: 700;
     text-decoration: none;
 }
 
-.menu-name::before {
-    content: "~/";
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 38px;
+    padding: 0 0.4rem;
+    border: 1px solid #2f4a3a;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1b2b22, #14202d);
+    box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.12), 0 4px 14px rgba(63, 185, 80, 0.18);
+    font-size: 0.95rem;
+    letter-spacing: -0.03em;
+}
+
+.logo-mark::before {
+    content: "{";
     color: var(--green);
+}
+
+.logo-mark::after {
+    content: "}";
+    color: var(--green);
+}
+
+.logo-handle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.logo-handle::after {
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -2px;
+    background: var(--green);
+    animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
 }
 
 nav {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.4rem;
 }
 
 nav a {
     color: var(--muted);
     font-family: var(--mono);
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     text-decoration: none;
+}
+
+nav a:not(.button) {
+    text-transform: lowercase;
+}
+
+nav a:not(.button)::before {
+    content: "./";
+    color: var(--dim);
 }
 
 nav a:not(.button):hover {
@@ -187,24 +279,24 @@ nav a:not(.button):hover {
 .menu-toggle {
     display: none;
     padding: 0.2rem 0.7rem;
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     line-height: 1;
     color: var(--text);
     background: none;
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    border: 1px solid var(--border-2);
+    border-radius: 8px;
     cursor: pointer;
 }
 
 main {
-    max-width: 1100px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 2rem 1.5rem 0;
 }
 
 /* The sections scroll to below the sticky menu */
 section[id] {
-    scroll-margin-top: 4.5rem;
+    scroll-margin-top: 5rem;
 }
 
 img {
@@ -213,197 +305,76 @@ img {
 
 /* The placeholder is a light image: turned dark, so it fits the page */
 img[src$="placeholder.png"] {
-    filter: invert(0.9) hue-rotate(180deg);
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.9);
 }
 
 /* The buttons: dark with a border, and green for the main action */
 .button {
-    display: inline-block;
-    padding: 0.45rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
     color: var(--text);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-2);
+    border-radius: 8px;
     font-family: var(--mono);
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     text-decoration: none;
-    transition: border-color 0.15s, background 0.15s;
+    transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
 }
 
 .button:hover {
     border-color: var(--muted);
-    background: #262c36;
+    transform: translateY(-1px);
 }
 
 .resume-button,
 .open-link,
-.main-link {
-    color: #ffffff;
-    background: #238636;
-    border-color: rgba(240, 246, 252, 0.1);
+.main-link,
+.email-link {
+    color: #04140a;
+    background: linear-gradient(180deg, var(--green-2), var(--green));
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(63, 185, 80, 0.25);
 }
 
 .resume-button:hover,
 .open-link:hover,
-.main-link:hover {
-    background: #2ea043;
-    border-color: rgba(240, 246, 252, 0.1);
+.main-link:hover,
+.email-link:hover {
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(63, 185, 80, 0.35);
 }
 
-/* The intro: an about box with the text, and the round photo beside it */
-.intro {
-    display: flex;
-    align-items: center;
-    gap: 2.5rem;
-    padding: 2rem 0 2.5rem;
-    border-bottom: 1px solid var(--border);
+.github-link::after,
+.github-profile-link::after,
+.linkedin-link::after,
+.live-demo-link::after,
+.optional-link::after,
+.resume-button::after {
+    content: "↗";
 }
 
-.intro-text {
-    flex: 1;
-    padding: 1.75rem 2rem;
+.open-link::after {
+    content: "→";
+}
+
+/* A window: a box with a title bar and three dots, used for the intro, the preview and the project page */
+.window {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.intro-text h1 {
-    margin: 0;
-    font-size: 2.25rem;
-    letter-spacing: -0.02em;
-}
-
-.intro-role {
-    margin: 0.35rem 0 1.1rem;
-    color: var(--green);
-    font-family: var(--mono);
-    font-size: 0.95rem;
-}
-
-.intro-role::before {
-    content: "> ";
-    color: var(--muted);
-}
-
-.intro-text p:last-child {
-    margin-bottom: 0;
-    color: #c9d1d9;
-}
-
-.intro-photo {
-    flex-shrink: 0;
-    width: 220px;
-    height: 220px;
-    border: 3px solid var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 0 6px rgba(63, 185, 80, 0.15);
-    object-fit: cover;
-}
-
-/* The projects: the selected one is big, with its about on the left. The others are small and dim */
-.project-row {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 1.5rem;
-    align-items: center;
-    margin: 1.5rem 0;
-}
-
-.project-about {
-    padding: 1.1rem 1.25rem;
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: 12px;
-}
-
-.project-about h3 {
-    margin-top: 0;
-    font-family: var(--mono);
-    color: var(--blue);
-}
-
-.project-about p {
-    color: #c9d1d9;
-}
-
-.project-tech {
-    margin-bottom: 0;
-    color: var(--purple) !important;
-    font-family: var(--mono);
-    font-size: 0.85rem;
-}
-
-.project-card {
+    border-radius: 14px;
+    box-shadow: var(--shadow);
     overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
 }
 
-.project-card.selected {
-    border: 1px solid var(--green);
-    box-shadow: 0 0 0 1px var(--green), 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-
-.project-row:not(.selected) .project-card {
-    grid-column: 2;
-    width: 70%;
-    justify-self: center;
-    opacity: 0.5;
-    filter: grayscale(0.8);
-    cursor: pointer;
-    transition: opacity 0.15s, filter 0.15s;
-}
-
-.project-row:not(.selected) .project-card:hover {
-    opacity: 0.85;
-    filter: none;
-}
-
-.project-card img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-/* Under the image: the title, and the summary or the buttons */
-.card-footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    padding: 0.8rem 1rem;
-    border-top: 1px solid var(--border);
-}
-
-.card-footer h3,
-.card-footer p {
-    margin: 0;
-}
-
-.card-footer h3 {
-    font-family: var(--mono);
-    font-size: 1.05rem;
-}
-
-.card-footer p {
-    color: var(--muted);
-    font-size: 0.95rem;
-}
-
-.project-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-left: auto;
-}
-
-/* The live preview: a window with three dots on top, like an editor */
 .window-bar {
     display: flex;
+    align-items: center;
     gap: 7px;
-    padding: 9px 12px;
+    padding: 10px 14px;
     background: var(--surface-2);
     border-bottom: 1px solid var(--border);
 }
@@ -423,36 +394,444 @@ img[src$="placeholder.png"] {
     background: #27c93f;
 }
 
+.window-bar em {
+    margin-left: 0.6rem;
+    overflow: hidden;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-style: normal;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The intro: a terminal window with $ whoami, and the photo with a glow beside it */
+.intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    padding: 1.5rem 0 3.5rem;
+}
+
+.intro-body {
+    padding: 1.75rem 2rem 2rem;
+}
+
+.prompt {
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.9rem;
+}
+
+.prompt b {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.intro h1 {
+    margin: 0;
+    font-size: 3rem;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #ffffff, #b6f0c0 60%, #7ee2ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.intro-role {
+    margin: 0.5rem 0 1.25rem;
+    color: var(--green);
+    font-family: var(--mono);
+}
+
+.intro-role::before {
+    content: "> ";
+    color: var(--muted);
+}
+
+.intro-summary {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--soft);
+    font-size: 1.05rem;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    padding: 0.1rem 0.6rem;
+    color: var(--purple);
+    background: rgba(210, 168, 255, 0.06);
+    border: 1px solid rgba(210, 168, 255, 0.22);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+}
+
+.intro-photo-wrap {
+    position: relative;
+}
+
+.intro-photo-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(from 200deg, rgba(63, 185, 80, 0), rgba(63, 185, 80, 0.55), rgba(88, 166, 255, 0.55), rgba(63, 185, 80, 0));
+    filter: blur(14px);
+}
+
+.intro-photo {
+    position: relative;
+    display: block;
+    width: 230px;
+    height: 230px;
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--green);
+    object-fit: cover;
+}
+
+/* The projects: a list on the left, and the selected one in a window on the right. The list stays still, so nothing jumps under the mouse */
+.projects-layout {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.project-list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.project-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.15rem 1rem;
+    padding: 0.9rem 1rem 0.95rem;
+    background: rgba(17, 22, 29, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.project-item > :not(.project-number) {
+    grid-column: 2;
+}
+
+.project-number {
+    grid-row: span 3;
+    padding-top: 0.15rem;
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+
+.project-item h3 {
+    margin: 0;
+    padding-right: 5.5rem;
+    color: var(--soft);
+    font-family: var(--mono);
+    font-size: 1rem;
+}
+
+.project-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.project-tech {
+    color: #8f7bb8;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+}
+
+.project-kind {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    padding: 0.05rem 0.5rem;
+    color: var(--muted);
+    border: 1px solid var(--border-2);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+}
+
+.project-kind:empty {
+    display: none;
+}
+
+.project-item:hover {
+    border-color: var(--border-2);
+}
+
+.project-item.selected {
+    background: linear-gradient(90deg, rgba(63, 185, 80, 0.10), rgba(17, 22, 29, 0.9) 60%);
+    border-color: rgba(63, 185, 80, 0.55);
+    box-shadow: 0 0 0 1px rgba(63, 185, 80, 0.25), 0 8px 24px rgba(0, 0, 0, 0.35);
+    transform: translateX(4px);
+}
+
+.project-item.selected::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: -1px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--green);
+}
+
+.project-item.selected .project-number {
+    color: var(--green);
+}
+
+.project-item.selected h3 {
+    color: var(--text);
+}
+
+.project-item.selected .project-tech {
+    color: var(--purple);
+}
+
+/* With a mouse, the item is selected on hover, so it is not a link: no hand cursor */
+@media (hover: hover) {
+    .project-item {
+        cursor: default;
+    }
+}
+
+.project-preview {
+    position: sticky;
+    top: 5.5rem;
+}
+
+.project-preview img,
+.details-preview img,
 .live-preview {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
     border: 0;
-    background: #ffffff;
 }
 
-/* The contact section at the bottom */
-.contact {
-    padding: 2rem 0 3rem;
+.preview-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.1rem;
     border-top: 1px solid var(--border);
 }
 
+.preview-footer h3 {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 1.1rem;
+}
+
+.preview-footer p {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.95rem;
+}
+
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* A run in the terminal: the lines come one by one, the commands with a green $ */
+.terminal-demo {
+    aspect-ratio: 16 / 10;
+    margin: 0;
+    padding: 1rem 1.2rem;
+    overflow: auto;
+    background: #070a0e;
+    color: #a9b4c0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    white-space: pre;
+}
+
+.terminal-demo .line {
+    display: block;
+    min-height: 1.55em;
+    opacity: 0;
+    animation: line-in 0.01s forwards;
+    animation-delay: calc(var(--i) * 90ms);
+}
+
+.terminal-demo .command {
+    color: var(--text);
+}
+
+.terminal-demo .command::before {
+    content: "$ ";
+    color: var(--green);
+}
+
+@keyframes line-in {
+    to {
+        opacity: 1;
+    }
+}
+
+.terminal-demo .caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    vertical-align: -3px;
+    background: var(--green);
+    opacity: 0;
+    animation: line-in 0.01s forwards, blink 1.1s steps(1) infinite;
+    animation-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms);
+}
+
+/* Experience: a timeline with the period on the left */
+.experience {
+    margin-top: 4rem;
+}
+
+.timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--border-2);
+}
+
+.timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0 1.25rem;
+    padding: 0.55rem 0 0.55rem 1.4rem;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    left: -5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--muted);
+}
+
+.timeline li:first-child::before {
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(63, 185, 80, 0.15);
+}
+
+.period {
+    grid-row: span 2;
+    padding-top: 0.1rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+
+.timeline .title {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.place {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+/* Contact: a box with a green and blue border */
+.contact {
+    margin: 4rem 0 0;
+    padding: 2.5rem;
+    text-align: center;
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(120deg, rgba(63, 185, 80, 0.6), rgba(88, 166, 255, 0.5)) border-box;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
 .contact h2 {
-    margin-top: 0;
+    margin: 0 0 0.5rem;
+    font-size: 1.8rem;
 }
 
 .contact p {
-    color: #c9d1d9;
+    margin: 0 0 1.5rem;
+    color: var(--soft);
 }
 
-.contact a {
-    margin: 0 0.5rem 0.5rem 0;
+.contact .button {
+    margin: 0.25rem;
 }
 
-/* The project page: back link, title, preview, buttons, and the boxes under them */
+/* The footer: who made it, and the test status from GitHub Actions */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    max-width: 1120px;
+    margin: 3rem auto 0;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+}
+
+.site-footer a {
+    color: var(--muted);
+}
+
+.site-footer a:hover {
+    color: var(--text);
+}
+
+.site-footer img {
+    display: block;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* The project page */
 .back-link {
     display: inline-block;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1rem;
     color: var(--muted);
     font-family: var(--mono);
     font-size: 0.9rem;
@@ -460,65 +839,61 @@ img[src$="placeholder.png"] {
 }
 
 .back-link:hover {
-    color: var(--blue);
+    color: var(--text);
 }
 
 main > h1 {
-    margin: 0 0 1rem;
+    margin: 0 0 1.25rem;
     font-family: var(--mono);
-    font-size: 2rem;
+    font-size: 2.25rem;
+    letter-spacing: -0.02em;
 }
 
 .details-preview {
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.details-preview img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    max-width: 900px;
 }
 
 .project-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1rem 0 1.5rem;
+    gap: 0.6rem;
+    margin: 1.25rem 0 2rem;
 }
 
 .project-details {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
 }
 
 .details-about,
 .details-tech,
 .details-learned {
-    padding: 1.1rem 1.35rem;
-    background: var(--surface);
+    padding: 1.25rem 1.5rem;
+    background: rgba(17, 22, 29, 0.7);
     border: 1px solid var(--border);
     border-radius: 12px;
 }
 
+.project-details h2,
+.details-learned h2 {
+    margin: 0 0 0.6rem;
+    font-family: var(--mono);
+    font-size: 1rem;
+}
+
+.project-details h2::before,
+.details-learned h2::before {
+    content: "// ";
+    color: var(--green);
+}
+
 .details-about p,
 .details-learned p {
-    margin-bottom: 0;
-    color: #c9d1d9;
+    margin: 0;
+    color: var(--soft);
 }
 
-.details-about h2,
-.details-tech h2,
-.details-learned h2 {
-    margin-top: 0;
-    font-size: 1.05rem;
-}
-
-/* Tech: one tag per technology */
 .details-tech ul {
     display: flex;
     flex-wrap: wrap;
@@ -529,37 +904,41 @@ main > h1 {
 }
 
 .details-tech li {
-    padding: 0.15rem 0.6rem;
+    padding: 0.1rem 0.6rem;
     color: var(--purple);
-    background: rgba(210, 168, 255, 0.08);
-    border: 1px solid rgba(210, 168, 255, 0.3);
+    border: 1px solid rgba(210, 168, 255, 0.22);
     border-radius: 999px;
     font-family: var(--mono);
-    font-size: 0.85rem;
+    font-size: 0.8rem;
 }
 
 .details-learned {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
 }
 
-/* Small screens: less space around the content */
-@media (max-width: 600px) {
-    main {
-        padding: 1rem;
-    }
-
-    .intro-text {
-        padding: 1.25rem;
-    }
-
-    .intro-text h1,
-    main > h1 {
-        font-size: 1.6rem;
+/* Less movement for those who have asked for it in the system */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
     }
 }
 
-/* Narrow screens (the same 768 px as isWideScreen in index.html): the menu behind the button, and one column */
+/* Narrow screens (the same 768 px as isWideScreen in index.html): the menu behind the button, and one column.
+   The selected project shows its picture and buttons inside the list */
 @media (max-width: 767px) {
+    main {
+        padding: 1rem 1rem 0;
+    }
+
+    .logo-handle {
+        display: none;
+    }
+
     .menu-toggle {
         display: block;
     }
@@ -569,6 +948,8 @@ main > h1 {
         width: 100%;
         flex-direction: column;
         align-items: flex-start;
+        gap: 0.9rem;
+        padding-bottom: 0.5rem;
     }
 
     nav.open {
@@ -576,37 +957,80 @@ main > h1 {
     }
 
     .intro {
-        flex-direction: column-reverse;
-        gap: 1.5rem;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .intro-photo-wrap {
+        order: -1;
+        justify-self: center;
     }
 
     .intro-photo {
-        width: 160px;
-        height: 160px;
+        width: 150px;
+        height: 150px;
     }
 
-    .intro-text {
-        align-self: stretch;
+    .intro h1,
+    main > h1 {
+        font-size: 2rem;
     }
 
-    .project-row {
+    .intro-body {
+        padding: 1.25rem;
+    }
+
+    .projects-layout {
         grid-template-columns: 1fr;
     }
 
-    .project-row .project-about {
-        order: 2;
+    .project-item.selected {
+        transform: none;
     }
 
-    .project-row:not(.selected) .project-card {
-        grid-column: auto;
-        width: 85%;
+    .inline-preview {
+        grid-column: 1 / -1 !important;
+        margin-top: 0.75rem;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 10px;
     }
 
-    .project-buttons {
-        margin-left: 0;
+    .inline-preview img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+    }
+
+    .inline-preview .terminal-demo {
+        font-size: 0.72rem;
+    }
+
+    .project-item .project-buttons {
+        grid-column: 1 / -1 !important;
+        margin: 0.75rem 0 0;
+    }
+
+    .timeline li {
+        grid-template-columns: 1fr;
+    }
+
+    .period {
+        grid-row: auto;
     }
 
     .project-details {
         grid-template-columns: 1fr;
+    }
+
+    .contact {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }

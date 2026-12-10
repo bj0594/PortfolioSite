@@ -24,6 +24,20 @@
 
 <main>@Body</main>
 
+<footer class="site-footer">
+    @if (_profile is not null)
+    {
+        <span>© @DateTime.Now.Year @_profile.Name</span>
+    }
+    <div class="footer-links">
+        <span>Blazor WebAssembly, built test first</span>
+        <a href="https://github.com/bj0594/PortfolioSite/actions/workflows/ci.yml" target="_blank">
+            <img src="https://github.com/bj0594/PortfolioSite/actions/workflows/ci.yml/badge.svg" alt="Tests on GitHub Actions" />
+        </a>
+        <a href="https://github.com/bj0594/PortfolioSite" target="_blank">Source on GitHub</a>
+    </div>
+</footer>
+
 @code {
     private Profile? _profile;
     private bool _open;
