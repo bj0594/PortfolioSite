@@ -56,4 +56,17 @@ public class IntroSectionTests : BunitContext
         // Assert
         Assert.Empty(intro.FindAll("img"));
     }
+
+    [Fact]
+    public void IntroSection_WithSkills_ShowsOneTagEach()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace", Skills = ["C#", "Docker"] };
+
+        // Act
+        var intro = Render<IntroSection>();
+
+        // Assert
+        Assert.Equal(new[] { "C#", "Docker" }, intro.FindAll(".skills li").Select(li => li.TextContent));
+    }
 }
