@@ -46,13 +46,13 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - name: The published page answers 200 with the right base href
+      - name: The published page answers 200 on joakimblytt.no, with the base href at the root
         run: |
-          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors -o index.html https://bj0594.github.io/PortfolioSite/
-          grep -q '<base href="/PortfolioSite/" />' index.html
+          curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors -o index.html https://joakimblytt.no/
+          grep -q '<base href="/" />' index.html
       - name: A page address opens the site too (404.html)
         run: |
           # GitHub Pages answers 404 here, but sends 404.html, which is a copy of index.html.
           # So no --fail: the test is that the answer is the site, with the right base href.
-          curl --silent --show-error --retry 5 --retry-delay 10 -o page.html https://bj0594.github.io/PortfolioSite/projects/portfolio-site
-          grep -q '<base href="/PortfolioSite/" />' page.html
+          curl --silent --show-error --retry 5 --retry-delay 10 -o page.html https://joakimblytt.no/projects/excel-clone
+          grep -q '<base href="/" />' page.html
