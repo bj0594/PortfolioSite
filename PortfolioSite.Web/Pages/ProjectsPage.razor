@@ -3,6 +3,7 @@
 @using PortfolioSite.Web.Data
 @inject IProjectsClient Client
 @inject IScreen ScreenSize
+@inject NavigationManager Navigation
 
 <PageTitle>Projects</PageTitle>
 
@@ -36,6 +37,7 @@
                         tabindex="0"
                         @onmouseover="() => _selected = project"
                         @onfocus="() => _selected = project"
+                        @onkeydown="e => OpenOnEnter(e, project)"
                         @onclick="() => _selected = project">
                         <span class="project-number">@number</span>
                         <h3>@project.Title</h3>
@@ -95,6 +97,15 @@
         catch (HttpRequestException)
         {
             _failed = true;
+        }
+    }
+
+    // Enter on a project in the list opens its page, so the keyboard can reach it too.
+    private void OpenOnEnter(KeyboardEventArgs e, Project project)
+    {
+        if (e.Key == "Enter")
+        {
+            Navigation.NavigateTo($"projects/{project.Slug}");
         }
     }
 
