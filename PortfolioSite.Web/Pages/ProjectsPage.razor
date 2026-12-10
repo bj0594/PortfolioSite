@@ -25,49 +25,46 @@
     }
     else
     {
-        <div class="projects-list">
-            @foreach (var project in _projects)
+        <div class="projects-layout">
+            <ol class="project-list">
+                @for (var i = 0; i < _projects.Count; i++)
+                {
+                    var project = _projects[i];
+                    var number = (i + 1).ToString("00");
+                    var selected = project == _selected;
+                    <li class="project-item @(selected ? "selected" : "")" @onclick="() => _selected = project">
+                        <span class="project-number">@number</span>
+                        <h3>@project.Title</h3>
+                        <p>@project.Summary</p>
+                        <span class="project-tech">@string.Join(" · ", project.Tech)</span>
+                        @if (selected && !_wide)
+                        {
+                            <div class="inline-preview">
+                                <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
+                            </div>
+                            @Buttons(project)
+                        }
+                    </li>
+                }
+            </ol>
+            @if (_wide && _selected is not null)
             {
-                var selected = project == _selected;
-                <div class="project-row @(selected ? "selected" : "")">
-                    @if (selected)
+                <article class="project-preview window">
+                    <div class="window-bar"><span></span><span></span><span></span><em>~/projects/@_selected.Slug</em></div>
+                    @if (_selected.HasDemo)
                     {
-                        <div class="project-about">
-                            <h3>@project.Title</h3>
-                            <p>@project.Summary</p>
-                            <p class="project-tech">@string.Join(", ", project.Tech)</p>
-                        </div>
+                        <iframe class="live-preview" src="@_selected.DemoUrl" title="@_selected.Title"></iframe>
                     }
-                    <article class="project-card @(selected ? "selected" : "")" @onclick="() => _selected = project">
-                        @if (selected && _wide && project.HasDemo)
-                        {
-                            <div class="window-bar"><span></span><span></span><span></span></div>
-                            <iframe class="live-preview" src="@project.DemoUrl" title="@project.Title"></iframe>
-                        }
-                        else
-                        {
-                            <img src="@project.ImageOrPlaceholder" alt="@project.Title" />
-                        }
-                        <div class="card-footer">
-                            <h3>@project.Title</h3>
-                            @if (!selected)
-                            {
-                                <p>@project.Summary</p>
-                            }
-                            @if (selected)
-                            {
-                                <div class="project-buttons">
-                                    <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
-                                    @if (!_wide && project.HasDemo)
-                                    {
-                                        <a class="live-demo-link button" href="@project.DemoUrl" target="_blank">Live demo</a>
-                                    }
-                                    <a class="open-link button" href="projects/@project.Slug">Open</a>
-                                </div>
-                            }
-                        </div>
-                    </article>
-                </div>
+                    else
+                    {
+                        <img src="@_selected.ImageOrPlaceholder" alt="@_selected.Title" />
+                    }
+                    <div class="preview-footer">
+                        <h3>@_selected.Title</h3>
+                        @Buttons(_selected)
+                        <p>@_selected.Summary</p>
+                    </div>
+                </article>
             }
         </div>
     }
@@ -95,4 +92,15 @@
             _failed = true;
         }
     }
+
+    // The buttons of a project: in the list on a narrow screen, and in the preview window on a wide one.
+    private RenderFragment Buttons(Project project) =>
+        @<div class="project-buttons">
+            <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
+            @if (!_wide && project.HasDemo)
+            {
+                <a class="live-demo-link button" href="@project.DemoUrl" target="_blank">Live demo</a>
+            }
+            <a class="open-link button" href="projects/@project.Slug">Open</a>
+        </div>;
 }

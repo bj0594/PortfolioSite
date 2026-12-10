@@ -21,7 +21,7 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectsPage_TwoInTheFile_ShowsOneCardEach()
+    public void ProjectsPage_TwoInTheFile_ShowsOneItemEach()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First" });
@@ -31,11 +31,11 @@ public class ProjectsPageTests : BunitContext
         var page = Render <ProjectsPage> ();
 
         // Assert
-        Assert.Equal(2, page.FindAll(".project-card").Count);
+        Assert.Equal(2, page.FindAll(".project-item").Count);
     }
 
     [Fact]
-    public void ProjectsPage_OneInTheFile_CardShowsTitleAndAboutShowsSummaryAndTech()
+    public void ProjectsPage_OneInTheFile_ItemShowsTitleSummaryAndTech()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "A library API with loans", Tech = ["C#", "ASP.NET Core"] });
@@ -44,11 +44,10 @@ public class ProjectsPageTests : BunitContext
         var page = Render<ProjectsPage>();
 
         // Assert
-        var card = page.Find(".project-card");
-        Assert.DoesNotContain("C#, ASP.NET Core", card.TextContent);
-        Assert.Equal("First", card.QuerySelector("h3")!.TextContent);
-        Assert.Contains("A library API with loans", page.Find(".project-about").TextContent);
-        Assert.Contains("C#, ASP.NET Core", page.Find(".project-about").TextContent);
+        var item = page.Find(".project-item");
+        Assert.Equal("First", item.QuerySelector("h3")!.TextContent);
+        Assert.Contains("A library API with loans", item.TextContent);
+        Assert.Equal("C# · ASP.NET Core", item.QuerySelector(".project-tech")!.TextContent);
     }
 
     [Fact]
@@ -84,7 +83,7 @@ public class ProjectsPageTests : BunitContext
         var page = Render<ProjectsPage>();
 
         // Assert
-        Assert.Equal("images/placeholder.png", page.Find(".project-card img").GetAttribute("src"));
+        Assert.Equal("images/placeholder.png", page.Find(".project-item img").GetAttribute("src"));
     }
 
     [Fact]
@@ -108,13 +107,13 @@ public class ProjectsPageTests : BunitContext
         var page = Render<ProjectsPage>();
 
         // Assert
-        var cards = page.FindAll(".project-card");
-        Assert.Contains("selected", cards[0].ClassList);
-        Assert.DoesNotContain("selected", cards[1].ClassList);
+        var items = page.FindAll(".project-item");
+        Assert.Contains("selected", items[0].ClassList);
+        Assert.DoesNotContain("selected", items[1].ClassList);
     }
 
     [Fact]
-    public void ProjectsPage_TwoInTheFile_OnlyTheSelectedShowsAboutAndButtons()
+    public void ProjectsPage_TwoInTheFile_OnlyTheSelectedShowsButtons()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First", RepoUrl = "https://github.com/me/first" });
@@ -124,13 +123,12 @@ public class ProjectsPageTests : BunitContext
         var page = Render<ProjectsPage>();
 
         // Assert
-        Assert.Single(page.FindAll(".project-about"));
         Assert.Equal("https://github.com/me/first", Assert.Single(page.FindAll("a.github-link")).GetAttribute("href"));
         Assert.Equal("projects/first", Assert.Single(page.FindAll("a.open-link")).GetAttribute("href"));
     }
 
     [Fact]
-    public void ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage()
+    public void ProjectsPage_ClickSecondItem_SelectsOnlyItAndOpenGoesToItsPage()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First" });
@@ -138,12 +136,12 @@ public class ProjectsPageTests : BunitContext
         var page = Render<ProjectsPage>();
 
         // Act
-        page.FindAll(".project-card")[1].Click();
+        page.FindAll(".project-item")[1].Click();
 
         // Assert
-        var cards = page.FindAll(".project-card");
-        Assert.DoesNotContain("selected", cards[0].ClassList);
-        Assert.Contains("selected", cards[1].ClassList);
+        var items = page.FindAll(".project-item");
+        Assert.DoesNotContain("selected", items[0].ClassList);
+        Assert.Contains("selected", items[1].ClassList);
         Assert.Equal("projects/second", Assert.Single(page.FindAll("a.open-link")).GetAttribute("href"));
     }
 
@@ -158,7 +156,7 @@ public class ProjectsPageTests : BunitContext
         var page = Render<ProjectsPage>();
 
         // Assert
-        Assert.Equal("https://me.github.io/first/", page.Find(".project-card iframe.live-preview").GetAttribute("src"));
+        Assert.Equal("https://me.github.io/first/", page.Find(".project-preview iframe.live-preview").GetAttribute("src"));
     }
 
     [Fact]
@@ -173,7 +171,7 @@ public class ProjectsPageTests : BunitContext
 
         // Assert
         Assert.Empty(page.FindAll("iframe"));
-        Assert.Equal("images/placeholder.png", page.Find(".project-card img").GetAttribute("src"));
+        Assert.Equal("images/placeholder.png", page.Find(".project-preview img").GetAttribute("src"));
     }
 
     [Fact]
@@ -189,7 +187,7 @@ public class ProjectsPageTests : BunitContext
 
         // Assert
         Assert.Single(page.FindAll("iframe"));
-        Assert.NotNull(page.FindAll(".project-card")[1].QuerySelector("img"));
+        Assert.Empty(page.FindAll(".project-item img"));
     }
 
     [Fact]
@@ -229,24 +227,7 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Empty(page.FindAll(".intro"));
         Assert.Empty(page.FindAll("#contact"));
-        Assert.Single(page.FindAll(".project-card"));
-    }
-
-    [Fact]
-    public void ProjectsPage_TwoInTheFile_SummaryIsInTheAboutOfTheSelectedAndInTheCardOfTheOther()
-    {
-        // Arrange
-        _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "The first summary" });
-        _client.Items.Add(new Project { Slug = "second", Title = "Second", Summary = "The second summary" });
-
-        // Act
-        var page = Render<ProjectsPage>();
-
-        // Assert
-        var cards = page.FindAll(".project-card");
-        Assert.DoesNotContain("The first summary", cards[0].TextContent);
-        Assert.Contains("The first summary", page.Find(".project-about").TextContent);
-        Assert.Contains("The second summary", cards[1].TextContent);
+        Assert.Single(page.FindAll(".project-item"));
     }
 
     [Fact]
