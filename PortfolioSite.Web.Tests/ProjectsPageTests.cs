@@ -248,4 +248,25 @@ public class ProjectsPageTests : BunitContext
         Assert.Contains("The first summary", page.Find(".project-about").TextContent);
         Assert.Contains("The second summary", cards[1].TextContent);
     }
+
+    [Fact]
+    public void ProjectsPage_WideScreen_ListShowsEachSummaryAndThePreviewWindowShowsTheSelected()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First", Summary = "The first summary" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second", Summary = "The second summary" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        var items = page.FindAll(".project-item");
+        Assert.Equal(2, items.Count);
+        Assert.Contains("The first summary", items[0].TextContent);
+        Assert.Contains("The second summary", items[1].TextContent);
+        var preview = page.Find(".project-preview");
+        Assert.Equal("First", preview.QuerySelector("h3")!.TextContent);
+        Assert.Equal("projects/first", preview.QuerySelector("a.open-link")!.GetAttribute("href"));
+    }
 }
