@@ -40,4 +40,14 @@ public class ExperienceSectionTests : BunitContext
         Assert.Equal("Kodehode", items[0].QuerySelector(".place")!.TextContent);
         Assert.Equal("Eplehuset", items[1].QuerySelector(".place")!.TextContent);
     }
+
+    [Fact]
+    public void ExperienceSection_NoneInTheProfile_LeavesOutTheSection()
+    {
+        // Act
+        var section = Render<ExperienceSection>();
+
+        // Assert
+        Assert.Empty(section.FindAll("#experience"));
+    }
 }
