@@ -32,4 +32,18 @@ public class ProjectMediaTests : BunitContext
         Assert.Contains("command", lines[0].ClassList);
         Assert.DoesNotContain("command", lines[1].ClassList);
     }
+
+    [Fact]
+    public void ProjectMedia_TerminalFileMissing_ShowsTheImage()
+    {
+        // Arrange
+        var project = new Project { Slug = "first", Title = "First", Terminal = "data/terminal/missing.txt" };
+
+        // Act
+        var media = Render<ProjectMedia>(parameters => parameters.Add(m => m.Project, project));
+
+        // Assert
+        Assert.Empty(media.FindAll(".terminal-demo"));
+        Assert.Equal("images/placeholder.png", media.Find("img").GetAttribute("src"));
+    }
 }
