@@ -314,4 +314,17 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.EndsWith("/projects/second", navigation.Uri);
     }
+
+    [Fact]
+    public void ProjectsPage_ProfileWithExperience_ShowsTheExperienceSection()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Experience = [new Experience { Period = "2026", Title = "Developer student", Place = "Kodehode" }] };
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Single(page.FindAll("#experience"));
+    }
 }
