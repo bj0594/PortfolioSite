@@ -1,3 +1,4 @@
+using PortfolioSite.Core;
 using PortfolioSite.Web.Data;
 
 namespace PortfolioSite.Web.Tests;
@@ -41,5 +42,18 @@ public class ProjectClientTests
 
         // Act and Assert
         await Assert.ThrowsAsync<HttpRequestException>(() => _client.GetProjectsAsync());
+    }
+
+    [Fact]
+    public async Task GetTerminalAsync_FileWithACommandAndOutput_ReturnsTheLines()
+    {
+        // Arrange
+        _handler.Respond("/data/terminal/first.txt", "$ dotnet run\nHello\n");
+
+        // Act
+        var result = await _client.GetTerminalAsync("data/terminal/first.txt");
+
+        // Assert
+        Assert.Equal(new[] { new TerminalLine(true, "dotnet run"), new TerminalLine(false, "Hello") }, result);
     }
 }

@@ -19,4 +19,6 @@ public class ProjectsClient(HttpClient http) : IProjectsClient
             throw new HttpRequestException("data/projects.json could not be read", ex);
         }
     }
+
+    public Task<List<TerminalLine>> GetTerminalAsync(string path) => throw new NotImplementedException();
 }
