@@ -6,6 +6,7 @@ public class Profile
     public string Name { get; set; } = "";
     public string Role { get; set; } = "";
     public string Intro { get; set; } = "";
+    public string Headline { get; set; } = "";
     public string? Photo { get; set; }
     public List<string> Skills { get; set; } = [];
     public List<Experience> Experience { get; set; } = [];

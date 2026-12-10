@@ -69,4 +69,17 @@ public class IntroSectionTests : BunitContext
         // Assert
         Assert.Equal(new[] { "C#", "Docker" }, intro.FindAll(".skills li").Select(li => li.TextContent));
     }
+
+    [Fact]
+    public void IntroSection_WithHeadline_ShowsIt()
+    {
+        // Arrange
+        _profiles.Profile = new Profile { Name = "Ada Lovelace", Headline = "I write the tests first." };
+
+        // Act
+        var intro = Render<IntroSection>();
+
+        // Assert
+        Assert.Equal("I write the tests first.", intro.Find(".headline").TextContent);
+    }
 }
