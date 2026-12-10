@@ -32,7 +32,9 @@
                     var project = _projects[i];
                     var number = (i + 1).ToString("00");
                     var selected = project == _selected;
-                    <li class="project-item @(selected ? "selected" : "")" @onclick="() => _selected = project">
+                    <li class="project-item @(selected ? "selected" : "")"
+                        @onmouseover="() => _selected = project"
+                        @onclick="() => _selected = project">
                         <span class="project-number">@number</span>
                         <h3>@project.Title</h3>
                         <p>@project.Summary</p>
