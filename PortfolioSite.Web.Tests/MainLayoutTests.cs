@@ -73,7 +73,7 @@ public class MainLayoutTests : BunitContext
     }
 
     [Fact]
-    public void MainLayout_WithProfile_LogoShowsInitialsAndHandleAndLinksToTheTop()
+    public void MainLayout_WithProfile_LogoShowsOnlyTheInitialsAndLinksToTheTop()
     {
         // Arrange
         _profiles.Profile = new Profile { Name = "Ada Lovelace" };
@@ -85,6 +85,7 @@ public class MainLayoutTests : BunitContext
         var logo = layout.Find("a.logo");
         Assert.Equal("", logo.GetAttribute("href"));
         Assert.Equal("al", logo.QuerySelector(".logo-mark")!.TextContent);
-        Assert.Equal("ada.lovelace", logo.QuerySelector(".logo-handle")!.TextContent);
+        Assert.Equal("Ada Lovelace, to the top", logo.GetAttribute("aria-label"));
+        Assert.Null(logo.QuerySelector(".logo-handle"));
     }
 }
