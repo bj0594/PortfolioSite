@@ -4,7 +4,13 @@
 @inject IProfileClient Profiles
 
 <header class="site-header">
-    <a class="menu-name" href="">@_profile?.Name</a>
+    @if (_profile is not null)
+    {
+        <a class="logo" href="" aria-label="@_profile.Name, to the top">
+            <span class="logo-mark">@_profile.Initials</span>
+            <span class="logo-handle">@_profile.Handle</span>
+        </a>
+    }
     <button class="menu-toggle" type="button" aria-label="Menu" @onclick="() => _open = !_open">≡</button>
     <nav class="@(_open ? "open" : "")">
         <a href="#projects">Projects</a>

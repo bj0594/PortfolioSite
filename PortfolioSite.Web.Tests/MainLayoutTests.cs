@@ -17,21 +17,6 @@ public class MainLayoutTests : BunitContext
     }
 
     [Fact]
-    public void MainLayout_WithProfile_NameLinksToTheTop()
-    {
-        // Arrange
-        _profiles.Profile = new Profile { Name = "Ada Lovelace" };
-
-        // Act
-        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
-
-        // Assert
-        var name = layout.Find("a.menu-name");
-        Assert.Equal("Ada Lovelace", name.TextContent);
-        Assert.Equal("", name.GetAttribute("href"));
-    }
-
-    [Fact]
     public void MainLayout_Always_LinksTheProjectsAndContactSections()
     {
         // Act
