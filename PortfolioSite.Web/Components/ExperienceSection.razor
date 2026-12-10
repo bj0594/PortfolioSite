@@ -1,1 +1,36 @@
-@* The experience from the profile. The test for it comes first. *@
+@using PortfolioSite.Core
+@using PortfolioSite.Web.Data
+@inject IProfileClient Profiles
+
+@if (_profile is not null)
+{
+    <section id="experience" class="experience">
+        <h2>Experience</h2>
+        <ol class="timeline">
+            @foreach (var job in _profile.Experience)
+            {
+                <li>
+                    <span class="period">@job.Period</span>
+                    <span class="title">@job.Title</span>
+                    <span class="place">@job.Place</span>
+                </li>
+            }
+        </ol>
+    </section>
+}
+
+@code {
+    private Profile? _profile;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _profile = await Profiles.GetProfileAsync();
+        }
+        catch (HttpRequestException)
+        {
+            // No profile: the experience is left out, and the projects are still shown.
+        }
+    }
+}
