@@ -18,6 +18,4 @@ public class Profile
     public bool HasLinkedIn => !string.IsNullOrWhiteSpace(LinkedInUrl);
     public string Initials =>
         string.Concat(Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(word => char.ToLowerInvariant(word[0])));
-    public string Handle =>
-        string.Join('.', Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant();
 }

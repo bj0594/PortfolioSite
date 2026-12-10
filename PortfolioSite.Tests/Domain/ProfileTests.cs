@@ -45,18 +45,4 @@ public class ProfileTests
         // Act and Assert
         Assert.Equal(expected, profile.Initials);
     }
-
-    [Theory]
-    [InlineData("Joakim Blytt", "joakim.blytt")]
-    [InlineData("Ada Lovelace King", "ada.lovelace.king")]
-    [InlineData("  Ada  ", "ada")]
-    [InlineData("", "")]
-    public void Handle_FromName_IsTheWordsInLowerCaseWithDots(string name, string expected)
-    {
-        // Arrange
-        var profile = new Profile { Name = name };
-
-        // Act and Assert
-        Assert.Equal(expected, profile.Handle);
-    }
 }
