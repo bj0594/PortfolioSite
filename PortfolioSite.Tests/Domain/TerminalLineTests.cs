@@ -16,4 +16,14 @@ public class TerminalLineTests
         // Assert
         Assert.Equal(new TerminalLine(isCommand, text), result);
     }
+
+    [Fact]
+    public void Parse_WindowsLineEndingsAndANewLineLast_GivesOneLinePerLine()
+    {
+        // Act
+        var result = TerminalLine.Parse("$ dotnet run\r\nHello\r\n");
+
+        // Assert
+        Assert.Equal(new[] { new TerminalLine(true, "dotnet run"), new TerminalLine(false, "Hello") }, result);
+    }
 }
