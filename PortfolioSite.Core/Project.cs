@@ -13,7 +13,7 @@ public class Project
     public string? DemoUrl { get; set; }
     public string Kind { get; set; } = "";
     public string? Terminal { get; set; }
-    public bool HasTerminal => throw new NotImplementedException();
+    public bool HasTerminal => !string.IsNullOrWhiteSpace(Terminal);
     public bool HasDemo => !string.IsNullOrWhiteSpace(DemoUrl);
     public string ImageOrPlaceholder => string.IsNullOrWhiteSpace(Image) ? "images/placeholder.png" : Image!;
 }
