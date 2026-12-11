@@ -1,5 +1,6 @@
 using Bunit;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using PortfolioSite.Core;
 using PortfolioSite.Web.Data;
@@ -192,7 +193,7 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheImageAndALiveDemoButton()
+    public void ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheDemoToTapAndALiveDemoButton()
     {
         // Arrange (FakeScreen is narrow unless a test says otherwise)
         _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
@@ -200,8 +201,11 @@ public class ProjectsPageTests : BunitContext
         // Act
         var page = Render<ProjectsPage>();
 
-        // Assert
-        Assert.Empty(page.FindAll("iframe"));
+        // Assert: the demo is shown, and a tap on it opens it in a new tab, like the button
+        Assert.Equal("https://me.github.io/first/", page.Find(".project-item iframe.live-preview").GetAttribute("src"));
+        var tap = page.Find(".project-item a.demo-tap");
+        Assert.Equal("https://me.github.io/first/", tap.GetAttribute("href"));
+        Assert.Equal("_blank", tap.GetAttribute("target"));
         Assert.Equal("https://me.github.io/first/", page.Find("a.live-demo-link").GetAttribute("href"));
     }
 
@@ -277,9 +281,12 @@ public class ProjectsPageTests : BunitContext
         // Act
         page.FindAll(".project-item")[1].MouseOver();
 
-        // Assert
-        Assert.Contains("selected", page.FindAll(".project-item")[1].ClassList);
-        Assert.Equal("Second", page.Find(".project-preview h3").TextContent);
+        // Assert: the project is selected when the mouse has rested on it for a moment
+        page.WaitForAssertion(() =>
+        {
+            Assert.Contains("selected", page.FindAll(".project-item")[1].ClassList);
+            Assert.Equal("Second", page.Find(".project-preview h3").TextContent);
+        });
     }
 
     [Fact]
@@ -326,5 +333,69 @@ public class ProjectsPageTests : BunitContext
 
         // Assert
         Assert.Single(page.FindAll("#experience"));
+    }
+
+    [Fact]
+    public void ProjectsPage_ProfileWithGitHub_LinksToMoreProjects()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _profiles.Profile = new Profile { GitHubUrl = "https://github.com/ada" };
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Equal("https://github.com/ada", page.Find("a.more-projects").GetAttribute("href"));
+    }
+
+    [Fact]
+    public void ProjectsPage_ProfileCannotBeRead_LeavesOutTheLinkToMoreProjects()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _profiles.Fail = true;
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Empty(page.FindAll("a.more-projects"));
+    }
+
+    [Fact]
+    public void ProjectsPage_MouseJustPassingOverAnItem_DoesNotSelectItYet()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+
+        // Act
+        _ = page.FindAll(".project-item")[1].MouseOverAsync(new MouseEventArgs());
+
+        // Assert
+        Assert.DoesNotContain("selected", page.FindAll(".project-item")[1].ClassList);
+        Assert.Equal("First", page.Find(".project-preview h3").TextContent);
+    }
+
+    [Fact]
+    public async Task ProjectsPage_MouseLeavesAnItemBeforeTheDelay_KeepsTheSelected()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+        var second = page.FindAll(".project-item")[1];
+
+        // Act
+        _ = second.MouseOverAsync(new MouseEventArgs());
+        await second.TriggerEventAsync("onmouseleave", new MouseEventArgs());
+        await Task.Delay(400);
+
+        // Assert
+        Assert.Equal("First", page.Find(".project-preview h3").TextContent);
     }
 }
