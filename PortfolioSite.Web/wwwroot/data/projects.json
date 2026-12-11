@@ -48,8 +48,8 @@
     "kind": "Terminal",
     "image": null,
     "repoUrl": "https://github.com/bj0594/Excel-Clone",
-    "demoUrl": null,
-    "terminal": "data/terminal/excel-clone.txt"
+    "demoUrl": "https://bj0594.github.io/Excel-Clone/",
+    "terminal": null
   },
   {
     "slug": "digimon-battler",
