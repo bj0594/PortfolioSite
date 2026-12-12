@@ -59,8 +59,8 @@ Rules:
 - When projects.json cannot be read (missing or broken), the page shows "Could not load projects"
 - When the list is empty, the page shows "No projects yet"
 - When a project address does not exist, the page shows "Project not found"
-- The live preview is only shown on a wide screen (at least 768 px), only for the selected project, and only when it has a demo. Otherwise the project shows its image or the placeholder
-- On a narrow screen, the selected project shows a "Live demo" button instead of the live preview, when it has a demo
+- The live preview is only shown for the selected project, and only when it has a demo. Otherwise the project shows its image or the placeholder
+- On a wide screen (at least 768 px) the live preview can be used where it is. On a narrow screen it is only shown: a tap on it opens the demo in a new tab, like the "Live demo" button next to it
 - The intro shows the photo only when the profile has one
 - When profile.json cannot be read, the intro and the contact section are left out, and the projects are still shown
 - A project is only selected by the mouse when the mouse has rested on it for 0.15 seconds, and not if the mouse leaves it before that
@@ -164,8 +164,9 @@ ProjectsPage        /                 sections: IntroSection (#about), the proje
   ContactSection                      shows:  "Email" (mailto:<Email>), "LinkedIn" when HasLinkedIn, "GitHub"
   IntroSection, ExperienceSection     calls:  GET data/profile.json
   and ContactSection                  states: profile cannot be read → all three are left out
-ProjectMedia        (component)       shows:  the live demo (iframe) on a wide screen when HasDemo,
-                                              otherwise the image or the placeholder
+ProjectMedia        (component)       shows:  the live demo (iframe) when HasDemo: to use on a wide screen, and on a narrow
+                                              screen with a link over it that opens the demo in a new tab.
+                                              Otherwise the image or the placeholder
 ProjectDetailsPage  /projects/{slug}  shows:  "← All projects" (also when not found), title, ProjectMedia in a window,
                                               then the boxes "About" (description), "Tech" (one per line) and "What I learned"
                                       does:   "Repo on GitHub" and "Live demo" (when HasDemo) under the preview, in a new tab
@@ -345,6 +346,7 @@ Manual checks:
 - [ ] Keyboard: Tab goes through the projects and changes the window, Enter opens the project page
 - [ ] ExcelClone and DigimonBattler run live in the window, and the keyboard works in them after a click
 - [ ] Moving the mouse on a slant from a project to the window does not change the window on the way
+- [ ] Phone: the demo shows in the list and on the project page, and a tap on it opens the demo in a new tab
 - [ ] The tab shows my name and the {jb} icon, and a shared link shows my photo and the description
 - [ ] The test badge in the footer is green
 
@@ -387,6 +389,7 @@ Later questions:
 - ~~Decision: a terminal app shows a real run copied from the terminal~~ (replaced: the terminal apps run live)
 - Decision: ExcelClone and DigimonBattler run live in the browser. Each repo has a Blazor WebAssembly project that builds the same source files as the terminal application, with a terminal in memory instead of Console, and publishes it on its own GitHub Pages. The portfolio shows it with demoUrl, like any other demo
 - Decision: the mouse must rest on a project for 0.15 s before it is selected, and leaving the project before that cancels it. Otherwise the window changed when the mouse passed over other projects on its way to a live demo
+- Decision: on a phone, the demo is shown but not used where it is: it is too small for the keys and the screen, and a demo that took taps would stop the page from scrolling under a finger. A tap opens it in a new tab, where it has the whole screen. Tests changed: ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheImageAndALiveDemoButton (now ...SelectedShowsTheDemoToTapAndALiveDemoButton) and ProjectDetailsPage_NarrowScreenAndDemo_ShowsTheImage (now ...ShowsTheDemoToTap)
 - Decision: tests removed with the recorded runs: TerminalLineTests (4), HasTerminal_DependsOnTerminal (4), GetTerminalAsync_FileWithACommandAndOutput_ReturnsTheLines, and ProjectMediaTests (2). ProjectsPage_MouseOverSecondItem_SelectsIt now waits for the selection
 - Decision: ProjectMedia (in Components/) decides the picture of a project in one place, for the list, the window and the project page
 - Decision: the logo is made from the name in profile.json (Initials in Core), so it follows the name
