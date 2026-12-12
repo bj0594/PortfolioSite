@@ -2,6 +2,7 @@
 @using PortfolioSite.Core
 @using PortfolioSite.Web.Data
 @inject IProjectsClient Client
+@inject IProfileClient Profiles
 @inject IScreen ScreenSize
 @inject NavigationManager Navigation
 
@@ -25,33 +26,36 @@
     else
     {
         <div class="projects-layout">
-            <ol class="project-list">
-                @for (var i = 0; i < _projects.Count; i++)
-                {
-                    var project = _projects[i];
-                    var number = (i + 1).ToString("00");
-                    var selected = project == _selected;
-                    <li class="project-item @(selected ? "selected" : "")"
-                        tabindex="0"
-                        @onmouseover="() => _selected = project"
-                        @onfocus="() => _selected = project"
-                        @onkeydown="e => OpenOnEnter(e, project)"
-                        @onclick="() => _selected = project">
-                        <span class="project-number">@number</span>
-                        <h3>@project.Title</h3>
-                        <p>@project.Summary</p>
-                        <span class="project-tech">@string.Join(" · ", project.Tech)</span>
-                        <span class="project-kind">@project.Kind</span>
-                        @if (selected && !_wide)
-                        {
-                            <div class="inline-preview">
-                                <ProjectMedia Project="project" Wide="false" />
-                            </div>
-                            @Buttons(project)
-                        }
-                    </li>
-                }
-            </ol>
+            <div class="list-column">
+                <ol class="project-list">
+                    @for (var i = 0; i < _projects.Count; i++)
+                    {
+                        var project = _projects[i];
+                        var number = (i + 1).ToString("00");
+                        var selected = project == _selected;
+                        <li class="project-item @(selected ? "selected" : "")"
+                            tabindex="0"
+                            @onmouseover="() => _selected = project"
+                            @onfocus="() => _selected = project"
+                            @onkeydown="e => OpenOnEnter(e, project)"
+                            @onclick="() => _selected = project">
+                            <span class="project-number">@number</span>
+                            <h3>@project.Title</h3>
+                            <p>@project.Summary</p>
+                            <span class="project-tech">@string.Join(" · ", project.Tech)</span>
+                            <span class="project-kind">@project.Kind</span>
+                            @if (selected && !_wide)
+                            {
+                                <div class="inline-preview">
+                                    <ProjectMedia Project="project" Wide="false" />
+                                </div>
+                                @Buttons(project)
+                            }
+                        </li>
+                    }
+                </ol>
+                <a class="more-projects" href="@_profile?.GitHubUrl" target="_blank">More projects on GitHub</a>
+            </div>
             @if (_wide && _selected is not null)
             {
                 <article class="project-preview">
@@ -77,6 +81,7 @@
     private Project? _selected;
     private bool _failed;
     private bool _wide;
+    private Profile? _profile;
 
     protected override async Task OnInitializedAsync()
     {
@@ -90,6 +95,15 @@
         catch (HttpRequestException)
         {
             _failed = true;
+        }
+
+        try
+        {
+            _profile = await Profiles.GetProfileAsync();
+        }
+        catch (HttpRequestException)
+        {
+            // No profile: the projects are still shown.
         }
     }
 
