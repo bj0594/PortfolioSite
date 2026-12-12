@@ -1,5 +1,6 @@
 using Bunit;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using PortfolioSite.Core;
 using PortfolioSite.Web.Data;
@@ -277,9 +278,12 @@ public class ProjectsPageTests : BunitContext
         // Act
         page.FindAll(".project-item")[1].MouseOver();
 
-        // Assert
-        Assert.Contains("selected", page.FindAll(".project-item")[1].ClassList);
-        Assert.Equal("Second", page.Find(".project-preview h3").TextContent);
+        // Assert: the project is selected when the mouse has rested on it for a moment
+        page.WaitForAssertion(() =>
+        {
+            Assert.Contains("selected", page.FindAll(".project-item")[1].ClassList);
+            Assert.Equal("Second", page.Find(".project-preview h3").TextContent);
+        });
     }
 
     [Fact]
@@ -354,5 +358,22 @@ public class ProjectsPageTests : BunitContext
 
         // Assert
         Assert.Empty(page.FindAll("a.more-projects"));
+    }
+
+    [Fact]
+    public void ProjectsPage_MouseJustPassingOverAnItem_DoesNotSelectItYet()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+
+        // Act
+        _ = page.FindAll(".project-item")[1].MouseOverAsync(new MouseEventArgs());
+
+        // Assert
+        Assert.DoesNotContain("selected", page.FindAll(".project-item")[1].ClassList);
+        Assert.Equal("First", page.Find(".project-preview h3").TextContent);
     }
 }
