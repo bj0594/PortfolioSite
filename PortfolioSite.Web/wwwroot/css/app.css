@@ -490,6 +490,29 @@ img[src$="placeholder.png"] {
     }
 }
 
+/* The link to the rest of the projects, right under the list */
+.more-projects {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1rem 1rem 3.75rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.more-projects::after {
+    content: "↗";
+    color: var(--accent);
+}
+
+.more-projects:hover {
+    background: var(--tint);
+    color: var(--accent);
+}
+
 .project-preview {
     position: sticky;
     top: 1.5rem;
