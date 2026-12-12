@@ -518,6 +518,39 @@ img[src$="placeholder.png"] {
     top: 1.5rem;
 }
 
+/* The demo on a narrow screen: shown, but it takes no taps. The link over it opens it in a new tab */
+.demo-preview {
+    position: relative;
+}
+
+.demo-preview .live-preview {
+    pointer-events: none;
+}
+
+.demo-tap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.demo-tap span {
+    padding: 0.3rem 0.7rem;
+    background: var(--accent);
+    color: var(--accent-text);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.demo-tap span::after {
+    content: " ↗";
+}
+
 .project-preview > img,
 .project-preview > .live-preview,
 .details-preview img,
@@ -777,7 +810,8 @@ main > h1 {
         margin-top: 0.75rem;
     }
 
-    .inline-preview img {
+    .inline-preview img,
+    .inline-preview .live-preview {
         display: block;
         width: 100%;
         aspect-ratio: 16 / 10;
