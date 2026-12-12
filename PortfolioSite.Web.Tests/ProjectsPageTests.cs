@@ -327,4 +327,18 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Single(page.FindAll("#experience"));
     }
+
+    [Fact]
+    public void ProjectsPage_ProfileWithGitHub_LinksToMoreProjects()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _profiles.Profile = new Profile { GitHubUrl = "https://github.com/ada" };
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Equal("https://github.com/ada", page.Find("a.more-projects").GetAttribute("href"));
+    }
 }
