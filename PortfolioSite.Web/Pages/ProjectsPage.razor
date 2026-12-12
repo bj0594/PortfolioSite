@@ -35,7 +35,7 @@
                         var selected = project == _selected;
                         <li class="project-item @(selected ? "selected" : "")"
                             tabindex="0"
-                            @onmouseover="() => _selected = project"
+                            @onmouseover="() => HoverAsync(project)"
                             @onfocus="() => _selected = project"
                             @onkeydown="e => OpenOnEnter(e, project)"
                             @onclick="() => _selected = project">
@@ -108,6 +108,29 @@
         {
             // No profile: the projects are still shown.
         }
+    }
+
+    // The mouse must rest on a project for a moment before it is selected, so the window does not change
+    // when the mouse only passes over other projects on its way to the window.
+    private const int HoverDelay = 150;
+    private CancellationTokenSource? _hover;
+
+    private async Task HoverAsync(Project project)
+    {
+        _hover?.Cancel();
+        var hover = new CancellationTokenSource();
+        _hover = hover;
+
+        try
+        {
+            await Task.Delay(HoverDelay, hover.Token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+
+        _selected = project;
     }
 
     // Enter on a project in the list opens its page, so the keyboard can reach it too.
