@@ -3,7 +3,7 @@
 ## 1 The project in my own words
 
 A portfolio site for employers and recruiters who want to see who I am and what kinds of projects I make.
-The front page introduces me with my skills, shows my projects as a list with the one under the mouse in a preview window (a live demo, a run in the terminal, or a screenshot), lists my experience, and ends with how to contact me. The visitor can open a project to read what I made and learned, go to its live demo or GitHub repo, or open my CV.
+The front page introduces me with my skills, shows my projects as a list with the one under the mouse in a preview window (a live demo or a screenshot) and a link to the rest on GitHub, lists my experience, and ends with how to contact me. The visitor can open a project to read what I made and learned, go to its live demo or GitHub repo, or open my CV.
 Delivered as a Blazor WebAssembly site on GitHub Pages, on my own domain joakimblytt.no, built from a public GitHub repo.
 
 Parts: Core, Web, Workflows, Docs, Mermaid
@@ -42,10 +42,11 @@ Finishing the design (MUST, from the mockups in Mockups/):
 The list and the window (MUST, from the design in Mockups/design-3-*.png):
 
 - The projects are a list on the left (number, title, summary, tech and kind), and the selected one is in a window on the right, with its picture, title, "GitHub" and "Open" and its summary
-- The mouse over a project selects it (no click needed). Clicking or tapping selects it too (a phone has no mouse)
+- The mouse over a project selects it when it rests there for a moment (no click needed). Clicking or tapping selects it at once (a phone has no mouse)
 - With the keyboard: Tab selects the next project, and Enter opens its page
 - Each project can show its kind ("Web app", "API" or "Terminal")
-- A terminal app shows a real run in the window, line by line, with the commands marked (it cannot run in the browser)
+- A terminal app runs live in the window: the same program, built for the browser in its own repo
+- Under the list, a link to my GitHub profile: "More projects on GitHub"
 - A logo at the top left instead of my name: my initials as a monogram, JB
 - A short headline in large text at the top of the intro, before the intro text
 - My skills as plain text under the intro
@@ -62,8 +63,8 @@ Rules:
 - On a narrow screen, the selected project shows a "Live demo" button instead of the live preview, when it has a demo
 - The intro shows the photo only when the profile has one
 - When profile.json cannot be read, the intro and the contact section are left out, and the projects are still shown
-- A run in the terminal is only shown when the project has a terminal file and no live demo on the screen. When the file cannot be read, the project shows its image or the placeholder
-- A line in a terminal file is a command when it starts with "$ " (the "$ " is not shown as text). Windows line endings and a last empty line make no extra lines
+- A project is only selected by the mouse when the mouse has rested on it for 0.15 seconds, and not if the mouse leaves it before that
+- The link to more projects is left out when profile.json cannot be read
 - The Experience section is left out when the profile has no experience
 
 Later / bonus (NOT NOW):
@@ -75,7 +76,6 @@ Later / bonus (NOT NOW):
 - Hide a project without removing it from the file
 - Fetch stars and last update from the GitHub API
 - Filter by tech
-- A live terminal for console applications (a server that runs them), instead of a recorded run
 
 ## 3 Flow
 
@@ -105,20 +105,14 @@ The current design: calm and dark with one yellow accent, the projects as a list
 ```text
 Project: Slug (string), Title (string), Summary (string), Description (string),
          Learned (string), Tech (List<string>), Kind (string), Image (string?), RepoUrl (string),
-         DemoUrl (string?), Terminal (string?)
+         DemoUrl (string?)
 Example: "excel-clone", "ExcelClone", "A spreadsheet in the terminal", "...", "Generics in practice",
-         ["C#", "Generics"], "Terminal", null, "https://github.com/bj0594/Excel-Clone", null,
-         "data/terminal/excel-clone.txt"
+         ["C#", "Generics"], "Terminal", null, "https://github.com/bj0594/Excel-Clone",
+         "https://bj0594.github.io/Excel-Clone/"
 
 Project
 - bool HasDemo                → true when DemoUrl is set and not blank
-- bool HasTerminal            → true when Terminal is set and not blank
 - string ImageOrPlaceholder   → Image, or "images/placeholder.png" when Image is missing or blank
-
-TerminalLine(bool IsCommand, string Text)      a record: one line of a run in the terminal
-- static List<TerminalLine> Parse(string text) → one per line. "$ dotnet run" gives (true, "dotnet run"),
-                                                 any other line (false, the line as it is, spaces first included).
-                                                 "\r\n" counts as one line ending, and the last empty line is left out
 
 ProjectService(List<Project> projects)
 - List<Project> GetProjects()       → all projects, in the order of the file
@@ -160,9 +154,10 @@ ProjectsPage        /                 sections: IntroSection (#about), the proje
                                               the title, "GitHub" and "Open", and the summary
                                       narrow: the selected item shows ProjectMedia and the buttons inside the list,
                                               with "Live demo" when HasDemo
-                                      does:   the first project is selected at start. The mouse over, focus (Tab) or a click
-                                              selects a project. Enter or "Open" opens the project page
-                                      calls:  GET data/projects.json
+                                      does:   the first project is selected at start. The mouse resting on a project for
+                                              0.15 s, focus (Tab) or a click selects it. Enter or "Open" opens the project page.
+                                              Under the list: "More projects on GitHub" (GitHubUrl, in a new tab)
+                                      calls:  GET data/projects.json, GET data/profile.json
                                       states: loading, empty ("No projects yet"), error ("Could not load projects")
   ExperienceSection                   shows:  one line per experience: period, title, place, in the order of the file
                                       states: no experience → left out
@@ -170,9 +165,7 @@ ProjectsPage        /                 sections: IntroSection (#about), the proje
   IntroSection, ExperienceSection     calls:  GET data/profile.json
   and ContactSection                  states: profile cannot be read → all three are left out
 ProjectMedia        (component)       shows:  the live demo (iframe) on a wide screen when HasDemo,
-                                              otherwise the run in the terminal when HasTerminal and the file can be read,
                                               otherwise the image or the placeholder
-                                      calls:  GET <Terminal> (a text file), once per project
 ProjectDetailsPage  /projects/{slug}  shows:  "← All projects" (also when not found), title, ProjectMedia in a window,
                                               then the boxes "About" (description), "Tech" (one per line) and "What I learned"
                                       does:   "Repo on GitHub" and "Live demo" (when HasDemo) under the preview, in a new tab
@@ -187,7 +180,6 @@ IProfileClient
 - Task<Profile> GetProfileAsync()   → GET data/profile.json; HttpRequestException when missing or broken
 IProjectsClient
 - Task<List<Project>> GetProjectsAsync()              → GET data/projects.json; HttpRequestException when missing or broken
-- Task<List<TerminalLine>> GetTerminalAsync(string path) → GET <path>, read with TerminalLine.Parse; HttpRequestException when missing
 ```
 
 ### Data files
@@ -196,12 +188,8 @@ IProjectsClient
 File:   PortfolioSite.Web/wwwroot/data/projects.json   (GET data/projects.json)
 Fields: slug (string), title (string), summary (string), description (string), learned (string),
         tech (string[]), kind (string: "Web app", "API" or "Terminal"), image (string, optional),
-        repoUrl (string), demoUrl (string, optional), terminal (string, optional: the path of a run)
+        repoUrl (string), demoUrl (string, optional)
 New project: add an object to the file, commit and push
-
-File:   PortfolioSite.Web/wwwroot/data/terminal/<slug>.txt   (GET <terminal>)
-Format: a run copied from the terminal. A line that starts with "$ " is a command I typed,
-        every other line is what the program wrote. Spaces at the start are kept
 
 File:   PortfolioSite.Web/wwwroot/data/profile.json    (GET data/profile.json)
 Fields: name, role, intro, photo (optional), skills (string[]), experience (objects with period, title and place,
@@ -303,13 +291,21 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Web: focus on an item (Tab) selects it [client data]
 - [x] Web: Enter on an item opens its page [link]
 
-### A run in the terminal as the demo
-- [x] Core: Parse makes a line a command only when it starts with "$ " [computed field]
-- [x] Core: Parse gives one line per line, also with Windows line endings and a last empty line [computed field]
-- [x] Core: HasTerminal is true when Terminal is set, and false when it is missing or blank [computed field]
-- [x] Web client: GetTerminalAsync calls GET <path> and reads the lines [client data]
-- [x] Web: ProjectMedia shows each line of the run, with the commands marked [client data]
-- [x] Web: ProjectMedia shows the image when the terminal file is missing [client data]
+### ~~A run in the terminal as the demo~~ (removed: the terminal apps have live demos now)
+- [x] ~~Core: Parse makes a line a command only when it starts with "$ " [computed field]~~
+- [x] ~~Core: Parse gives one line per line, also with Windows line endings and a last empty line [computed field]~~
+- [x] ~~Core: HasTerminal is true when Terminal is set, and false when it is missing or blank [computed field]~~
+- [x] ~~Web client: GetTerminalAsync calls GET <path> and reads the lines [client data]~~
+- [x] ~~Web: ProjectMedia shows each line of the run, with the commands marked [client data]~~
+- [x] ~~Web: ProjectMedia shows the image when the terminal file is missing [client data]~~
+
+### More projects on GitHub
+- [x] Web: under the list, a link to the GitHub profile [client data] [link]
+- [x] Web: the link is left out when the profile cannot be read [client data]
+
+### The mouse rests before a project is selected
+- [x] Web: the mouse just passing over a project does not select it yet [client data]
+- [x] Web: the mouse leaving a project before the delay keeps the one that was selected [client data]
 
 ### The logo
 - [x] Core: Initials are the first letter of each word in the name, in lower case [computed field]
@@ -347,7 +343,8 @@ Manual checks:
 - [ ] Wide screen: the mouse over a project changes the window without the page jumping, and the list does not move
 - [ ] Phone: tapping a project shows its picture and buttons inside the list
 - [ ] Keyboard: Tab goes through the projects and changes the window, Enter opens the project page
-- [ ] Each terminal app shows its run, line by line, and a project without a terminal file shows its image
+- [ ] ExcelClone and DigimonBattler run live in the window, and the keyboard works in them after a click
+- [ ] Moving the mouse on a slant from a project to the window does not change the window on the way
 - [ ] The tab shows my name and the {jb} icon, and a shared link shows my photo and the description
 - [ ] The test badge in the footer is green
 
@@ -386,8 +383,11 @@ Later questions:
 - Decision (second design): the projects are a list with a preview window beside it, and the mouse over a project selects it. A list that stays still is easier to read than cards that grow and shrink under the mouse, and the window has room for the demo. Clicking still selects (a phone has no mouse)
 - Decision: with the keyboard, Tab selects (like the mouse) and Enter opens the project page. Otherwise Tab would have to go through every project to reach the buttons in the window, and the window would change on the way
 - Decision: tests that changed with the list and the window: ProjectsPage_TwoInTheFile_ShowsOneCardEach (now ...ShowsOneItemEach), ProjectsPage_OneInTheFile_CardShowsTitleAndAboutShowsSummaryAndTech (now ...ItemShowsTitleSummaryAndTech), ProjectsPage_TwoInTheFile_OnlyTheSelectedShowsAboutAndButtons (now ...OnlyTheSelectedShowsButtons), ProjectsPage_ClickSecondCard_SelectsOnlyItAndOpenGoesToItsPage (now ...ClickSecondItem...), and MainLayout_WithProfile_NameLinksToTheTop (now ...LogoShowsInitialsAndHandleAndLinksToTheTop). ProjectsPage_TwoInTheFile_SummaryIsInTheAboutOfTheSelectedAndInTheCardOfTheOther is removed: every item shows its summary now, checked by ProjectsPage_WideScreen_ListShowsEachSummaryAndThePreviewWindowShowsTheSelected
-- Decision: the projects are TailorManager, BookKeeper, BoardGameLibrary, ExcelClone and DigimonBattler. This site is not in the list, since the visitor is already on it
-- Decision: a terminal app cannot run in the browser, so it shows a real run that I copied from the terminal into data/terminal/<slug>.txt. BoardGameLibrary is an API without a frontend, so its run is a call to the API from PowerShell. A text file instead of a GIF or a video: it is sharp at any size, small, and easy to change
+- Decision: the projects are TailorManager, BookKeeper, ExcelClone and DigimonBattler. This site is not in the list, since the visitor is already on it. BoardGameLibrary is out: an API without a frontend cannot be shown live without a server. A link under the list shows that there are more projects on GitHub
+- ~~Decision: a terminal app shows a real run copied from the terminal~~ (replaced: the terminal apps run live)
+- Decision: ExcelClone and DigimonBattler run live in the browser. Each repo has a Blazor WebAssembly project that builds the same source files as the terminal application, with a terminal in memory instead of Console, and publishes it on its own GitHub Pages. The portfolio shows it with demoUrl, like any other demo
+- Decision: the mouse must rest on a project for 0.15 s before it is selected, and leaving the project before that cancels it. Otherwise the window changed when the mouse passed over other projects on its way to a live demo
+- Decision: tests removed with the recorded runs: TerminalLineTests (4), HasTerminal_DependsOnTerminal (4), GetTerminalAsync_FileWithACommandAndOutput_ReturnsTheLines, and ProjectMediaTests (2). ProjectsPage_MouseOverSecondItem_SelectsIt now waits for the selection
 - Decision: ProjectMedia (in Components/) decides the picture of a project in one place, for the list, the window and the project page
 - Decision: the logo is made from the name in profile.json (Initials in Core), so it follows the name
 - Decision (third design): no editor windows, terminal prompts, comment headings, gradients, dot grids or glows. Together they made the site look like many AI-generated portfolios. Instead: a calm dark look with one yellow accent, so the projects are what stands out
