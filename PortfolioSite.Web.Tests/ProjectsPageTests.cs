@@ -193,7 +193,7 @@ public class ProjectsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheImageAndALiveDemoButton()
+    public void ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheDemoToTapAndALiveDemoButton()
     {
         // Arrange (FakeScreen is narrow unless a test says otherwise)
         _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
@@ -201,8 +201,11 @@ public class ProjectsPageTests : BunitContext
         // Act
         var page = Render<ProjectsPage>();
 
-        // Assert
-        Assert.Empty(page.FindAll("iframe"));
+        // Assert: the demo is shown, and a tap on it opens it in a new tab, like the button
+        Assert.Equal("https://me.github.io/first/", page.Find(".project-item iframe.live-preview").GetAttribute("src"));
+        var tap = page.Find(".project-item a.demo-tap");
+        Assert.Equal("https://me.github.io/first/", tap.GetAttribute("href"));
+        Assert.Equal("_blank", tap.GetAttribute("target"));
         Assert.Equal("https://me.github.io/first/", page.Find("a.live-demo-link").GetAttribute("href"));
     }
 

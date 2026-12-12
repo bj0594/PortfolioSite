@@ -140,7 +140,7 @@ public class ProjectDetailsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectDetailsPage_NarrowScreenAndDemo_ShowsTheImage()
+    public void ProjectDetailsPage_NarrowScreenAndDemo_ShowsTheDemoToTap()
     {
         // Arrange (FakeScreen is narrow unless a test says otherwise)
         _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
@@ -149,8 +149,8 @@ public class ProjectDetailsPageTests : BunitContext
         var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "first"));
 
         // Assert
-        Assert.Empty(page.FindAll("iframe"));
-        Assert.Equal("images/placeholder.png", page.Find("img").GetAttribute("src"));
+        Assert.Equal("https://me.github.io/first/", page.Find("iframe.live-preview").GetAttribute("src"));
+        Assert.Equal("https://me.github.io/first/", page.Find("a.demo-tap").GetAttribute("href"));
     }
 
     [Fact]
