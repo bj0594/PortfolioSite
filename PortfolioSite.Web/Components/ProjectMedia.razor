@@ -1,9 +1,18 @@
 @using PortfolioSite.Core
 
-@* The picture of a project: its live demo on a wide screen, otherwise its image or the placeholder. *@
+@* The picture of a project: its live demo, otherwise its image or the placeholder. *@
 @if (Wide && Project.HasDemo)
 {
     <iframe class="live-preview" src="@Project.DemoUrl" title="@Project.Title"></iframe>
+}
+else if (Project.HasDemo)
+{
+    @* On a narrow screen the demo is shown, but it is too small to use there: a tap on it opens it
+       in a new tab, like the "Live demo" button. The link lies over the demo and takes the tap. *@
+    <div class="demo-preview">
+        <iframe class="live-preview" src="@Project.DemoUrl" title="@Project.Title" tabindex="-1" loading="lazy"></iframe>
+        <a class="demo-tap" href="@Project.DemoUrl" target="_blank"><span>Tap to open the live demo</span></a>
+    </div>
 }
 else
 {
