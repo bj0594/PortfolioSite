@@ -54,7 +54,10 @@
                         </li>
                     }
                 </ol>
-                <a class="more-projects" href="@_profile?.GitHubUrl" target="_blank">More projects on GitHub</a>
+                @if (_profile is not null)
+                {
+                    <a class="more-projects" href="@_profile.GitHubUrl" target="_blank">More projects on GitHub</a>
+                }
             </div>
             @if (_wide && _selected is not null)
             {
