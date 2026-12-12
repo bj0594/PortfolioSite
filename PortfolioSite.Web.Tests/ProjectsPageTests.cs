@@ -341,4 +341,18 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Equal("https://github.com/ada", page.Find("a.more-projects").GetAttribute("href"));
     }
+
+    [Fact]
+    public void ProjectsPage_ProfileCannotBeRead_LeavesOutTheLinkToMoreProjects()
+    {
+        // Arrange
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _profiles.Fail = true;
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        Assert.Empty(page.FindAll("a.more-projects"));
+    }
 }
