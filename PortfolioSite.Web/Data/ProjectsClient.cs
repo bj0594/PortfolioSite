@@ -19,8 +19,4 @@ public class ProjectsClient(HttpClient http) : IProjectsClient
             throw new HttpRequestException("data/projects.json could not be read", ex);
         }
     }
-
-    // A missing file gives HttpRequestException, and the picture of the project is shown instead.
-    public async Task<List<TerminalLine>> GetTerminalAsync(string path) =>
-        TerminalLine.Parse(await http.GetStringAsync(path));
 }

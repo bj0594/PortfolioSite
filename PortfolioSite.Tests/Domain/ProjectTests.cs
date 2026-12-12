@@ -40,18 +40,4 @@ public class ProjectTests
         // Act and Assert
         Assert.Equal("images/first.png", project.ImageOrPlaceholder);
     }
-
-    [Theory]
-    [InlineData(null, false)]
-    [InlineData("", false)]
-    [InlineData("   ", false)]
-    [InlineData("data/terminal/excel-clone.txt", true)]
-    public void HasTerminal_DependsOnTerminal(string? terminal, bool expected)
-    {
-        // Arrange
-        var project = new Project { Terminal = terminal };
-
-        // Act and Assert
-        Assert.Equal(expected, project.HasTerminal);
-    }
 }

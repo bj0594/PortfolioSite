@@ -1,22 +1,9 @@
 @using PortfolioSite.Core
-@using PortfolioSite.Web.Data
-@inject IProjectsClient Client
 
-@* The picture of a project: its live demo on a wide screen, a run in the terminal, or its image or the placeholder. *@
+@* The picture of a project: its live demo on a wide screen, otherwise its image or the placeholder. *@
 @if (Wide && Project.HasDemo)
 {
     <iframe class="live-preview" src="@Project.DemoUrl" title="@Project.Title"></iframe>
-}
-else if (_lines is not null)
-{
-    <div class="terminal-demo" role="img" aria-label="@($"A run of {Project.Title} in the terminal")">
-        @for (var i = 0; i < _lines.Count; i++)
-        {
-            var line = _lines[i];
-            <span class="line @(line.IsCommand ? "command" : "output")" style="--i: @i">@line.Text</span>
-        }
-        <span class="caret" style="--i: @_lines.Count"></span>
-    </div>
 }
 else
 {
@@ -26,29 +13,4 @@ else
 @code {
     [Parameter, EditorRequired] public Project Project { get; set; } = default!;
     [Parameter] public bool Wide { get; set; }
-
-    private List<TerminalLine>? _lines;
-    private string? _loadedFor;
-
-    // Loads the run when the project changes (a new project is selected), not on every render.
-    protected override async Task OnParametersSetAsync()
-    {
-        if (_loadedFor == Project.Slug)
-        {
-            return;
-        }
-        _loadedFor = Project.Slug;
-        _lines = null;
-        if (Project.HasTerminal && !(Wide && Project.HasDemo))
-        {
-            try
-            {
-                _lines = await Client.GetTerminalAsync(Project.Terminal!);
-            }
-            catch (HttpRequestException)
-            {
-                // No run to show (the file is missing): the image is shown instead.
-            }
-        }
-    }
 }
