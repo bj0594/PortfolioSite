@@ -9,8 +9,7 @@
     "kind": "Web app",
     "image": null,
     "repoUrl": "https://github.com/bj0594/TailorManager",
-    "demoUrl": null,
-    "terminal": null
+    "demoUrl": null
   },
   {
     "slug": "book-keeper",
@@ -22,21 +21,7 @@
     "kind": "Web app",
     "image": null,
     "repoUrl": "https://github.com/bj0594/BookKeeper",
-    "demoUrl": null,
-    "terminal": null
-  },
-  {
-    "slug": "board-game-library",
-    "title": "BoardGameLibrary",
-    "summary": "A REST API that finds the best board game for the players and the time you have",
-    "description": "A personal board game library with one question at its core: which game fits the people and the time we have tonight? The API filters the games by player count and play time, and sorts them by the rating for that player count, since a game can be great with four and dull with two. An ASP.NET Core API with controllers and validation, EF Core with SQLite, and a demo library that is seeded when the database is empty.",
-    "learned": "Designing a small, focused API instead of a large CRUD surface, validation that gives clear errors, async database calls with EF Core, migrations with SQLite, and integration tests that call the API the way a client does.",
-    "tech": ["C#", "ASP.NET Core", "EF Core", "SQLite", "xUnit"],
-    "kind": "API",
-    "image": null,
-    "repoUrl": "https://github.com/bj0594/BoardGameLibrary",
-    "demoUrl": null,
-    "terminal": "data/terminal/board-game-library.txt"
+    "demoUrl": null
   },
   {
     "slug": "excel-clone",
@@ -48,8 +33,7 @@
     "kind": "Terminal",
     "image": null,
     "repoUrl": "https://github.com/bj0594/Excel-Clone",
-    "demoUrl": "https://bj0594.github.io/Excel-Clone/",
-    "terminal": null
+    "demoUrl": "https://bj0594.github.io/Excel-Clone/"
   },
   {
     "slug": "digimon-battler",
@@ -61,7 +45,6 @@
     "kind": "Terminal",
     "image": null,
     "repoUrl": "https://github.com/bj0594/Digimon-Battler",
-    "demoUrl": null,
-    "terminal": "data/terminal/digimon-battler.txt"
+    "demoUrl": "https://bj0594.github.io/Digimon-Battler/"
   }
 ]
