@@ -376,4 +376,23 @@ public class ProjectsPageTests : BunitContext
         Assert.DoesNotContain("selected", page.FindAll(".project-item")[1].ClassList);
         Assert.Equal("First", page.Find(".project-preview h3").TextContent);
     }
+
+    [Fact]
+    public async Task ProjectsPage_MouseLeavesAnItemBeforeTheDelay_KeepsTheSelected()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        _client.Items.Add(new Project { Slug = "second", Title = "Second" });
+        var page = Render<ProjectsPage>();
+        var second = page.FindAll(".project-item")[1];
+
+        // Act
+        _ = second.MouseOverAsync(new MouseEventArgs());
+        await second.TriggerEventAsync("onmouseleave", new MouseEventArgs());
+        await Task.Delay(400);
+
+        // Assert
+        Assert.Equal("First", page.Find(".project-preview h3").TextContent);
+    }
 }
