@@ -36,6 +36,7 @@
                         <li class="project-item @(selected ? "selected" : "")"
                             tabindex="0"
                             @onmouseover="() => HoverAsync(project)"
+                            @onmouseleave="() => _hover?.Cancel()"
                             @onfocus="() => _selected = project"
                             @onkeydown="e => OpenOnEnter(e, project)"
                             @onclick="() => _selected = project">
