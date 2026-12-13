@@ -518,7 +518,8 @@ img[src$="placeholder.png"] {
     top: 1.5rem;
 }
 
-/* The demo on a narrow screen: shown, but it takes no taps. The link over it opens it in a new tab */
+/* The demo on a narrow screen: shown, but it takes no taps. The link over it opens it in a new tab,
+   with no label of its own, since the "Live demo" button next to it says the same */
 .demo-preview {
     position: relative;
 }
@@ -530,25 +531,17 @@ img[src$="placeholder.png"] {
 .demo-tap {
     position: absolute;
     inset: 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-end;
-    padding: 0.6rem;
     border-radius: 6px;
-    text-decoration: none;
 }
 
-.demo-tap span {
-    padding: 0.3rem 0.7rem;
-    background: var(--accent);
-    color: var(--accent-text);
-    border-radius: 4px;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-.demo-tap span::after {
-    content: " ↗";
+/* Text for screen readers only */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .project-preview > img,
