@@ -379,7 +379,8 @@ Later questions:
 - Decision: tests that changed when the design was finished: ProjectsPage_OneInTheFile_CardShowsTitleAndSummaryAndAboutShowsTech (now ...CardShowsTitleAndAboutShowsSummaryAndTech: the selected card no longer repeats the summary), and ProjectDetailsPage_KnownKey_ShowsTheTitleAndTech (now ...ShowsTheTitle: the tech is a list, checked by ProjectDetailsPage_KnownKey_ShowsAboutTechAndWhatILearnedAsSections)
 - ~~Decision: the projects are TailorManager, BookKeeper and this site~~ (replaced: see the projects below)
 - ~~Decision: TailorManager and BookKeeper need an API and a database, so they have no demo: their screenshot shows instead~~ (replaced: BookKeeper has a live demo, see below)
-- Decision: BookKeeper runs live in the browser. Its frontend is Blazor WebAssembly, and on GitHub Pages it uses the rules from its Core project in the browser instead of the API, with demo accounts. TailorManager needs its API and database, so its screenshot shows instead
+- ~~Decision: BookKeeper runs live in the browser. Its frontend is Blazor WebAssembly, and on GitHub Pages it uses the rules from its Core project in the browser instead of the API, with demo accounts. TailorManager needs its API and database, so its screenshot shows instead~~ (replaced: TailorManager has a live demo too)
+- Decision: BookKeeper and TailorManager run live in the browser. Their frontends are Blazor WebAssembly, and on GitHub Pages they use the rules from their Core projects in the browser instead of the API, with demo accounts. So every project in the list has a live demo
 - Decision: LinkedIn is optional (linkedInUrl can be null), so the contact section has no link that leads nowhere
 - ~~Decision: a dark look like a code editor, with monospace for names, labels and tech~~ (replaced by the third design)
 - Decision: the menu stays at the top when the page scrolls, and the sections stop below it (scroll-margin-top)
