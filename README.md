@@ -39,10 +39,10 @@ From the repo root:
 dotnet test
 ```
 
-81 tests:
+84 tests:
 
 - 22 for the rules in Core (`PortfolioSite.Tests`)
-- 59 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
+- 62 for the pages, the sections, the menu and the clients (`PortfolioSite.Web.Tests`)
 
 The Pages workflow also checks the published site: the front page and a page address on joakimblytt.no answer with the base href at the root.
 
