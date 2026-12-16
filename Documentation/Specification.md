@@ -60,7 +60,8 @@ Rules:
 - When the list is empty, the page shows "No projects yet"
 - When a project address does not exist, the page shows "Project not found"
 - The live preview is only shown for the selected project, and only when it has a demo. Otherwise the project shows its image or the placeholder
-- On a wide screen (at least 768 px) the live preview can be used where it is. On a narrow screen it is only shown: a tap on it opens the demo in a new tab, like the "Live demo" button next to it
+- On a wide screen (at least 768 px) the live preview can be used where it is, and a "Live demo" button opens it in a new tab. On a narrow screen it is only shown, as a small picture of the whole app: a tap on it opens the demo in a new tab, like the "Live demo" button next to it
+- On a phone, a link in the menu closes the menu
 - The intro shows the photo only when the profile has one
 - When profile.json cannot be read, the intro and the contact section are left out, and the projects are still shown
 - A project is only selected by the mouse when the mouse has rested on it for 0.15 seconds, and not if the mouse leaves it before that
@@ -347,6 +348,9 @@ Manual checks:
 - [ ] ExcelClone and DigimonBattler run live in the window, and the keyboard works in them after a click
 - [ ] Moving the mouse on a slant from a project to the window does not change the window on the way
 - [ ] Phone: the demo shows in the list and on the project page, and a tap on it opens the demo in a new tab
+- [ ] Phone: the demo shows the whole app, as on a computer, and not the app's own phone layout
+- [ ] Phone: the ≡ menu closes after a tap on Projects or Contact
+- [ ] PC: "Live demo" under the window opens the demo in a new tab
 - [ ] The tab shows my name and the {jb} icon, and a shared link shows my photo and the description
 - [ ] The test badge in the footer is green
 
@@ -394,6 +398,9 @@ Later questions:
 - Decision: on a phone, the demo is shown but not used where it is: it is too small for the keys and the screen, and a demo that took taps would stop the page from scrolling under a finger. A tap opens it in a new tab, where it has the whole screen. The demo has no label of its own, since the "Live demo" button next to it says the same. Shown inside the portfolio, the demos leave out their keys for a touch screen (in their own repos) Tests changed: ProjectsPage_NarrowScreenAndDemo_SelectedShowsTheImageAndALiveDemoButton (now ...SelectedShowsTheDemoToTapAndALiveDemoButton) and ProjectDetailsPage_NarrowScreenAndDemo_ShowsTheImage (now ...ShowsTheDemoToTap)
 - Decision: tests removed with the recorded runs: TerminalLineTests (4), HasTerminal_DependsOnTerminal (4), GetTerminalAsync_FileWithACommandAndOutput_ReturnsTheLines, and ProjectMediaTests (2). ProjectsPage_MouseOverSecondItem_SelectsIt now waits for the selection
 - Decision: ProjectMedia (in Components/) decides the picture of a project in one place, for the list, the window and the project page
+- Decision: on a phone, the demo is laid out three times as wide as the space for it, and drawn at a third of the size (CSS transform). So it shows the whole app as on a computer, like a screenshot that is always up to date, and not the app's own phone layout squeezed into a small frame
+- Decision: the "Live demo" button is also under the window on a wide screen. The window is about 630 px wide, which is enough for the terminal programs, but small for TailorManager and BookKeeper
+- Decision: a link in the menu closes the menu (MainLayout.CloseMenu), and the ≡ button says if the menu is open (aria-expanded)
 - Decision: the logo is made from the name in profile.json (Initials in Core), so it follows the name
 - Decision (third design): no editor windows, terminal prompts, comment headings, gradients, dot grids or glows. Together they made the site look like many AI-generated portfolios. Instead: a calm dark look with one yellow accent, so the projects are what stands out
 - Decision: the intro opens with a short headline from profile.json, and the experience is short and beside the contact section, so the page reads as a portfolio and not as a CV
