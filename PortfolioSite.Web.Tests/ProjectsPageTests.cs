@@ -398,4 +398,20 @@ public class ProjectsPageTests : BunitContext
         // Assert
         Assert.Equal("First", page.Find(".project-preview h3").TextContent);
     }
+
+    [Fact]
+    public void ProjectsPage_WideScreenAndDemo_PreviewHasALiveDemoButton()
+    {
+        // Arrange
+        _screen.IsWide = true;
+        _client.Items.Add(new Project { Slug = "first", Title = "First", DemoUrl = "https://me.github.io/first/" });
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert: the window is small for a bigger app, so the demo can also be opened in its own tab
+        var link = page.Find(".project-preview a.live-demo-link");
+        Assert.Equal("https://me.github.io/first/", link.GetAttribute("href"));
+        Assert.Equal("_blank", link.GetAttribute("target"));
+    }
 }
