@@ -10,7 +10,7 @@
             <span class="logo-mark">@_profile.Initials</span>
         </a>
     }
-    <button class="menu-toggle" type="button" aria-label="Menu" @onclick="() => _open = !_open">≡</button>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="@(_open ? "true" : "false")" @onclick="() => _open = !_open">≡</button>
     <nav class="@(_open ? "open" : "")">
         <a href="#projects" @onclick="CloseMenu">Projects</a>
         <a href="#contact" @onclick="CloseMenu">Contact</a>
