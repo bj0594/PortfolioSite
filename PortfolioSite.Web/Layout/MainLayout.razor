@@ -12,8 +12,8 @@
     }
     <button class="menu-toggle" type="button" aria-label="Menu" @onclick="() => _open = !_open">≡</button>
     <nav class="@(_open ? "open" : "")">
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#projects" @onclick="CloseMenu">Projects</a>
+        <a href="#contact" @onclick="CloseMenu">Contact</a>
         @if (_profile is not null)
         {
             <a class="resume-button button" href="@_profile.ResumeUrl" target="_blank">Resume</a>
@@ -40,6 +40,9 @@
 @code {
     private Profile? _profile;
     private bool _open;
+
+    // A link in the menu goes to a part of the page. On a phone the menu closes, so it does not cover that part.
+    private void CloseMenu() => _open = false;
 
     protected override async Task OnInitializedAsync()
     {
