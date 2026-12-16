@@ -88,4 +88,18 @@ public class MainLayoutTests : BunitContext
         Assert.Equal("Ada Lovelace, to the top", logo.GetAttribute("aria-label"));
         Assert.Null(logo.QuerySelector(".logo-handle"));
     }
+
+    [Fact]
+    public void MainLayout_ClickALinkInTheOpenMenu_ClosesTheMenu()
+    {
+        // Arrange: the menu is open, like on a phone
+        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
+        layout.Find("button.menu-toggle").Click();
+
+        // Act
+        layout.Find("nav a[href='#projects']").Click();
+
+        // Assert
+        Assert.DoesNotContain("open", layout.Find("nav").ClassList);
+    }
 }
