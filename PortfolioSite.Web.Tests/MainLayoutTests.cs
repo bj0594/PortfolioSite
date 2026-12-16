@@ -102,4 +102,18 @@ public class MainLayoutTests : BunitContext
         // Assert
         Assert.DoesNotContain("open", layout.Find("nav").ClassList);
     }
+
+    [Fact]
+    public void MainLayout_ClickMenuButton_TellsScreenReadersThatTheMenuIsOpen()
+    {
+        // Arrange
+        var layout = Render<MainLayout>(p => p.Add(l => l.Body, "<p>page</p>"));
+        Assert.Equal("false", layout.Find("button.menu-toggle").GetAttribute("aria-expanded"));
+
+        // Act
+        layout.Find("button.menu-toggle").Click();
+
+        // Assert
+        Assert.Equal("true", layout.Find("button.menu-toggle").GetAttribute("aria-expanded"));
+    }
 }
