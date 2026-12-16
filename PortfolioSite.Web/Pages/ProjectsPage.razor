@@ -144,10 +144,11 @@
     }
 
     // The buttons of a project: in the list on a narrow screen, and in the preview window on a wide one.
+    // "Live demo" opens the demo in its own tab, also on a wide screen, where the window is small for a bigger app.
     private RenderFragment Buttons(Project project) =>
         @<div class="project-buttons">
             <a class="github-link button" href="@project.RepoUrl" target="_blank">GitHub</a>
-            @if (!_wide && project.HasDemo)
+            @if (project.HasDemo)
             {
                 <a class="live-demo-link button" href="@project.DemoUrl" target="_blank">Live demo</a>
             }
