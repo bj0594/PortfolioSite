@@ -351,7 +351,7 @@ Manual checks:
 - [ ] Phone: the demo shows the whole app, as on a computer, and not the app's own phone layout
 - [ ] Phone: the ≡ menu closes after a tap on Projects or Contact
 - [ ] PC: "Live demo" under the window opens the demo in a new tab
-- [ ] PC: the photo stands to the right of the intro and is as tall as the text. Phone: it stands beside the name
+- [ ] PC: the photo stands to the right of the intro, in the middle of its height, and is sharp. Phone: it stands beside the name
 - [ ] The tab shows my name and the {jb} icon, and a shared link shows my photo and the description
 - [ ] The test badge in the footer is green
 
@@ -402,7 +402,7 @@ Later questions:
 - Decision: on a phone, the demo is laid out three times as wide as the space for it, and drawn at a third of the size (CSS transform). So it shows the whole app as on a computer, like a screenshot that is always up to date, and not the app's own phone layout squeezed into a small frame
 - Decision: the "Live demo" button is also under the window on a wide screen. The window is about 630 px wide, which is enough for the terminal programs, but small for TailorManager and BookKeeper
 - Decision: a link in the menu closes the menu (MainLayout.CloseMenu), and the ≡ button says if the menu is open (aria-expanded)
-- Decision: the photo stands to the right of the intro on a PC, as tall as the text, and is cut at the sides to fit (CSS object-fit). A rectangle with rounded corners, like the buttons and the demo window. On a phone it is small beside the name, so the projects are not pushed further down. Only CSS: IntroSection is the same
+- Decision: the photo stands to the right of the intro on a PC, in the space the text left empty, in the middle of its height. It is never drawn bigger than the file (339 × 372 px), so it is sharp: stretched to the height of the text, it was blurry. A rectangle with rounded corners, like the buttons and the demo window. On a phone it is small beside the name, so the projects are not pushed further down. Only CSS: IntroSection is the same
 - Decision: the logo is made from the name in profile.json (Initials in Core), so it follows the name
 - Decision (third design): no editor windows, terminal prompts, comment headings, gradients, dot grids or glows. Together they made the site look like many AI-generated portfolios. Instead: a calm dark look with one yellow accent, so the projects are what stands out
 - Decision: the intro opens with a short headline from profile.json, and the experience is short and beside the contact section, so the page reads as a portfolio and not as a CV
