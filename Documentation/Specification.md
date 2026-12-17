@@ -330,6 +330,7 @@ Photo:  PortfolioSite.Web/wwwroot/images/ (the file name goes in photo)
 - [x] Workflows: build and test run on every push and pull request
 - [x] Pages: the published page answers 200 on joakimblytt.no, with the base href at the root
 - [x] Pages: a page address opens the site too (404.html)
+- [x] Pages: each project page answers 200 (a copy of index.html as projects/{slug}.html)
 
 Manual checks:
 - [x] The workflow is green in Actions
@@ -367,6 +368,7 @@ Later questions:
 - Decision: a project page has a readable address, /projects/{slug}, instead of an id
 - Decision: the projects are shown in the order of the file (featured first and sorting by date are in Later)
 - Decision: a 404.html redirect on GitHub Pages, so /projects/{slug} also works when opened directly
+- Decision: pages.yml also puts a copy of index.html at projects/{slug}.html for each project, which GitHub Pages serves at /projects/{slug}, so a project address answers 200, not 404. A shared link then gets a preview (LinkedIn and the like), and the pages can be found in a search
 - Decision: a missing or broken projects.json gives the same message, "Could not load projects": the client turns a broken file into HttpRequestException, so the pages only catch one kind of error
 - Decision: no test for the loading state ("Loading…"): it only shows for a moment, and it is not a rule in §2
 - Decision: the documentation is in Documentation/: this file, the diagrams (Mermaid files in diagrams/, saved as SVG and shown as images) and the mockups
