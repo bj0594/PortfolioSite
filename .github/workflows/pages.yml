@@ -25,6 +25,14 @@ jobs:
       - run: dotnet publish PortfolioSite.Web -c Release -o publish
       - name: Let GitHub Pages open every page address
         run: cp publish/wwwroot/index.html publish/wwwroot/404.html
+      - name: Give each project its own page, so its address answers 200
+        run: |
+          # The app shows the project from the address. GitHub Pages serves projects/<slug>.html at /projects/<slug>
+          # (a folder would redirect to /projects/<slug>/), so a copy of index.html there answers 200, not 404.
+          mkdir -p publish/wwwroot/projects
+          for slug in $(jq -r '.[].slug' publish/wwwroot/data/projects.json); do
+            cp publish/wwwroot/index.html "publish/wwwroot/projects/$slug.html"
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -59,5 +67,5 @@ jobs:
         run: |
           # GitHub Pages answers 404 here, but sends 404.html, which is a copy of index.html.
           # So no --fail: the test is that the answer is the site, with the right base href.
-          curl --silent --show-error --retry 5 --retry-delay 10 -o page.html https://joakimblytt.no/projects/excel-clone
+          curl --silent --show-error --retry 5 --retry-delay 10 -o page.html https://joakimblytt.no/projects/no-such-project
           grep -q '<base href="/" />' page.html
