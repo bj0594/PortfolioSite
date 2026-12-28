@@ -154,7 +154,7 @@ public class ProjectDetailsPageTests : BunitContext
     }
 
     [Fact]
-    public void ProjectDetailsPage_UnknownKey_StillLinksBackToAllProjects()
+    public void ProjectDetailsPage_UnknownKey_StillLinksBackToTheProjectList()
     {
         // Arrange
         _client.Items.Add(new Project { Slug = "first", Title = "First" });
@@ -162,9 +162,9 @@ public class ProjectDetailsPageTests : BunitContext
         // Act
         var page = Render<ProjectDetailsPage>(parameters => parameters.Add(p => p.Slug, "missing"));
 
-        // Assert
+        // Assert: to the list, not the top of the start page
         var back = page.Find("a.back-link");
-        Assert.Equal("", back.GetAttribute("href"));
+        Assert.Equal("#projects", back.GetAttribute("href"));
         Assert.Equal("← All projects", back.TextContent);
     }
 
