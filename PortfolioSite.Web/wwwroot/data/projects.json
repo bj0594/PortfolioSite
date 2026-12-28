@@ -16,7 +16,7 @@
     "title": "BookKeeper",
     "summary": "A library system with roles, loans and a Blazor frontend",
     "description": "The librarian adds and deletes books, and the library users loan and return them. Each loan belongs to the user who made it, so a user only sees and returns their own loans. An ASP.NET Core API with login and roles (JWT), the books in PostgreSQL through EF Core, a Blazor WebAssembly frontend for the whole flow, and everything running with Docker Compose behind Traefik. The live demo runs the same rules in the browser, without the API.",
-    "learned": "Test-driven development from the domain to the API contract: 87 tests, with one API test for each line in the API contract. Login with JWT and roles, data that belongs to a user, EF Core migrations, Docker Compose with health checks, and moving the frontend from Blazor Server to WebAssembly, with CORS in the API and a demo mode that needs no server.",
+    "learned": "Test-driven development from the domain to the API contract: 89 tests, with one API test for each line in the API contract. Login with JWT and roles, data that belongs to a user, EF Core migrations, Docker Compose with health checks, and moving the frontend from Blazor Server to WebAssembly, with CORS in the API and a demo mode that needs no server.",
     "tech": ["C#", "ASP.NET Core", "Blazor", "EF Core", "PostgreSQL", "Docker", "xUnit", "bUnit"],
     "kind": "Web app",
     "image": null,
