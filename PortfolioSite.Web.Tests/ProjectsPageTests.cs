@@ -414,4 +414,18 @@ public class ProjectsPageTests : BunitContext
         Assert.Equal("https://me.github.io/first/", link.GetAttribute("href"));
         Assert.Equal("_blank", link.GetAttribute("target"));
     }
+
+    [Fact]
+    public void ProjectsPage_AddressEndsWithProjects_ScrollsThereWhenTheProjectsAreShown()
+    {
+        // Arrange: someone opens joakimblytt.no/#projects
+        _client.Items.Add(new Project { Slug = "first", Title = "First" });
+        Services.GetRequiredService<NavigationManager>().NavigateTo("/#projects");
+
+        // Act
+        var page = Render<ProjectsPage>();
+
+        // Assert
+        page.WaitForAssertion(() => Assert.Equal("projects", _screen.ScrolledTo));
+    }
 }

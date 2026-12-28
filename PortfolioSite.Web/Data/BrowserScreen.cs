@@ -6,4 +6,6 @@ namespace PortfolioSite.Web.Data;
 public class BrowserScreen(IJSRuntime js) : IScreen
 {
     public async Task<bool> IsWideAsync() => await js.InvokeAsync<bool>("isWideScreen");
+
+    public Task ScrollToAsync(string id) => Task.CompletedTask;
 }
