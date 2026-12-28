@@ -87,6 +87,25 @@
     private bool _wide;
     private Profile? _profile;
 
+    // A link like joakimblytt.no/#projects: the browser looks for the section before the page has shown it, so the
+    // page scrolls there itself, once, when the projects are shown.
+    private bool _scrolled;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_scrolled || (_projects is null && !_failed))
+        {
+            return;
+        }
+
+        _scrolled = true;
+        var section = new Uri(Navigation.Uri).Fragment.TrimStart('#');
+        if (section.Length > 0)
+        {
+            await ScreenSize.ScrollToAsync(section);
+        }
+    }
+
     protected override async Task OnInitializedAsync()
     {
         _wide = await ScreenSize.IsWideAsync();

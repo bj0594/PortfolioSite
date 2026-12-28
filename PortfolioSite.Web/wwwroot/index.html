@@ -37,6 +37,8 @@
         <span class="dismiss">🗙</span>
     </div>
     <script>window.isWideScreen = () => window.matchMedia("(min-width: 768px)").matches;</script>
+    <!-- Scrolls to a section, and once more a moment later, when the photo and the experience above have loaded. -->
+    <script>window.scrollToId = id => { const go = () => document.getElementById(id)?.scrollIntoView(); go(); setTimeout(go, 300); };</script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 
